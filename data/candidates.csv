@@ -1,0 +1,32 @@
+project_id,domain,role,target_country,language,status,first_seen,notes
+tap-bpm,,PROJECT,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-20,No final domain; prototype exists; new-entrant SEO success still unproven
+tap-bpm,taptempo.io,HEAD,US,en,HEAD_COMPETITOR,2026-11-19,Older high-traffic demand example; NOT new entrant success
+tap-bpm,anotherproducer.com,HEAD,US,en,HEAD_COMPETITOR,2026-11-19,Older high-traffic demand example; NOT new entrant success
+tap-bpm,pitchchanger.io,HEAD,US,en,HEAD_COMPETITOR,2026-11-19,Older high-traffic demand example; NOT new entrant success
+tap-bpm,tappingbpm.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,tapmetronome.app,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,tempotapper.org,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,taptempobpmcounter.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,tapbpmnow.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,realtaptempo.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,onlinetempotools.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+tap-bpm,beattiming.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTRANT_VALIDATION,2026-11-19,"Similarity observed, actual first launch NOT yet verified; no demonstrated SEO success"
+historical,howtoconvert.co,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,footballgpt.co,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,valideo.app,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,killeremd.com,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,takeout-tools.com,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,voltagelearning.com,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,setflow.app,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,tariff.synnaxstudio.com,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,convitede.com,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,launchshots.com,HISTORICAL,,,NO_GO,,Previously rejected; no current metrics asserted. Recheck only with new material evidence
+historical,postfa.st,HISTORICAL,,,PENDING_OTHER_EVIDENCE,,Tool-page SEO evidence pending; do not auto-reject
+historical,numberspinner.com,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,woodcalchub.com,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,quiltcutplanner.com,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,mathworksheetstudio.com,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,deadpixeltest.cc,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,mctoollab.com,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,generadordelettering.org,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity
+historical,conversordeletrasbonitas.org,HISTORICAL,,,BUILT,,Already built: do not surface as novel opportunity

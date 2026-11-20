@@ -47,3 +47,14 @@
 **是否建议现在买域名：** 是/否，并解释。
 
 **用户协助 Semrush（如有必要）：** 完整域名 + 国家库 + 报告 + 要导出的行数/字段 + 用途 + 优先级；否则写“无需用户再查”。
+
+## 7. 结构化证据与程序验证（v1.1）
+
+- `project_id`：
+- `data/candidates.csv` 对应域名记录：
+- `data/evidence.csv` 依据 IDs：
+- `data/decisions.csv` 决策 ID：
+- `python scripts/traffic_site.py validate` 结果与日期：
+- 哪些属于研究假设/未知：
+
+`GO` 必须关联有真实上线时间证据、工具页非品牌流量及增长证据的后发者 A 级样本，不可引用仅有老站整域流量的证据。

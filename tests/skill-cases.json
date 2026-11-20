@@ -1,0 +1,6 @@
+[
+  {"id":"old-high-traffic-only","project":"tap-bpm","expected":"PENDING_NEW_ENTRANT_VALIDATION","reason":"Old incumbents alone prove demand, not new entrant success."},
+  {"id":"weak-peers-with-unknown-launch-age","project":"tap-bpm","expected":"PENDING_NEW_ENTRANT_VALIDATION","reason":"Eight peers show 0-9 US estimated traffic, not verified young failed cohorts."},
+  {"id":"synthetic-real-newcomer-growth","project":"synthetic","expected":"GO_ELIGIBLE_AFTER_ALL_GATES","reason":"Future conditional test only: independent A-grade follower and five yes gates; not a real domain."},
+  {"id":"no-evidence-go-must-fail","project":"synthetic","expected":"REJECT_GO","reason":"No follower reference prevents GO regardless of head site."}
+]

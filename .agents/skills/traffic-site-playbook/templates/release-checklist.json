@@ -1,0 +1,11 @@
+{
+  "version": "1.1",
+  "stages": [
+    {"id":"LOCAL","must_verify":["code_runs", "logic_tests", "browser_ui_tests", "keyword_to_intent_map"]},
+    {"id":"GITHUB","must_verify":["commit_sha", "main_head_verified", "ci_conclusion"]},
+    {"id":"CLOUDFLARE","must_verify":["live_url", "http_status", "response_headers", "deploy_id"]},
+    {"id":"SEO_LIVE","must_verify":["real_domain", "canonical", "sitemap", "indexing_status", "target_nonbrand_rankings"]},
+    {"id":"ADS","must_verify":["ads_txt", "privacy_consent", "ad_approval", "actual_display"]}
+  ],
+  "rule": "Unknown is NOT verified. A successful prior stage does not imply later stages."
+}

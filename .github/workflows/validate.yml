@@ -1,0 +1,19 @@
+name: Skill and evidence validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate evidence, schema, skill references and decision gates
+        run: python scripts/traffic_site.py validate
+      - name: Run regression suite
+        run: python -m unittest discover -s tests -v

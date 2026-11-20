@@ -1,32 +1,47 @@
-# Traffic Site Playbook
+# Traffic Site Playbook · v1.1
 
-一套面向**免费 Google SEO 流量站**（主要通过展示广告变现）的研究、可行性验证、开发与上线操作 Skill。
+专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
-> **购域名前强制验证后来者：** 头部老站流量高只能证明需求；还需要找出功能与搜索意图相似、上线更晚的独立站，核验它们的非品牌自然流量、真实工具页表现、增长时间线和可复制的竞争路径。没有可信成功证据，默认维持 `PENDING_NEW_ENTRANT_VALIDATION`，不建议直接购买域名。
+> **购域名前硬性门禁：** 头部老站有流量 ≠ 新站能竞争。必须寻找较晚进入的**同类工具网站**，核验上线时间、非品牌工具页自然流量、增长曲线与可复制的入场路径；若没有可信成功样本，默认 `PENDING_NEW_ENTRANT_VALIDATION`，**不建议买域名**。
 
-## 仓库内容
+## 结构
 
-| 文件 | 说明 |
+| 位置 | 用途 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | Skill 主指令、工作流程、证据标准和状态管理 |
-| [references/feasibility-gates.md](references/feasibility-gates.md) | 购域名前的完整评估和后发者成功验证 |
-| [references/semrush-evidence.md](references/semrush-evidence.md) | Semrush 国家库、报告、截图/导出字段与去重规范 |
-| [references/build-and-release.md](references/build-and-release.md) | 功能、关键词、SEO、GitHub、Cloudflare 与上线验收 |
-| [references/research-register.md](references/research-register.md) | 历史项目去重和案例台账规则 |
-| [templates/candidate-report.md](templates/candidate-report.md) | 单个候选的证据式结论模板 |
+| [Skill 入口](.agents/skills/traffic-site-playbook/SKILL.md) | 可由 Codex 项目级技能发现的主文件 |
+| [.agents/skills/traffic-site-playbook/references/](.agents/skills/traffic-site-playbook/references/) | 可行性门禁、Semrush 证据、建站验收、历史经验 |
+| [.agents/skills/traffic-site-playbook/templates/](.agents/skills/traffic-site-playbook/templates/) | 竞品报告与上线验收模板 |
+| [data/](data/) | 追加式候选、证据和决策台账（CSV） |
+| [scripts/traffic_site.py](scripts/traffic_site.py) | CLI：去重、证据校验、购域名 GO 门禁 |
+| [tests/](tests/) | 真实和合成案例回归测试 |
+| [.github/workflows/validate.yml](.github/workflows/validate.yml) | GitHub Actions 自动校验 |
 
-## 使用
+`SKILL.md` 根目录文件保留兼容旧路径；真正维护的只有 `.agents/skills/traffic-site-playbook/`，避免双版本漂移。
 
-1. 在支持自定义 Skills 的环境中，将此仓库作为 `traffic-site-playbook` Skill 来源，或者将这些文件复制到相应的 Skill 目录；保持 `SKILL.md`、`references/` 和 `templates/` 的相对路径。
-2. 开展“找流量站”“核查某个竞品”“购域名前可行性”“继续完善网站”“核对关键词部署”等任务时，首先遵守 [SKILL.md](SKILL.md) 的分阶段流程。
-3. 研究完成后，用 [候选评估模板](templates/candidate-report.md) 留下可复核的证据，再决定 `GO`、`PENDING_NEW_ENTRANT_VALIDATION`、`PENDING_OTHER_EVIDENCE` 或 `NO_GO`。
+## 使用和命令
 
-仓库保存的是**方法与静态历史案例**，不是实时 Semrush 数据源。任何自然流量、排名、站龄和收录判断都需要注明国家、日期与来源，并重新核对新数据。
+将本仓库检出到希望使用 Skill 的 Codex 项目根目录；Codex 可以从 `.agents/skills/traffic-site-playbook/` 发现此技能。它**不会因为 GitHub 私有仓库已建立就自动安装到所有聊天或其他项目**。在不同项目使用时，需复制或安装 Skill 文件夹，或配置对应工具的技能路径。
 
-**注意：仅提交到 GitHub 并不意味着此 Skill 自动安装到所有 ChatGPT、Codex 或其他代理环境。**
+无需安装 pip 依赖，Python 3.10+ 即可。
 
-## 范围与边界
+```bash
+python scripts/traffic_site.py validate
+python scripts/traffic_site.py lookup taptempo.io
+python scripts/traffic_site.py lookup https://www.tapbpmnow.com/some-page
+python scripts/traffic_site.py decision tap-bpm
+python -m unittest discover -s tests -v
+```
 
-优先：零固定成本、纯浏览器、本地计算、免费静态托管、低维护；研究目标市场以美国、欧洲、西语和葡语为主，不主动选择印度市场。不得仅根据头部老站流量或低 KD 就批准购域名；不得伪造新站 SEO 表现、GitHub 提交、Cloudflare 上线状态或 Google 收录。借鉴产品功能不等于复制对方的版权代码、文案或品牌设计。
+新增候选时先 `lookup` 去重，然后追加 `data/candidates.csv`、`data/evidence.csv`、`data/decisions.csv`。旧数据保留原始日期和 `source_reference`，**不默认为当前流量**。详见 [字段规范](data/SCHEMA.md)。
 
-版本：**v1.0 · 2026-11-20**
+## 数据与决策约束
+
+- `0` 只用于有来源支持的 Semrush **估算零**，未知用空单元格；绝不虚构实时 Google 访问量。
+- `success_grade=A` 必须附带独立后发者上线证据、目标国真实工具 URL、估算非品牌工具流量、工具页流量及增长证据；脚本只能检查这些**证据字段是否完整一致**，不能自动证明数据真实性。
+- `GO` 要关联同一项目的 A 级后发者证据，并经过需求、SERP、实施、成本、差异化等门禁；无数据用 `PENDING`。
+- 不将新出现的同类站与**成功的新站**混为一谈；记录零流量样本，但不凭不明站龄的失败候选推断所有新站必然失败。
+- **代码完成 / GitHub CI / Cloudflare 部署 / Google 收录 / AdSense 实际展示** 分别验收；成功一项不表示全部完成。
+
+数据是**历史案例样本**，不是完整的用户历史数据自动同步库。新增 Semrush 截图、CSV 或过去案例需逐条补录，验证结论不能超出证据。
+
+版本：2026-11-20 · v1.1 · 私有项目仓库。
