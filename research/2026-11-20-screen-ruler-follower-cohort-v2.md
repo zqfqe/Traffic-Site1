@@ -38,3 +38,14 @@ RevenueDash claims live DataForSEO organic traffic underlying model but explicit
 - Keywords from US Positions ≠ distinct URL page views. US /es and /id ranks do not equal ES/ID native market traffic.
 
 Status remains **PENDING_NEW_ENTRANT_VALIDATION** until compelling A-grade late-entrant **nonbrand tool-page** rise and replicable SERP/links validated.
+
+## Additional public country estimates: LOW confidence, different provider, not Semrush country report
+
+TopWebsites.online Oct 2026 public "organic search traffic" lists: Indonesia `anruler.com` **81.6K**, Italy **4.2K**, Argentina **1.8K**. URLs:
+- https://www.topwebsites.online/indonesia/business-industrial/
+- https://www.topwebsites.online/italy/retailers-general-merchandise/
+- https://www.topwebsites.online/argentina/internet-telecom/
+
+Country figures might be modeled differently from user Semrush GLOBAL 202K Nov19 and cannot be summed or read as exact current Google organic clicks. Domain classifications are inconsistent between countries; treat as weak country leads. The Indonesia estimate alone would be ~40% of previously reported global figure, *if* comparable; **comparability not validated**. Crucially, this suggests large global growth may rely on a non-target country, therefore don't extrapolate globally into US/European/Brazil opportunity. Still need actual Semrush per-country Organic Research Pages and Positions.
+
+**Proxy SERP evidence is not Google Top 10 validation:** public crawled matching tool pages include https://trueruleronline.com/es/ , https://regla-online.com/ , https://aionlineruler.com/es/ , https://ruler-online.app/es/ and https://toolszone.net/fr/tools/online-ruler. Similar tools already populate multilingual online search; age/rank/traffic unknown and must not be counted as proven successful young domains. 
