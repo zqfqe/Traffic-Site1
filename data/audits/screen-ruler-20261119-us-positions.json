@@ -1,0 +1,38 @@
+{
+  "project": "screen-ruler",
+  "domain": "anruler.com",
+  "country": "US",
+  "report": "Organic Research Positions",
+  "report_selected_date": "2026-11-19",
+  "received_date": "2026-11-20",
+  "source_filename": "粘贴的文本 (1).txt",
+  "source_sha256": "fb5357ac56b0b90ffc3c73a7b834abeb43fbc18d68042f568cc9a0f1ebcd6c0e",
+  "raw_rows": 100,
+  "parse_columns": 11,
+  "distinct_keyword_url_rows": 94,
+  "distinct_keyword_texts": 94,
+  "method": "Keep max estimated traffic per normalized lowercase keyword + exact landing URL",
+  "raw_rank_row_estimated_traffic_sample": 2469,
+  "deduplicated_rank_row_estimated_traffic_sample": 2421,
+  "kd_at_most_29": {
+    "records": 32,
+    "estimated_sample_traffic": 422
+  },
+  "kd_30_to_59": {
+    "estimated_sample_traffic": 427
+  },
+  "kd_60_plus": {
+    "estimated_sample_traffic": 1572
+  },
+  "landing_url_estimated_sample_traffic": {
+    "https://anruler.com/": 2036,
+    "https://anruler.com/es/": 175,
+    "https://anruler.com/id/": 115,
+    "https://anruler.com/ko/": 51,
+    "https://anruler.com/pt/": 22,
+    "https://anruler.com/vi/": 15,
+    "https://anruler.com/ro/": 6,
+    "https://anruler.com/ru/": 1
+  },
+  "warning": "Not Semrush Domain Overview or Organic Research Pages totals. No original rankings in repo; verify raw bytes against SHA-256 separately. Country is US for every row even if landing URL uses another language."
+}
