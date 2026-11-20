@@ -279,6 +279,10 @@ def validate_repository(root: Path = ROOT) -> list[str]:
                 errors.append('Release checklist must separate all five stages in order')
         except (json.JSONDecodeError,KeyError,TypeError): errors.append('Invalid release checklist JSON')
     if not (root/'.github/workflows/validate.yml').is_file(): errors.append('GitHub Actions validation workflow missing')
+    # Audited historical original export metadata must remain consistent with
+    # the source registry even though private raw exports are not stored in GitHub.
+    import audit_rank_exports
+    errors.extend(audit_rank_exports.verify_metadata(root))
     return errors
 
 

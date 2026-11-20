@@ -1,0 +1,47 @@
+{
+  "audit_version": "original-rank-exports-v1",
+  "project": "tap-bpm",
+  "country": "US",
+  "date_from_research_plan": "2026-11-18",
+  "source_count": 3,
+  "raw_rank_rows": 600,
+  "deduplicated_rank_rows": 570,
+  "duplicate_rank_rows": 30,
+  "unique_keyword_texts": 462,
+  "keywords_in_multiple_domains": 103,
+  "rank_row_estimated_traffic_sample_total": "42078",
+  "originals": [
+    {
+      "source_id": "semrush-taptempo-20261118-positions",
+      "domain": "taptempo.io",
+      "filename": "粘贴的文本 (3)(4).txt",
+      "sha256": "ff6308051b8fe05c27bc2261cccbfef6666c1d1783d5dc5869f8ae9994782a04",
+      "raw_rows": 300,
+      "unique_keyword_url_rows": 282,
+      "source_sample_traffic_est": "31398",
+      "unique_keyword_texts": 282
+    },
+    {
+      "source_id": "semrush-anotherproducer-20261118-positions",
+      "domain": "anotherproducer.com",
+      "filename": "粘贴的文本 (1)(20261120-024019).txt",
+      "sha256": "78e24799af9f55e11a9b9c05ba96877704c0a66e196987a78d763240e036bcbf",
+      "raw_rows": 200,
+      "unique_keyword_url_rows": 193,
+      "source_sample_traffic_est": "6783",
+      "unique_keyword_texts": 191
+    },
+    {
+      "source_id": "semrush-pitchchanger-20261118-positions",
+      "domain": "pitchchanger.io",
+      "filename": "粘贴的文本 (2)(20261120-024051).txt",
+      "sha256": "a959576a7f59835337ec30847a1f1eb2e13e96c13d64f8f27f59e827ac3fbab7",
+      "raw_rows": 100,
+      "unique_keyword_url_rows": 95,
+      "source_sample_traffic_est": "3897",
+      "unique_keyword_texts": 94
+    }
+  ],
+  "interpretation": "Semrush historical ranking-row traffic SAMPLE. NOT domain traffic; NOT page traffic; NOT verified nonbrand traffic; NOT a new entrant success signal.",
+  "limitations": "Source hashes and computations are reproducible; Semrush accuracy, age of competitors, and exact export timestamps have not been independently validated."
+}

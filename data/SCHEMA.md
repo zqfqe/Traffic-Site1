@@ -29,3 +29,24 @@
 - `sha256` 可用于后续恢复原件并确认字节一致，但 CI 不会访问你的私有 ChatGPT 文件库；**不能因校验通过就声称原 Semrush 数据完全被复核**。
 - `staging/` 为原始导出标准化后的临时工作区，已 `.gitignore`，避免误将未经审查数据推送或把潜在敏感信息放入仓库。
 - 旧历史原始证据缺失时，保持指标空白，不得把全站自然流量推断为工具页非品牌流量，也不能用研究讨论日期冒充域名注册/上线日期。
+
+## Historical original exports (v1.3, 2026-11-20)
+
+`original-exports.csv` inventories **six actual Semrush Organic Research Positions raw text exports**, linked to `sources.csv` via `source_id` and cryptographic SHA-256. The **2,800 raw rows** cover Tap BPM (600), Piano Chord (1,600) and Convert Units (600). Raw originals are in the user's private ChatGPT Library and are **not committed to GitHub**. Each `source_location` starts with `library:libfile_...`. Source dates reflect the associated research plan's report snapshot; exact file-export timestamps are unknown.
+
+The files are headerless tab-delimited exports, not the headered CSV accepted by `import_semrush.py`; they have 10, 11 or 12 columns. `traffic_column_index` is **zero based**; URL is the penultimate column. Run the dedicated audited parser instead of assigning guessed column names:
+
+```bash
+python scripts/audit_rank_exports.py --verify-metadata
+python scripts/audit_rank_exports.py --project tap-bpm --source-dir /path/to/private-originals
+python scripts/audit_rank_exports.py --project piano-chord --source-dir /path/to/private-originals
+python scripts/audit_rank_exports.py --project convert-units --source-dir /path/to/private-originals
+```
+
+For reproduction, place **all six original files under their exact historical filenames** in your private local directory; `audit_rank_exports.py` checks each file hash against the catalog and refuses mismatches. It recalculates `domain + normalized keyword + ranking URL` winners using **maximum, not sum, of duplicate ranking rows**, and stores derived audit metadata under `data/audits/`. To avoid exporting raw keywords, audit JSON contains no rank-row text; it retains only counts, hashes and aggregate estimate samples.
+
+CI **does not have the private originals**. `--verify-metadata` cross-checks that the committed manifests, evidence source IDs, SHA-256 hashes and prior audited totals are mutually consistent; it cannot re-read originals. The direct `--source-dir` mode performs the full source-byte verification.
+
+Metrics must be interpreted with care: `rank_row_estimated_traffic_sample_total` is neither sitewide Semrush Domain Overview traffic nor Organic Research Pages traffic, nor actual Analytics or GSC visits. Never insert sample sums into `organic_traffic_est`, `tool_page_traffic_est` or `nonbrand_tool_traffic_est`. Without verified new-entrant age, tool-page search traffic and nonbrand growth, the mandatory later-entrant success gate remains unfulfilled.
+
+A specific historical difference: Convert Units original **600 row-level estimates sum to 13,013 before deduplication** in the research plan; this audit's maximum-per-key deduplication totals **12,949**. The values have different accounting methods, not conflicting site traffic figures. Piano Chord's 1,600 original rows contain 1,142 different keyword texts, while 1,186 is the number of deduplicated keyword+URL rows (different concept).

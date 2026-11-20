@@ -1,0 +1,27 @@
+{
+  "audit_version": "original-rank-exports-v1",
+  "project": "convert-units",
+  "country": "US",
+  "date_from_research_plan": "2026-10-31",
+  "source_count": 1,
+  "raw_rank_rows": 600,
+  "deduplicated_rank_rows": 595,
+  "duplicate_rank_rows": 5,
+  "unique_keyword_texts": 546,
+  "keywords_in_multiple_domains": 0,
+  "rank_row_estimated_traffic_sample_total": "12949",
+  "originals": [
+    {
+      "source_id": "semrush-convert-units-20261031-export",
+      "domain": "convert-units.info",
+      "filename": "粘贴的文本 (1)(20261101-090504).txt",
+      "sha256": "2f6732f80447583d00aeeb4405c4110886b95c3c3ad1f613d3d3b21a0e5495b0",
+      "raw_rows": 600,
+      "unique_keyword_url_rows": 595,
+      "source_sample_traffic_est": "12949",
+      "unique_keyword_texts": 546
+    }
+  ],
+  "interpretation": "Semrush historical ranking-row traffic SAMPLE. NOT domain traffic; NOT page traffic; NOT verified nonbrand traffic; NOT a new entrant success signal.",
+  "limitations": "Source hashes and computations are reproducible; Semrush accuracy, age of competitors, and exact export timestamps have not been independently validated."
+}

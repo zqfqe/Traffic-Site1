@@ -1,0 +1,37 @@
+{
+  "audit_version": "original-rank-exports-v1",
+  "project": "piano-chord",
+  "country": "US",
+  "date_from_research_plan": "2026-11-09",
+  "source_count": 2,
+  "raw_rank_rows": 1600,
+  "deduplicated_rank_rows": 1186,
+  "duplicate_rank_rows": 414,
+  "unique_keyword_texts": 1142,
+  "keywords_in_multiple_domains": 0,
+  "rank_row_estimated_traffic_sample_total": "69606",
+  "originals": [
+    {
+      "source_id": "semrush-pianochord-20261109-part1",
+      "domain": "pianochord.org",
+      "filename": "粘贴的文本 (1)(20261111-080316).txt",
+      "sha256": "ecd78f67d4207fa049bb1c33b202173b94747f421baad41051253950229fd100",
+      "raw_rows": 1000,
+      "unique_keyword_url_rows": 748,
+      "source_sample_traffic_est": "60667",
+      "unique_keyword_texts": 720
+    },
+    {
+      "source_id": "semrush-pianochord-20261109-part2",
+      "domain": "pianochord.org",
+      "filename": "粘贴的文本 (2)(20261111-080444).txt",
+      "sha256": "f6e95cf2ae68ed4d01dd1f89761412f2097c4f710ec9ed4ed803d6c6cddc8f74",
+      "raw_rows": 600,
+      "unique_keyword_url_rows": 563,
+      "source_sample_traffic_est": "11556",
+      "unique_keyword_texts": 560
+    }
+  ],
+  "interpretation": "Semrush historical ranking-row traffic SAMPLE. NOT domain traffic; NOT page traffic; NOT verified nonbrand traffic; NOT a new entrant success signal.",
+  "limitations": "Source hashes and computations are reproducible; Semrush accuracy, age of competitors, and exact export timestamps have not been independently validated."
+}

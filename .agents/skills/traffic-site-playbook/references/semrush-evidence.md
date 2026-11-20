@@ -40,3 +40,7 @@
 3. Semrush CSV/TSV：通过 `python scripts/import_semrush.py 导出文件.csv --report positions --domain example.com --country US --date 2026-11-20` 标准化。`pages` 报告改用 `--report pages`。脚本记录源文件哈希、重复关键词+URL、跨站 URL、缺失字段；不会合计重复排名流量，更不会据此计算本站预期流量。
 4. 先人工审查 `staging/semrush` 生成的文件，再追加 `data/evidence.csv` 和来源登记。**必须保留日期、国家、页面 URL 和能重找的原件位置**。导入程序不是 Semrush 连接器，不会实时查排名。
 5. `python scripts/traffic_site.py freshness --max-age-days 90` 仅提示旧报告可能过时。不能把过期数据自动改成零，也不能把新上传的旧月份报告记为今天。
+
+## v1.3 原始排名导出复核
+
+历史 6 份源文件为**无表头 TSV**，不能直接使用期望带表头的通用 `import_semrush.py`。先用 `data/original-exports.csv` 核对 SHA-256 和解析列位置，再运行 `scripts/audit_rank_exports.py --project ... --source-dir ...` 做逐文件、跨文件合并后的关键词 + URL 去重。三项目合计 2,800 行，但不许跨不同需求将排名行流量相加预测搜索市场。原文保留在私有 Library；仓库只放元数据。`--verify-metadata` 只审计账本内部一致性，不能代替对私有原始数据逐字节重新计算。

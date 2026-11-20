@@ -3,7 +3,7 @@ name: traffic-site-playbook
 description: 研究、筛选、验证、建设和验收免费 Google SEO 流量站（以展示广告变现的浏览器工具站）。遇到“找新的流量站、分析竞品、购域名前可行性、验证后来者/模仿者、新站 SEO 入场机会、Semrush 数据、继续建站、功能关键词全部部署、Cloudflare/AdSense 验收”等任务时使用。要求先验证真实竞争和后发者成功案例，再决定购域名；以证据分级、去重、可复现工程验收为核心。
 ---
 
-# 流量站全流程操作 Skill（v1.2，2026-11-20）
+# 流量站全流程操作 Skill（v1.3，2026-11-20）
 
 ## 目标与固定原则
 
@@ -77,3 +77,9 @@ description: 研究、筛选、验证、建设和验收免费 Google SEO 流量�
 - `templates/release-checklist.json`：五层上线状态验收项。
 - `../../../data/SCHEMA.md`：结构化候选、证据、决策及来源 CSV 字段。
 - `../../../scripts/import_semrush.py`：离线 Semrush 原始导出标准化工具，自动生成待复核结果，不自动写入证据主库。
+
+## 原始 Semrush 导出复核（v1.3）
+
+已找回 Tap BPM、Piano Chord、Convert Units 三项研究的 6 份真实无表头 TSV，共 2,800 行。研究前先执行 `python scripts/traffic_site.py lookup <domain>` 和 `python scripts/audit_rank_exports.py --verify-metadata`。需要复算原件时在**私有目录**运行 `python scripts/audit_rank_exports.py --source-dir <private-folder> --project <tap-bpm|piano-chord|convert-units>`；不能把原始文件复制到 GitHub。
+
+必须区分：原始排名**记录行数**、按 `domain+keyword+URL` 去重的排名行数、不同关键词**文本**数、不同搜索意图数和实际**功能页面数**。去重样本估算流量不是整站访问量、不是工具页访问量，尤其不是后来者成功证据。核对 `data/original-exports.csv`、`data/audits/` 与 `data/SCHEMA.md` 后再引用旧指标；来源日期来自原研究方案，不能称为今天新鲜流量。

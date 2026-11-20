@@ -1,4 +1,4 @@
-# Traffic Site Playbook · v1.2
+# Traffic Site Playbook · v1.3
 
 专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
@@ -13,7 +13,10 @@
 | [.agents/skills/traffic-site-playbook/templates/](.agents/skills/traffic-site-playbook/templates/) | 竞品报告与上线验收模板 |
 | [data/](data/) | 候选、证据、决策和来源台账（4 张 CSV）；可追溯但不是实时数据 |
 | [scripts/traffic_site.py](scripts/traffic_site.py) | CLI：去重、证据校验、购域名 GO 门禁、数据过期提醒 |
-| [scripts/import_semrush.py](scripts/import_semrush.py) | 将 Semrush CSV/TSV 转为**待审查**数据，不自动写入可信证据 |
+| [scripts/import_semrush.py](scripts/import_semrush.py) | 将带表头的 Semrush CSV/TSV 转为**待审查**数据，不自动写入可信证据 |
+| [scripts/audit_rank_exports.py](scripts/audit_rank_exports.py) | 对已找回的无表头 Semrush 原始导出执行哈希、行数、去重及样本估流复算 |
+| [data/original-exports.csv](data/original-exports.csv) | 6 份原始排名导出登记（2,800 行，仅记录指纹与元数据） |
+| [data/audits/](data/audits/) | Tap BPM、Piano Chord、Convert Units 三份可复核审计摘要 |
 | [tests/](tests/) | 真实和合成案例回归测试 |
 | [.github/workflows/validate.yml](.github/workflows/validate.yml) | GitHub Actions 自动校验 |
 
@@ -27,6 +30,7 @@
 
 ```bash
 python scripts/traffic_site.py validate
+python scripts/audit_rank_exports.py --verify-metadata
 python scripts/traffic_site.py lookup taptempo.io
 python scripts/traffic_site.py lookup https://www.tapbpmnow.com/some-page
 python scripts/traffic_site.py decision tap-bpm
@@ -56,4 +60,26 @@ python -m unittest discover -s tests -v
 数据是**历史案例样本**，不是完整的用户历史数据自动同步库。新增 Semrush 截图、CSV 或过去案例需逐条补录，验证结论不能超出证据。
 
 
-版本：2026-11-20 · v1.2 · 私有项目仓库。
+## V1.3 原始 Semrush 导出补证（2026-11-20）
+
+已重新定位并通过 SHA-256 校验 **6 份原始 Semrush 排名导出，共 2,800 行**。它们仍保存在你的私有 Library，仓库只保存可查找的原件标识、SHA-256、审计结果和复核脚本，不上传私有原始排名表。按 `domain + keyword + URL` 去重，保留同一键的最高估算流量记录：
+
+| 研究项目 | 原始行 | 去重排名行 | 不同关键词文本 | 去重样本排名流量估算合计 |
+| --- | ---: | ---: | ---: | ---: |
+| Tap BPM：3 个竞品 | 600 | 570 | 462 | 42,078 |
+| Piano Chord：pianochord.org 两份导出 | 1,600 | 1,186 | 1,142 | 69,606 |
+| Convert Units：convert-units.info | 600 | 595 | 546 | 12,949 |
+
+**上述最后一列不是域名总自然流量，也不是单个工具页面流量，绝不能预测我们的新站收入或排名。** 历史 Domain Overview 指标继续单独保存在 `evidence.csv`，这些导出仅补充关键词排名来源。站龄、后来者非品牌流量、独立工具页增长仍未验证，不能因此升级购域名结论。
+
+在已私下恢复原始文件的本机运行（文件名必须与目录清单完全一致）：
+
+```bash
+python scripts/audit_rank_exports.py --source-dir /private/semrush-originals --project tap-bpm
+python scripts/audit_rank_exports.py --source-dir /private/semrush-originals --project piano-chord
+python scripts/audit_rank_exports.py --source-dir /private/semrush-originals --project convert-units
+```
+
+CI 仅运行 `--verify-metadata` 检查提交的证据指纹和汇总内部一致性，不可能访问私有 Library 的原始文件。详见 [SCHEMA 与复算说明](data/SCHEMA.md)。
+
+版本：2026-11-20 · v1.3 · 私有项目仓库。

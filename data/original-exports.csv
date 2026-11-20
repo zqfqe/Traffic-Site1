@@ -1,0 +1,7 @@
+project_id,domain,source_id,source_filename,sha256,expected_raw_rows,expected_unique_rows,expected_sample_traffic,expected_columns,traffic_column_index,scope_country,report_snapshot_date
+tap-bpm,taptempo.io,semrush-taptempo-20261118-positions,粘贴的文本 (3)(4).txt,ff6308051b8fe05c27bc2261cccbfef6666c1d1783d5dc5869f8ae9994782a04,300,282,31398,11,4,US,2026-11-18
+tap-bpm,anotherproducer.com,semrush-anotherproducer-20261118-positions,粘贴的文本 (1)(20261120-024019).txt,78e24799af9f55e11a9b9c05ba96877704c0a66e196987a78d763240e036bcbf,200,193,6783,10,4,US,2026-11-18
+tap-bpm,pitchchanger.io,semrush-pitchchanger-20261118-positions,粘贴的文本 (2)(20261120-024051).txt,a959576a7f59835337ec30847a1f1eb2e13e96c13d64f8f27f59e827ac3fbab7,100,95,3897,11,4,US,2026-11-18
+piano-chord,pianochord.org,semrush-pianochord-20261109-part1,粘贴的文本 (1)(20261111-080316).txt,ecd78f67d4207fa049bb1c33b202173b94747f421baad41051253950229fd100,1000,748,60667,10,4,US,2026-11-09
+piano-chord,pianochord.org,semrush-pianochord-20261109-part2,粘贴的文本 (2)(20261111-080444).txt,f6e95cf2ae68ed4d01dd1f89761412f2097c4f710ec9ed4ed803d6c6cddc8f74,600,563,11556,10,4,US,2026-11-09
+convert-units,convert-units.info,semrush-convert-units-20261031-export,粘贴的文本 (1)(20261101-090504).txt,2f6732f80447583d00aeeb4405c4110886b95c3c3ad1f613d3d3b21a0e5495b0,600,595,12949,12,5,US,2026-10-31

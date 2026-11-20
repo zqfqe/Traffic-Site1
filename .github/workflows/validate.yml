@@ -15,6 +15,8 @@ jobs:
           python-version: '3.12'
       - name: Validate evidence, schema, skill references and decision gates
         run: python scripts/traffic_site.py validate
+      - name: Verify six original Semrush export audit manifests
+        run: python scripts/audit_rank_exports.py --verify-metadata
       - name: Run regression suite
         run: python -m unittest discover -s tests -v
       - name: Audit historical evidence freshness without changing the decisions
