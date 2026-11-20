@@ -1,0 +1,5 @@
+Keyword,Position,Volume,KD,Traffic,URL
+"tap tempo",4,18100,28,500,https://example-tool.com/
+"tap tempo",6,18100,28,300,https://example-tool.com/
+"tap bpm",9,12100,29,75,https://example-tool.com/
+"irrelevant",52,1000,44,0,https://other-site.com/page

@@ -17,3 +17,7 @@ jobs:
         run: python scripts/traffic_site.py validate
       - name: Run regression suite
         run: python -m unittest discover -s tests -v
+      - name: Audit historical evidence freshness without changing the decisions
+        run: python scripts/traffic_site.py freshness --max-age-days 90
+      - name: Smoke-test Semrush CSV staging without network calls
+        run: python scripts/import_semrush.py tests/fixtures/semrush_positions.csv --report positions --domain example-tool.com --country US --date 2026-11-20 --output /tmp/semrush-test

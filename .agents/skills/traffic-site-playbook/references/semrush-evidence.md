@@ -31,3 +31,12 @@
 ## 结构化落库
 
 报告结果需关联 `data/evidence.csv` 的 `evidence_id`，注明 Semrush 国别、数据日期、来源截图/报告标识、工具页 URL 和已核实或未知的非品牌流量。Semrush Domain Overview 的整个域流量不能填为工具页流量。用户提供的截图若没有可公开 URL，可以使用准确的私有证据标识 `source_reference`，不得伪造网页来源链接。
+
+
+## V1.2 原始证据与自动导入规范
+
+1. 每张可识别 Semrush 域名的截图：记录原始文件名、域名、所选国家、截图日期，优先写入 `data/sources.csv` 的单独 `source_id`；若有真实文件可计算 SHA-256。多个截图混在一个合集但无法逐张对应时，标记 `BUNDLE_NOT_PER_ROW`，不能把合集当特定域名强证据。
+2. 一份历史方案文档即使包含 Semrush 数字，仍应标注 `DERIVED_DOCUMENT`，不能假装已经保存原始 Semrush 导出。只有聊天摘要时标 `CHAT_SUMMARY_ONLY`。
+3. Semrush CSV/TSV：通过 `python scripts/import_semrush.py 导出文件.csv --report positions --domain example.com --country US --date 2026-11-20` 标准化。`pages` 报告改用 `--report pages`。脚本记录源文件哈希、重复关键词+URL、跨站 URL、缺失字段；不会合计重复排名流量，更不会据此计算本站预期流量。
+4. 先人工审查 `staging/semrush` 生成的文件，再追加 `data/evidence.csv` 和来源登记。**必须保留日期、国家、页面 URL 和能重找的原件位置**。导入程序不是 Semrush 连接器，不会实时查排名。
+5. `python scripts/traffic_site.py freshness --max-age-days 90` 仅提示旧报告可能过时。不能把过期数据自动改成零，也不能把新上传的旧月份报告记为今天。

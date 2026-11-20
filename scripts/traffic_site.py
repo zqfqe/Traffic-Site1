@@ -20,6 +20,7 @@ DATA = ROOT / 'data'
 CANDIDATES = DATA / 'candidates.csv'
 EVIDENCE = DATA / 'evidence.csv'
 DECISIONS = DATA / 'decisions.csv'
+SOURCES = DATA / 'sources.csv'
 
 ALLOWED_STATUSES = {'RESEARCHED', 'HEAD_COMPETITOR', 'PENDING_NEW_ENTRANT_VALIDATION', 'PENDING_OTHER_EVIDENCE', 'NO_GO', 'BUILT', 'GO'}
 ALLOWED_ROLES = {'PROJECT', 'HEAD', 'FOLLOWER_CANDIDATE', 'HISTORICAL'}
@@ -31,6 +32,7 @@ FIELDS = {
   'candidates': ['project_id','domain','role','target_country','language','status','first_seen','notes'],
   'evidence': ['evidence_id','project_id','domain','role','observed_date','country','source_report','source_reference','organic_traffic_est','organic_keywords','referring_domains','tool_page_url','tool_page_traffic_est','nonbrand_tool_traffic_est','first_launch_date','launch_source','growth_evidence','success_grade','cohort_verified','notes'],
   'decisions': ['decision_id','project_id','decision_date','status','demand_verified','serp_verified','differentiation_verified','technical_verified','cost_verified','follower_evidence_id','rationale','next_action'],
+  'sources': ['source_id','source_type','source_date','country','title','source_location','sha256','verification_level','notes'],
 }
 
 class RegistryError(ValueError):
@@ -94,7 +96,7 @@ def is_yes(value: str) -> bool:
     return value == 'yes'
 
 
-def validate_rows(candidates: list[dict[str,str]], evidence: list[dict[str,str]], decisions: list[dict[str,str]]) -> list[str]:
+def validate_rows(candidates: list[dict[str,str]], evidence: list[dict[str,str]], decisions: list[dict[str,str]], sources: list[dict[str,str]] | None = None) -> list[str]:
     errors: list[str] = []
     project_ids: set[str] = set()
     candidate_keys: set[tuple[str,str]] = set()
@@ -194,7 +196,68 @@ def validate_rows(candidates: list[dict[str,str]], evidence: list[dict[str,str]]
                     errors.append(f'{label}: GO blocked — evidence is not a same-project verified A-class follower')
             for key in ['demand_verified','serp_verified','differentiation_verified','technical_verified','cost_verified']:
                 if not is_yes(row[key]): errors.append(f'{label}: GO blocked — {key} not verified')
+    if sources is not None:
+        errors.extend(validate_sources(sources))
+        source_map = {x['source_id']: x for x in sources}
+        for row in evidence:
+            ref = row['source_reference']
+            if ref.startswith('src:'):
+                sid = ref[4:]
+                if sid not in source_map:
+                    errors.append(f'evidence[{row["evidence_id"]}]: linked source {sid!r} missing from sources.csv')
+                elif row['success_grade'] == 'A' and source_map[sid]['verification_level'] in {'CHAT_SUMMARY_ONLY', 'BUNDLE_NOT_PER_ROW'}:
+                    errors.append(f'evidence[{row["evidence_id"]}]: A-grade cannot cite weak or unlinked summary as primary proof')
     return errors
+
+
+def validate_sources(sources: list[dict[str,str]], root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    ids: set[str] = set()
+    for row in sources:
+        sid = row['source_id']
+        label = f'source[{sid}]'
+        if not ID_RE.fullmatch(sid): errors.append(f'{label}: invalid source_id')
+        if sid in ids: errors.append(f'{label}: duplicate source_id')
+        ids.add(sid)
+        if row['source_type'] not in {'USER_SCREENSHOT','USER_SCREENSHOT_BUNDLE','USER_RESEARCH_DOCUMENT','USER_SEMRUSH_EXPORT','HISTORICAL_CHAT','REPO_RECORD'}:
+            errors.append(f'{label}: unknown source_type')
+        if row['source_date'] and not is_iso_date(row['source_date']): errors.append(f'{label}: invalid source_date')
+        if row['country'] and not COUNTRY_RE.fullmatch(row['country']): errors.append(f'{label}: invalid country')
+        if not row['title']: errors.append(f'{label}: missing title')
+        loc = row['source_location']
+        if not loc.startswith(('library:', 'conversation:', 'chat:', 'repo:')) or len(loc.split(':',1)[1]) == 0:
+            errors.append(f'{label}: source_location must be an explicit library/conversation/chat/repo locator')
+        if row['verification_level'] not in {'ORIGINAL_AVAILABLE','DERIVED_DOCUMENT','CHAT_SUMMARY_ONLY','BUNDLE_NOT_PER_ROW'}:
+            errors.append(f'{label}: invalid verification_level')
+        sha = row['sha256']
+        if sha and not re.fullmatch(r'[a-f0-9]{64}', sha): errors.append(f'{label}: invalid SHA-256')
+        if loc.startswith('repo:'):
+            relative = loc[5:]
+            full = (root / relative).resolve()
+            if not full.is_relative_to(root.resolve()) or not full.is_file():
+                errors.append(f'{label}: repo evidence location missing or outside repository')
+            elif sha:
+                import hashlib
+                if hashlib.sha256(full.read_bytes()).hexdigest() != sha:
+                    errors.append(f'{label}: repo source SHA-256 mismatch')
+        if row['verification_level'] == 'ORIGINAL_AVAILABLE' and not sha:
+            errors.append(f'{label}: ORIGINAL_AVAILABLE requires a content hash')
+    return errors
+
+
+def freshness_report(evidence: list[dict[str,str]], as_of: dt.date, max_age_days: int=90) -> dict:
+    if max_age_days < 0: raise RegistryError('max_age_days must be >= 0')
+    stale = []
+    future = []
+    current = []
+    for r in evidence:
+        date = dt.date.fromisoformat(r['observed_date'])
+        age = (as_of-date).days
+        item = {'evidence_id':r['evidence_id'], 'domain':r['domain'], 'country':r['country'], 'observed_date':r['observed_date'], 'age_days':age}
+        if age < 0: future.append(item)
+        elif age > max_age_days: stale.append(item)
+        else: current.append(item)
+    return {'as_of':as_of.isoformat(),'max_age_days':max_age_days,'stale':stale,'future_dated':future,'within_window_count':len(current),'total':len(evidence), 'note':'Evidence freshness is a warning, not proof of truth or an automatic rejection. It cannot certify Google rankings.'}
 
 
 def validate_repository(root: Path = ROOT) -> list[str]:
@@ -225,7 +288,7 @@ def check_all(root: Path=ROOT) -> tuple[dict[str,int],list[str]]:
         tables={kind:read_table(kind,data) for kind in FIELDS}
     except RegistryError as e:
         return {},[str(e)]
-    problems=validate_rows(tables['candidates'],tables['evidence'],tables['decisions'])
+    problems=validate_rows(tables['candidates'],tables['evidence'],tables['decisions'],tables['sources'])
     problems.extend(validate_repository(root))
     counts={name:len(rows) for name,rows in tables.items()}
     return counts,problems
@@ -255,6 +318,9 @@ def main(args=None) -> int:
     p.add_argument('domain')
     p=subs.add_parser('decision',help='Inspect recorded decision and follower success evidence')
     p.add_argument('project_id')
+    fresh=subs.add_parser('freshness',help='List evidence older than the given window; does not fetch new SEO data')
+    fresh.add_argument('--as-of',default=dt.date.today().isoformat(),help='YYYY-MM-DD, default today')
+    fresh.add_argument('--max-age-days',type=int,default=90)
     parsed=parser.parse_args(args)
     try:
         if parsed.action=='validate':
@@ -262,11 +328,15 @@ def main(args=None) -> int:
             if errors:
                 print(json.dumps({'valid':False,'counts':counts,'errors':errors},ensure_ascii=False,indent=2))
                 return 1
-            print(json.dumps({'valid':True,'counts':counts,'note':'Schema gates passed; source facts require human verification.'},ensure_ascii=False,indent=2))
+            print(json.dumps({'valid':True,'counts':counts,'note':'Schema gates passed; linked references are recorded, but source facts still require human verification.'},ensure_ascii=False,indent=2))
         elif parsed.action=='lookup':
             print(json.dumps(lookup_domain(parsed.domain),ensure_ascii=False,indent=2))
         elif parsed.action=='decision':
             print(json.dumps(project_decisions(parsed.project_id),ensure_ascii=False,indent=2))
+        elif parsed.action=='freshness':
+            if not is_iso_date(parsed.as_of): raise RegistryError('Invalid --as-of date; use YYYY-MM-DD')
+            evidence=read_table('evidence')
+            print(json.dumps(freshness_report(evidence,dt.date.fromisoformat(parsed.as_of),parsed.max_age_days),ensure_ascii=False,indent=2))
         return 0
     except RegistryError as error:
         print(f'ERROR: {error}',file=sys.stderr)

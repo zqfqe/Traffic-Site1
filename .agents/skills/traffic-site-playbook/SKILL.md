@@ -3,7 +3,7 @@ name: traffic-site-playbook
 description: 研究、筛选、验证、建设和验收免费 Google SEO 流量站（以展示广告变现的浏览器工具站）。遇到“找新的流量站、分析竞品、购域名前可行性、验证后来者/模仿者、新站 SEO 入场机会、Semrush 数据、继续建站、功能关键词全部部署、Cloudflare/AdSense 验收”等任务时使用。要求先验证真实竞争和后发者成功案例，再决定购域名；以证据分级、去重、可复现工程验收为核心。
 ---
 
-# 流量站全流程操作 Skill（v1.1，2026-11-20）
+# 流量站全流程操作 Skill（v1.2，2026-11-20）
 
 ## 目标与固定原则
 
@@ -22,8 +22,9 @@ description: 研究、筛选、验证、建设和验收免费 Google SEO 流量�
 
 ## 程序化核查（有本地 Python 环境时必须执行）
 
-- 从仓库根目录运行 `python scripts/traffic_site.py lookup <domain>` 去重，再跑 `python scripts/traffic_site.py validate`；需要评估购域名结论时运行 `python scripts/traffic_site.py decision <project_id>`。
-- 所有来源必须记录国家、观察日期、报告或截图依据。**脚本只检查字段和决策一致性，不能替代 Semrush 真实核验，也不能自动判断新站真正独立。**
+- 从仓库根目录运行 `python scripts/traffic_site.py lookup <domain>` 去重，再跑 `python scripts/traffic_site.py validate`；需要评估购域名结论时运行 `python scripts/traffic_site.py decision <project_id>`；必要时运行 `python scripts/traffic_site.py freshness --max-age-days 90` 提醒重新取数。
+- 所有来源必须记录国家、观察日期、报告或截图依据；优先以 `data/sources.csv` 的 `source_id`、私有文件库定位、原件 SHA-256 和证据级别，关联 `data/evidence.csv` 的 `source_reference=src:<source_id>`。**脚本只检查字段和决策一致性，不能替代 Semrush 真实核验，也不能自动判断新站真正独立。**
+- 新的 Semrush CSV/TSV 必须先通过 `python scripts/import_semrush.py <file> --report positions|pages --domain <domain> --country US --date YYYY-MM-DD` 生成待审查文件；不得自动把数据写成 A 级成功案例。
 - 根目录 `data/` 为结构化台账；`references/research-register.md` 只是历史快照，不得把旧指标当实时排名。
 - GitHub 仓库当前的 Skill 入口是 `.agents/skills/traffic-site-playbook/SKILL.md`，不要在根目录复制维护另一份版本。
 
@@ -51,7 +52,7 @@ description: 研究、筛选、验证、建设和验收免费 Google SEO 流量�
 
 ## 验证与事实表述底线
 
-- Semrush/Similarweb 流量是**第三方估算**，不等于真实访问日志；时间、国家、报告必须标明。
+- Semrush/Similarweb 流量是**第三方估算**，不等于真实访问日志；时间、国家、报告必须标明。来源级别明确区分 `ORIGINAL_AVAILABLE`、`DERIVED_DOCUMENT`、`CHAT_SUMMARY_ONLY`；无页级非品牌与上线证据时不能由高域名流量推断后来者成功。
 - 关键词搜索量不是本站流量；KD 低不等于入场容易；已写代码/部署关键词 ≠ Google 已收录/有排名。
 - GitHub CI 通过 ≠ Cloudflare 已部署；本地体积估算 ≠ Lighthouse 分数；预览版 `noindex` ≠ 正式站已 SEO 上线。
 - 用户明确要求开发并已有已授权仓库：能修改、测试、推送、核验时直接做；不能完成就具体说明缺口，不虚构 SHA、验收数据和成功结果。
@@ -74,4 +75,5 @@ description: 研究、筛选、验证、建设和验收免费 Google SEO 流量�
 - `templates/candidate-report.md`：单个候选完整评价模板。
 
 - `templates/release-checklist.json`：五层上线状态验收项。
-- `../../../data/SCHEMA.md`：结构化证据及决策 CSV 字段。
+- `../../../data/SCHEMA.md`：结构化候选、证据、决策及来源 CSV 字段。
+- `../../../scripts/import_semrush.py`：离线 Semrush 原始导出标准化工具，自动生成待复核结果，不自动写入证据主库。
