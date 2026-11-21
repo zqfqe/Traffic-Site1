@@ -1,0 +1,108 @@
+{
+  "as_of": "2026-11-21",
+  "country": "US",
+  "report": "Semrush Organic Research Positions top 100 original headerless TSV",
+  "method": "keyword lowercase+trim and URL trailing slash normalized; keep maximum estimated rank-row traffic per keyword+URL; do not interpret rank-sample sums as official Domain Overview or Pages/Analytics traffic",
+  "abacktools.com": {
+    "report_date": "2026-11-19",
+    "source_original": "粘贴的文本 (1)(1).txt",
+    "sha256": "d2a5dd6fed736683777a5da88964a326034a3860c1f6333f5bff2469639ece23",
+    "rows": 100,
+    "unique_keyword_texts": 96,
+    "unique_keyword_url": 97,
+    "unique_url": 64,
+    "raw_sum": 6195,
+    "dedup_sample_traffic": 6142,
+    "kd": {
+      "le29": {
+        "rows": 65,
+        "sample_traffic": 3340
+      },
+      "30to59": {
+        "rows": 18,
+        "sample_traffic": 2337
+      },
+      "ge60": {
+        "rows": 14,
+        "sample_traffic": 465
+      }
+    },
+    "tool_url_sample_traffic_aggregate": 5634,
+    "selected_tool_urls": [
+      [
+        "https://abacktools.com/tools/math/calculators/date-add-subtract-calculator",
+        448
+      ],
+      [
+        "https://abacktools.com/tools/audio-video/audio/wav-compressor",
+        186
+      ],
+      [
+        "https://abacktools.com/tools/data/text-utilities/morse-code-translator",
+        570
+      ],
+      [
+        "https://abacktools.com/tools/math/calculators/prime-number-checker",
+        700
+      ],
+      [
+        "https://abacktools.com/tools/math/calculators/pythagorean-theorem-calculator",
+        313
+      ]
+    ],
+    "caution": "No verified Pages estimate or first-party clicks; ESP 8K reported in Nov20 GLOBAL overview is a separate database country estimate."
+  },
+  "moldraw.com": {
+    "report_date": "2026-11-19",
+    "source_original": "粘贴的文本 (2).txt",
+    "sha256": "a971f8c63834b048f830754fdbec7fdf6cdfa6df6a294baea15d961b64984114",
+    "rows": 100,
+    "unique_keyword_texts": 95,
+    "unique_keyword_url": 96,
+    "unique_url": 44,
+    "raw_sum": 7422,
+    "dedup_sample_traffic": 7282,
+    "kd": {
+      "le29": {
+        "rows": 53,
+        "sample_traffic": 3658
+      },
+      "30to59": {
+        "rows": 41,
+        "sample_traffic": 3029
+      },
+      "ge60": {
+        "rows": 2,
+        "sample_traffic": 595
+      }
+    },
+    "selected_url_estimates": [
+      [
+        "https://www.moldraw.com/",
+        2432
+      ],
+      [
+        "https://www.moldraw.com/tools/free-chem-tools/interactive-periodic-table.html",
+        1057
+      ],
+      [
+        "https://www.moldraw.com/tools/free-chem-tools/ap-chemistry-score-calculator.html",
+        590
+      ],
+      [
+        "https://www.moldraw.com/tools/free-chem-tools/significant-figures-calculator.html",
+        379
+      ],
+      [
+        "https://www.moldraw.com/tools/free-chem-tools/smiles-to-structure.html",
+        248
+      ]
+    ],
+    "brand_like_sample_traffic": 1512,
+    "brand_like_keywords": [
+      "mol draw",
+      "moldraw"
+    ],
+    "caution": "Branded/near-branded 1512 sampled traffic and many element-information URLs; not solely chemical structure editor Page traffic."
+  }
+}
