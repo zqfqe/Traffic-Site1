@@ -1,0 +1,135 @@
+{
+  "project_id": "tally-counter-us",
+  "audit_date": "2026-11-21",
+  "report_status": "UNVERIFIED_STRICT_70_70",
+  "urls": {
+    "head": "https://tallycount.app/",
+    "later_entrant": "https://tallycountertool.com/"
+  },
+  "same_task": "Manual click tally increment/decrement counter, free landing-page tool",
+  "country": "US",
+  "language": "en",
+  "head_us_semrush": {
+    "report_period": "2026-11-19 screenshot",
+    "semrush_pages_tool_url_monthly_organic_est": 45100,
+    "tool_home_organic_share_percent": 99.92,
+    "tool_home_ranked_keywords": 895,
+    "raw_original_filename": "粘贴的文本 (1)(20261121-034253).txt",
+    "raw_sha256": "cff496ce37f6030ec90cdd63e0db920b0a8847a08347810dd1e03ee4311a9b37",
+    "raw_rows": 100,
+    "dedup_keyword_url_pairs": 94,
+    "dedup_rank_traffic_sample": 33319,
+    "numeric_rank_rows": 91,
+    "numeric_rank_traffic_sample": 29518,
+    "kd_le29_numeric_pairs": 19,
+    "kd_le29_numeric_rank_traffic_sample": 1445
+  },
+  "later_entrant_global_overview": {
+    "report_date": "2026-11-20",
+    "global_monthly_organic_est": 7300,
+    "global_ranked_keywords_est": 1600,
+    "india_monthly_organic_est": 2000,
+    "us_monthly_organic_est": 1100,
+    "france_monthly_organic_est": 226,
+    "authority_score": 11,
+    "referring_domains": 948,
+    "global_nonbrand_share_percent_displayed": 100,
+    "screen_filename": "屏幕截图 2026-11-21 114832.png",
+    "screen_sha256": "06ee8429619d36cda4ac49f7d5169efae8dac2ae97c468a07a11ee5868800045"
+  },
+  "later_entrant_us_pages": {
+    "report_month": "2026-10",
+    "us_monthly_organic_est_rounded": 1600,
+    "free_home_share_percent": 99.8,
+    "free_home_ranked_keywords": 500,
+    "all_ranked_pages": 7,
+    "first_blog_traffic_est": 3,
+    "other_page_traffic_displayed": 0,
+    "screen_filename": "屏幕截图 2026-11-21 114903.png",
+    "screen_sha256": "55662990973161249a5b7c51e462be60af87efeee4d2b504646a9728040ead4d"
+  },
+  "later_entrant_us_positions": {
+    "report_month": "2026-10",
+    "us_monthly_organic_est_rounded": 1600,
+    "site_ranked_keywords": 544,
+    "raw_original_filename": "粘贴的文本 (1)(20261121-034941).txt",
+    "raw_sha256": "665dafbb84af569fd630ec670a7ba0214e6013ddc4ef1243b7ce893193791da6",
+    "positions_screenshot": "屏幕截图 2026-11-21 114932.png",
+    "positions_screen_sha256": "5af2748f38e9ecf22f478a13d21c01542190ed4f2eedb3f0b720d704c5b43f50",
+    "raw_rows": 100,
+    "raw_rank_traffic_sample": 1518,
+    "dedup_keyword_url_pairs": 97,
+    "dedup_rank_traffic_sample": 1424,
+    "numeric_rank_rows": 94,
+    "numeric_rank_traffic_sample": 1410,
+    "ai_only_rows": 3,
+    "ai_only_rank_traffic_sample": 14,
+    "kd_le29_numeric_pairs": 27,
+    "kd_le29_numeric_rank_traffic_sample": 132,
+    "kd_le29_numeric_traffic_share_percent": 9.36,
+    "top_terms_numeric_total_pct": 59.01
+  },
+  "cross_url_same_word": {
+    "method": "Casefold + Unicode NFKC + whitespace normalized exact keyword, URL normalized, max rank traffic for duplicated SERP feature rows; strip 3 obvious brand-navigation keywords. Comparing head top100 with later entrant first100, different dates.",
+    "shared_exact_keywords_in_full_100_samples_before_brand_exclusion": 47,
+    "follower_top20_valid_nonbrand_keywords": 20,
+    "top20_exact_shared_keywords_confirmed_in_head_first100": 13,
+    "top20_shared_count_fraction_lower_bound": 0.65,
+    "top20_follower_traffic_sample_total": 1192,
+    "top20_confirmed_shared_traffic": 1082,
+    "top20_shared_traffic_fraction_lower_bound": 0.907718,
+    "follower_first100_valid_nonbrand_rank_traffic_sample_total": 1422,
+    "follower_first100_confirmed_shared_keyword_rank_traffic": 1197,
+    "first100_shared_weighted_traffic_fraction_lower_bound": 0.841772,
+    "alternative_exclude_possibly_other_brand_locounter": {
+      "top20_shared_count": 12,
+      "top20_total_count": 20,
+      "top20_shared_fraction": 0.6,
+      "top20_shared_traffic_fraction": 0.897278,
+      "first100_shared_weighted_traffic_fraction": 0.834802
+    },
+    "alternative_exclude_both_locounter_and_tele_counter": {
+      "top20_shared_count": 12,
+      "top20_total_count": 20,
+      "top20_shared_fraction": 0.6,
+      "top20_shared_traffic_fraction": 0.843583,
+      "first100_shared_weighted_traffic_fraction": 0.766598
+    },
+    "head_ranked_keywords_total": 895,
+    "head_exported_original_rank_rows": 100,
+    "later_entrant_ranked_keywords_total": 544,
+    "later_entrant_exported_original_rank_rows": 100,
+    "reason_unverified": "First100 source only on both sides, head may rank missing top20 follower keywords among 795 other positions; cannot declare true <70% or >=70% exact keyword ratio. Weighted overlap first100 is incomplete, not sitewide actual tool URL traffic."
+  },
+  "dating": {
+    "head_external_product_exists_on_or_before": "2021-02-03",
+    "later_entrant_rdap_registration_utc": "2025-05-05T13:15:20Z",
+    "later_entrant_sale_listing_exists": "2026-07-31",
+    "first_actual_tool_launch": "UNKNOWN",
+    "previous_domain_or_owner_and_redirects": "UNVERIFIED",
+    "rdap_source": "https://rdap.verisign.com/com/v1/domain/TALLYCOUNTERTOOL.COM"
+  },
+  "growth_and_risks": {
+    "us_2026_oct_home_est": 1600,
+    "us_2026_nov20_domain_est": 1100,
+    "global_late2026_site_est": 7300,
+    "site_rd": 948,
+    "source_is_two_different_reporting_periods": true,
+    "us_3_6_12_month_homepage_nonbrand_trend": "NOT VERIFIED",
+    "paid_backlinks_or_old_domain_migration": "NOT VERIFIED",
+    "seller_claims_only": {
+      "gsc_google_clicks_month": 8000,
+      "adsense_monthly_usd": 35,
+      "gsc_monthly_claim_range": "8K–9K"
+    }
+  },
+  "decision": "PENDING_NEW_ENTRANT_VALIDATION",
+  "no_domain_purchase": true,
+  "notes": [
+    "The Semrush October Pages home tool 1.6K and November 20 US domain 1.1K are different report dates and scopes, do not subtract as direct month-over-month evidence.",
+    "User original rank-row TSV and screenshots remain private and must not be committed to GitHub.",
+    "Official Semrush Pages model and sum(rank-row traffic) are different estimators; do not substitute. No verified AdSense revenue or RPM.",
+    "Seller 8-9K/mo Google clicks and $35/mo are unaudited self-reports.",
+    "Only a matched same-tool task and partial exact-word overlap are demonstrated; head full rank export and weak-growing paired later entrant missing."
+  ]
+}
