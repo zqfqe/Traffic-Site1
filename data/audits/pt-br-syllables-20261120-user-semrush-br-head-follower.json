@@ -1,0 +1,100 @@
+{
+  "audit_date": "2026-11-21",
+  "report_date": "2026-11-20",
+  "country": "BR",
+  "database": "Google Brazil",
+  "task": "Portuguese syllable separation / contador silabas",
+  "decision": "PENDING_NEW_ENTRANT_VALIDATION",
+  "no_domain_purchase": true,
+  "head": {
+    "domain": "separaremsilabas.com",
+    "tool_url": "https://www.separaremsilabas.com/",
+    "worldwide_domain_organic_est": 96700,
+    "brazil_domain_organic_est": 91700,
+    "brazil_domain_organic_keywords": 40500,
+    "source_screen_overview": {
+      "name": "屏幕截图 2026-11-21 154329.png",
+      "sha256": "63d2e15951f70e67ec13f02bb3809ed00437c23e1879ea9e58097def674642c7"
+    },
+    "source_screen_positions": {
+      "name": "屏幕截图 2026-11-21 154401.png",
+      "sha256": "365e5bdf0df22b13ee7a212aba697ee5f448320c92d3c90dc8e2ff79a384af61"
+    },
+    "source_original_positions": {
+      "name": "粘贴的文本 (1)(20261121-074413).txt",
+      "sha256": "aec0d0a0bb7686cd5229617e6d6fa8be8869ab8a339273cd7b6a06af5457d354",
+      "raw_rank_rows": 100,
+      "raw_columns": 11,
+      "unique_keyword_url_pairs_after_dedup": 95,
+      "sum_of_dedup_rank_row_traffic": 23139,
+      "home_unique_keywords": 35,
+      "home_rank_sample_traffic": 13345,
+      "home_sample_share_percent": 57.67,
+      "word_detail_unique_keyword_url_pairs": 60,
+      "word_detail_rank_sample_traffic": 9794,
+      "word_detail_sample_share_percent": 42.33,
+      "home_numeric_ranking_rows": 33,
+      "home_numeric_ranking_sample_traffic": 12533,
+      "home_numeric_rank_kd_le29_keywords": 9,
+      "home_numeric_rank_kd_le29_traffic": 2605,
+      "home_numeric_rank_kd_le29_share_percent": 20.79
+    }
+  },
+  "follower_candidate": {
+    "domain": "gerarapido.com.br",
+    "syllable_tool_url": "https://gerarapido.com.br/contador-silabas",
+    "brazil_domain_organic_est": 23000,
+    "brazil_domain_organic_keywords": 5363,
+    "source_screen_positions": {
+      "name": "屏幕截图 2026-11-21 154430.png",
+      "sha256": "a51d1510818e1a6bdc80090843373b60f5310405b09a35dcd67ba43a2710b0c7"
+    },
+    "source_original_positions": {
+      "name": "粘贴的文本 (2)(3).txt",
+      "sha256": "51ef91e091743d8e65bd21d43b77d9738b35715c69d6d782b35d8c73c6c176db",
+      "raw_rank_rows": 100,
+      "raw_columns": 11,
+      "unique_keyword_url_pairs_after_dedup": 96,
+      "sum_of_dedup_rank_row_traffic": 20874,
+      "syllable_tool_url_top100_rows": 0,
+      "syllable_tool_url_top100_sampled_rank_traffic": 0
+    },
+    "top_three_other_tool_url_sample_traffic": [
+      {
+        "url_path": "/gerador-cpf",
+        "sample_rank_traffic": 9792,
+        "share_of_top100_sample_percent": 46.91,
+        "main_keyword": "gerar cpf",
+        "main_keyword_rank": 1,
+        "main_keyword_kd": 11,
+        "main_keyword_traffic": 9768
+      },
+      {
+        "url_path": "/dado-online",
+        "sample_rank_traffic": 3726,
+        "share_of_top100_sample_percent": 17.85,
+        "main_keyword": "dado online",
+        "main_keyword_rank": 2,
+        "main_keyword_kd": 15,
+        "main_keyword_traffic": 3577,
+        "main_keyword_br_search_volume": 27100
+      },
+      {
+        "url_path": "/sorteador-online",
+        "sample_rank_traffic": 1963,
+        "share_of_top100_sample_percent": 9.4,
+        "main_keyword": "sorteador online",
+        "main_keyword_rank": 5,
+        "main_keyword_kd": 17,
+        "main_keyword_traffic": 1815,
+        "main_keyword_br_search_volume": 60500
+      }
+    ],
+    "top_three_combined_share_of_top100_sample_percent": 74.16,
+    "syllable_page_exists_and_is_browser_local": true,
+    "exact_keyword_overlap_status": "NOT_A_SUCCESSFUL_LATER_ENTRANT_WITH_AVAILABLE_BR_DATA",
+    "unknown_below_export_cutoff": true
+  },
+  "next_action": "STOP gerarapido.com.br as syllable-success follower; compare new BR same syllable site only when it has actual BR URL organic evidence. For head exact page distribution a single outstanding BR Organic Research > Pages top20 report would distinguish homepage and word detail pages. New separate dice market discovered from original export: BR /dado-online pos2 KD15 rank traffic3577, no purchase decision.",
+  "method": "Headerless 11-column positions TSV, NFKC casefold keyword, URL exact normalized, duplicate SERP feature rows keep maximum rank traffic; sample shares never extrapolated to domain Organic Research Pages; latest date of snapshot is 2026-11-20; rank row traffic estimates not actual GSC clicks. Raw files private: public repository stores only hashes and summaries."
+}
