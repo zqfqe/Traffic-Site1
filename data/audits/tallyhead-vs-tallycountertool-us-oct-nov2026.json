@@ -46,7 +46,15 @@
     "first_blog_traffic_est": 3,
     "other_page_traffic_displayed": 0,
     "screen_filename": "屏幕截图 2026-11-21 114903.png",
-    "screen_sha256": "55662990973161249a5b7c51e462be60af87efeee4d2b504646a9728040ead4d"
+    "screen_sha256": "55662990973161249a5b7c51e462be60af87efeee4d2b504646a9728040ead4d",
+    "november_2026_tooltip_from_same_pages_chart": {
+      "observed_source": "original screenshot 屏幕截图 2026-11-21 114903.png",
+      "reference_month": "2026-11",
+      "us_organic_traffic_est": 1086,
+      "organic_ranked_pages": 10,
+      "cited_pages": 2,
+      "data_status": "Semrush historical chart tooltip at capture date November21; likely partial/update cycle, not final November GSC"
+    }
   },
   "later_entrant_us_positions": {
     "report_month": "2026-10",
@@ -107,7 +115,17 @@
     "head_exported_original_rank_rows": 100,
     "later_entrant_ranked_keywords_total": 544,
     "later_entrant_exported_original_rank_rows": 100,
-    "reason_unverified": "First100 source only on both sides, head may rank missing top20 follower keywords among 795 other positions; cannot declare true <70% or >=70% exact keyword ratio. Weighted overlap first100 is incomplete, not sitewide actual tool URL traffic."
+    "reason_unverified": "First100 source only on both sides, head may rank missing top20 follower keywords among 795 other positions; cannot declare true <70% or >=70% exact keyword ratio. Weighted overlap first100 is incomplete, not sitewide actual tool URL traffic.",
+    "new_evidence_missing_top20_exact_keywords": [
+      "3 counter",
+      "multiple tally counter",
+      "multi counter",
+      "multiple counters",
+      "multiple tally counter online",
+      "multiple counter",
+      "counter clicker"
+    ],
+    "note": "One more of 7 currently unmatched follower top20 exact keywords must be present in head other 795 ranked URL terms to meet minimum 14/20=70pct. Head first100 is incomplete; do not conclude 65pct final failure."
   },
   "dating": {
     "head_external_product_exists_on_or_before": "2021-02-03",
@@ -129,7 +147,8 @@
       "gsc_google_clicks_month": 8000,
       "adsense_monthly_usd": 35,
       "gsc_monthly_claim_range": "8K–9K"
-    }
+    },
+    "verified_us_history_correction": "The original US Pages screenshot has OCT2026 1.6K estimated in selected period AND Nov2026 historical tooltip 1086. Single same Semrush dataset shows lower most recent modeled US organic, not sustained linear growth. November may be partial/incomplete; avoid interpreting as final full month."
   },
   "decision": "PENDING_NEW_ENTRANT_VALIDATION",
   "no_domain_purchase": true,
@@ -140,5 +159,18 @@
     "Seller 8-9K/mo Google clicks and $35/mo are unaudited self-reports.",
     "Only a matched same-tool task and partial exact-word overlap are demonstrated; head full rank export and weak-growing paired later entrant missing.",
     "One top100 Positions row is a blog /blogs/the-best-free-online-tool-to-count-anything-instantly with rank traffic3. For strict cross-URL overlap, exclude it. Tool homepage sample is 99 raw rows, 96 dedup, 1,421 rank-sample traffic."
-  ]
+  ],
+  "age_matched_comparator": {
+    "domain": "tapcounter.app",
+    "first_independent_live_evidence": "2026-09-08",
+    "source": "https://firstsited.com/launch/sextyhn4/free-online-tap-tally-counter-tap-counter",
+    "verified_tool_url": "https://tapcounter.app/counters/tally-counter/",
+    "same_task_verified": true,
+    "actual_US_tool_page_SEO": "UNKNOWN",
+    "same_word_keyword_overlap": "UNVERIFIED",
+    "cohort_label": "DATE_VERIFIED_SAME_TASK_CANDIDATE_ONLY; NOT failed or successful matched entrant",
+    "note": "FirstSited discovered Sept7, live Sept8, scan Sept9; third-party contemporaneous website discovery, stronger than domain WHOIS alone."
+  },
+  "advertising_goal_outlook": "Seller claims $35 monthly AdSense but unsupported by invoices. Verified later US modeled SEO was ~1600 in Oct and 1086 Nov tooltip, lowKD numeric rank sample only129, so no evidence of repeatable standalone $300-$800/month ad performance. No speculative RPM asserted.",
+  "next_gate_and_priority": "Do not request previously submitted domain/page/first100 again. Optional only if high value: query head exact URL Semrush Positions rows101-895 for 7 unmatched exact words, latest dated URL-specific follower history, actual referring-domain sample, and age-matched peer US Pages/Positions. Otherwise archive low priority and resume fresh mature free tool niches."
 }
