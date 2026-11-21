@@ -1,0 +1,64 @@
+{
+  "report_date": "2026-11-21",
+  "method": "hash compare user provided re-exports and verify URL-domain integrity before accepting Semrush ranking rows",
+  "sources": {
+    "屏幕截图 2026-11-21 082244.png": "095643c9dfc14e272523b4eabb56d3c6bee7e53ce0740eaa96927fa308954772",
+    "屏幕截图 2026-11-21 082309.png": "4c74e27cf723ef6bee6861f5f4678f807e8fcb854e12ae05fbda84b9063ed2aa",
+    "屏幕截图 2026-11-21 082341.png": "dca0cd9e702fd82bf8bbb96ff2d3d12c0f3caf26cdf84797e76f742588bab1f7",
+    "屏幕截图 2026-11-21 082414.png": "45bb61d9c42f0c55b17d431e1288c19b7f5604b4227f2539a0844181c68fb5af",
+    "粘贴的文本 (1)(2).txt": "bc479d6965078213dfe6eac4ab493e1a718399302c53820c779130e923bdf8f6",
+    "粘贴的文本 (2)(1).txt": "a971f8c63834b048f830754fdbec7fdf6cdfa6df6a294baea15d961b64984114",
+    "粘贴的文本 (3).txt": "a971f8c63834b048f830754fdbec7fdf6cdfa6df6a294baea15d961b64984114"
+  },
+  "comparisons": [
+    {
+      "left": "粘贴的文本 (1)(2).txt",
+      "right": "粘贴的文本 (1)(1).txt",
+      "result": "100 vs100 lines; only row 6 last seen changed from 20小时 to21小时; all traffic, rank, KD, URL stable",
+      "note": "previous Aback original SHA d2a5dd6fed736683777a5da88964a326034a3860c1f6333f5bff2469639ece23"
+    },
+    {
+      "left": "粘贴的文本 (2)(1).txt",
+      "right": "粘贴的文本 (2).txt",
+      "result": "identical SHA256 and 100 rows (MolDraw)"
+    },
+    {
+      "left": "粘贴的文本 (3).txt",
+      "right": "粘贴的文本 (2).txt",
+      "result": "identical SHA256 and 100 rows; NOT RunConvert"
+    }
+  ],
+  "screenshot_mismatch": {
+    "file": "屏幕截图 2026-11-21 082341.png",
+    "top_report_domain": "runconvert.com",
+    "top_summary_US_organic_traffic_approx": 1400,
+    "ranked_keywords_summary_approx": 2800,
+    "observed_ranked_row_domains": [
+      "www.moldraw.com"
+    ],
+    "first_two_ranked_keywords": [
+      "mol draw",
+      "moldraw"
+    ],
+    "quarantine_rank_table": true,
+    "cause": "unverified (could be stale interface or incorrect export; do not assume)"
+  },
+  "runconvert_global_organic_overview": {
+    "file": "屏幕截图 2026-11-21 082414.png",
+    "date_selected": "2026-11-20",
+    "global_organic_estimate": 17600,
+    "global_keywords_estimate": 17300,
+    "authority_score": 11,
+    "referring_domains_estimate": 2300,
+    "backlinks_estimate": 3600,
+    "by_country_estimated": {
+      "BD": 3800,
+      "CO": 1800,
+      "US": 1400,
+      "OTHER": 10600
+    },
+    "wav_page_organic_traffic_estimate": null
+  },
+  "gate": "PENDING_NEW_ENTRANT_VALIDATION",
+  "caution": "No RunConvert WAV Positions export or Organic Research Pages report available. No A grade follower success. Official website states heavy file conversions are handled by servers, with paid API credits; do not infer a zero-fixed-cost clone from global organic growth."
+}
