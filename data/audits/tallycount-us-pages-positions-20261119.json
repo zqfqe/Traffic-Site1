@@ -1,0 +1,115 @@
+{
+  "audit_id": "tallycount-us-page-keywords-20261121",
+  "project_id": "tally-counter-us",
+  "domain": "tallycount.app",
+  "country": "US",
+  "source_dates": {
+    "global_domain_overview": "2026-11-20",
+    "us_pages": "2026-11-19",
+    "us_positions": "2026-11-19"
+  },
+  "sources": [
+    {
+      "kind": "user Semrush screenshot",
+      "filename": "屏幕截图 2026-11-21 114157.png",
+      "sha256": "c4d7e32faa2d4f68a19061cc296bcc86730ce85b63ae0c626c332baae55a81ce"
+    },
+    {
+      "kind": "user Semrush Organic Research Pages screenshot",
+      "filename": "屏幕截图 2026-11-21 114221.png",
+      "sha256": "88989e5c1d77c5e077e852e27e8fcaee28fef97f62dd174680af31f37abcd929"
+    },
+    {
+      "kind": "user Semrush Organic Research Positions screenshot",
+      "filename": "屏幕截图 2026-11-21 114245.png",
+      "sha256": "7355c8197c76a1f38f86c2fe3348725f0fe34e657520111d5888ccfc45febf93"
+    },
+    {
+      "kind": "user Semrush US first100 headerless 11-column TSV",
+      "filename": "粘贴的文本 (1)(20261121-034253).txt",
+      "sha256": "cff496ce37f6030ec90cdd63e0db920b0a8847a08347810dd1e03ee4311a9b37"
+    }
+  ],
+  "observed_metrics": {
+    "global_domain_organic_traffic_est": 112000,
+    "global_domain_ranked_keywords": 2500,
+    "us_domain_organic_traffic_est": 45100,
+    "us_domain_ranked_keywords": 913,
+    "us_pages_total_urls": 3,
+    "us_tool_home_url": "https://tallycount.app/",
+    "us_tool_home_organic_traffic_est": 45100,
+    "us_tool_home_share_percent": 99.92,
+    "us_tool_home_ranked_keywords": 895,
+    "us_login_organic_est": 35,
+    "us_pro_organic_est": 0,
+    "us_positions_report_keyword_count": 913,
+    "us_positions_report_traffic_est": 45100
+  },
+  "raw_positions_audit": {
+    "row_count": 100,
+    "col_count": 11,
+    "raw_sum_rank_traffic_est": 41483,
+    "dedup_key": "lowercase_trimmed_keyword+normalized_url",
+    "duplicate_selection": "keep maximum numeric rank-row estimated traffic for repeated keyword+URL incl AIO features",
+    "dedup_rows": 94,
+    "dedup_rank_traffic_sample_sum": 33319,
+    "numeric_position_rows": 91,
+    "numeric_position_sample_traffic": 29518,
+    "ai_overview_only_rows": 3,
+    "ai_overview_only_sample_traffic": 3801,
+    "numeric_kd_le29_rows": 19,
+    "numeric_kd_le29_sample_traffic": 1445,
+    "numeric_kd_le29_sample_share_pct": 4.8953,
+    "all_dedup_sample_share_kd_le29_pct": 4.3369,
+    "top_four_exact_keywords": [
+      "counter",
+      "tally counter",
+      "tele counter",
+      "locounter"
+    ],
+    "top_four_traffic_sample": 19029,
+    "top_four_numeric_share_pct": 64.466,
+    "explicit_brandlike_keywords": [
+      "tallycount app",
+      "tallycount",
+      "tally count app"
+    ],
+    "explicit_brandlike_sample_est": 1330,
+    "major_high_kd_examples": [
+      {
+        "keyword": "counter",
+        "semrush_kd": 62,
+        "numeric_traffic_est": 7421
+      },
+      {
+        "keyword": "tally counter",
+        "semrush_kd": 54,
+        "numeric_traffic_est": 4488
+      },
+      {
+        "keyword": "tele counter",
+        "semrush_kd": 40,
+        "numeric_traffic_est": 4488
+      },
+      {
+        "keyword": "locounter",
+        "semrush_kd": 67,
+        "numeric_traffic_est": 2632
+      }
+    ]
+  },
+  "important_caveats": [
+    "Entire US homepage traffic 45.1K is Semrush Pages estimated organic search, not proven 100% nonbrand without complete URL keyword list.",
+    "Global overview brand/nonbrand shares are global, not country-page-specific.",
+    "Top100 rank sample (33,319 dedup) differs from Pages (45,100), cannot replace or subtract to estimate remaining traffic.",
+    "AI Overview-only estimated traffic is not guaranteed blue-link traffic; retained separately and double-ranked rows max once.",
+    "Sitelinks-marked numeric ranks are still SERP features, not automatically equivalent to independent classic blue links.",
+    "Some head keywords are ambiguous or potential other brand/navigation (e.g. locounter), their exact search intent is not independently verified.",
+    "Positions first100 does not cover complete 895 URL rankings; low KD share only describes this 100-row sample, not the entire 45.1K."
+  ],
+  "decision": "PENDING_NEW_ENTRANT_VALIDATION",
+  "follower": "tallycountertool.com",
+  "follower_public_claim": "Seller SideProjectors listing Jul31 2026 claims 8000-9000 organic clicks/mo and USD35/mo AdSense; wholly unverified by independent GSC/US Semrush country and URL data",
+  "follower_keyword_match": "UNVERIFIED",
+  "next_needed": "One new US Semrush Domain Overview 12-month organic estimate for tallycountertool.com; if meaningful then US Pages exact free home and Positions top50 by actual URL; dated launch and matched lower-growth peer comparison"
+}
