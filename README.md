@@ -1,8 +1,35 @@
-# Traffic Site Playbook · v1.3
+# Traffic Site Playbook · v1.7
 
 专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
 > **购域名前硬性门禁：** 头部老站有流量 ≠ 新站能竞争。必须寻找较晚进入的**同类工具网站**，核验上线时间、非品牌工具页自然流量、增长曲线与可复制的入场路径；若没有可信成功样本，默认 `PENDING_NEW_ENTRANT_VALIDATION`，**不建议买域名**。
+
+## 固定研究顺序（v1.7 · 2026-11-21）
+
+**先研究成熟免费 Google SEO 流量站，确认需求与基础可行，再找同功能同主要关键词的较新独立站验证成败，最后才考虑购域名。** 这与从「刚出现的新站/卖站页面」倒着研究不同。新站公开自报访问量或一次 SERP 排名只能作为线索，不能作为流量站已成功的证据。
+
+| 顺序 | 阶段 | 必须回答 | 不通过时 |
+|---|---|---|---|
+| 0 | 历史去重 | 是否已经查过、NO_GO、建过、已有同域同国同报告数据？ | 直接复用/归档 |
+| 1 | 找成熟免费工具流量站 | 具体哪个成熟域名和免费工具 URL 真实有 Google 自然搜索流量？ | 淘汰，换成熟站 |
+| 2 | 需求与关键词 / URL | Semrush 目标国 Domain Overview → Pages 前20 → 工具 URL Positions；非品牌工具页有贡献吗？ | 停止查后来者 |
+| 3 | 基础可行性 | KD≤29 优先、实际 Google SERP、关键词意图聚类、可超越空间存在吗？ | 早停 / PENDING_OTHER_EVIDENCE |
+| 4 | 工程/广告/成本排雷 | 能浏览器本地/低维护/低固定成本做吗？有版权、广告、安全风险吗？ | 早停 |
+| 5 | 形成短名单 | 是否值得在这个明确方向投入后来者研究？ | 归档并换方向 |
+| 6 | 查同方向较新独立域名 | 是否和成熟站同用户任务、同国家、同主要非品牌词、同工具 URL？ | 暂缓，不无限补数据 |
+| 7 | 严格同关键词配对 | 后来者 Top20 词数≥70%重合，且共同词贡献的后来者工具排名样本流量≥70%？ | PARTIAL/UNVERIFIED，不算同词成功 |
+| 8 | 成功 / 失败对照 | 后来者实际较晚上线、3/6/12个月非品牌工具页增长，并有匹配的弱增长对照吗？ | PENDING_NEW_ENTRANT_VALIDATION |
+| 9 | 差异化与最后的 SERP/成本复核 | 我们凭哪些真实功能、页面、市场差异及 SEO 路径可能超越？ | PENDING/NO_GO |
+| 10 | 决策与购域名 | 需求、同词后来者 A 级、入场路径、运营成本是否全部过门槛？ | 仅 GO 才建议购买 |
+
+**关键修正：后发者成功是买域名之前的硬门槛，但绝不是第一步。** 发现新站 ≠ 后发者已成功；成熟站整域流量大 ≠ 对应免费工具页有流量；用户已给的 Semrush 截图、导出和审计不得重复索取。
+
+研究时以一次研究批次先看成熟站（例如工作目标「约20个成熟站 → 约5个基础可行方向 → 约2个深查后发者 → 争取1个GO」）。数字是效率目标，**不承诺必有GO**。要连续筛选新候选，不要让单一 PENDING 项无限占用用户查询成本。
+
+- [实际操作的 0–10 步门禁](.agents/skills/traffic-site-playbook/references/feasibility-gates.md)
+- [Semrush 先老站后新站的取证规则](.agents/skills/traffic-site-playbook/references/semrush-evidence.md)
+- [后发者的严格同任务同词验证](.agents/skills/traffic-site-playbook/references/matched-follower-keyword-overlap.md)
+- [按调查顺序填写的候选报告](.agents/skills/traffic-site-playbook/templates/candidate-report.md)
 
 ## 结构
 
@@ -82,4 +109,4 @@ python scripts/audit_rank_exports.py --source-dir /private/semrush-originals --p
 
 CI 仅运行 `--verify-metadata` 检查提交的证据指纹和汇总内部一致性，不可能访问私有 Library 的原始文件。详见 [SCHEMA 与复算说明](data/SCHEMA.md)。
 
-版本：2026-11-20 · v1.3 · 私有项目仓库。
+基础证据审计 v1.3：2026-11-20；研究顺序规则 v1.7：2026-11-21。
