@@ -44,3 +44,13 @@
 ## v1.3 原始排名导出复核
 
 历史 6 份源文件为**无表头 TSV**，不能直接使用期望带表头的通用 `import_semrush.py`。先用 `data/original-exports.csv` 核对 SHA-256 和解析列位置，再运行 `scripts/audit_rank_exports.py --project ... --source-dir ...` 做逐文件、跨文件合并后的关键词 + URL 去重。三项目合计 2,800 行，但不许跨不同需求将排名行流量相加预测搜索市场。原文保留在私有 Library；仓库只放元数据。`--verify-metadata` 只审计账本内部一致性，不能代替对私有原始数据逐字节重新计算。
+
+## v1.4 不重复向用户索取
+
+用户提供的截图/CSV/TSV 是长期可复用研究资产。每次提出新请求前，必须先按 domain + country + report + date + row range 查 data/sources.csv、data/evidence.csv、审计 JSON 与历史附件。**相同域名、国家、报告和范围已经有原件时，绝对不再要求用户重复导出。**
+
+- 缺 Pages：标记 Pages 缺失；复用 Positions 识别 URL 和词簇，公开检查落地页及 SERP。不得把 Positions 样本伪装成官方 Pages；也不得把“缺 Pages”自动变成下一轮向用户索取。
+- 缺 Positions：先查已有排名导出、Google SERP 与公开可见排名线索；不要求用户重复提交已有 Top100/Top200。
+- 缺国家数据库：已有 Global country distribution 时直接保留其估算值，不能称为国家库 Pages/Positions；优先公开交叉核验，不反复索要同一国家报告。
+- 用户只说“继续”时：默认助手继续自主研究；未提交的报告作为 gap 留档，先做公开证据、竞品/新进入者队列或其他候选。不要在连续回复中重复相同的 Semrush 请求。
+- 仅在该报告会改变最终决策、公开来源无法替代、且用户明确同意再提供 Semrush 数据时，才把未完成项一次性合并成最小清单。用户没有提供就接受未知、维持 PENDING、转下一个候选，不再催问。
