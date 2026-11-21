@@ -1,0 +1,138 @@
+{
+  "audit_date": "2026-11-21",
+  "semrush_report_date": "2026-11-19",
+  "country": "US",
+  "comparison": "same task actual browser-local word cloud generator, both ranking target root homepage",
+  "originals": [
+    {
+      "domain": "wordclouds.com",
+      "screenshot": "屏幕截图 2026-11-21 093705.png",
+      "screenshot_sha256": "e9bfc1bc1ea71ad9e9790a389d9182d1d43b2c38faaf095cb8781accda8e8a24",
+      "raw_file": "粘贴的文本 (1)(5).txt",
+      "raw_sha256": "25c1fc57b692f6c954455e316a41f991937aaa9068f20f1dd0e6be3197a1feca",
+      "raw_rows": 100,
+      "columns": 11,
+      "unique_keyword_url": 87,
+      "reported_us_natural_organic_monthly": 23900,
+      "reported_organic_ranking_keywords": 1435,
+      "strict_core_wordcloud_homepage_unique_kw": 59,
+      "strict_core_homepage_rank_sample_traffic": 12069,
+      "strict_core_kd_le29_keywords": 1,
+      "strict_core_kd_le29_sample_traffic": 28
+    },
+    {
+      "domain": "freewordcloudgenerator.com",
+      "screenshot": "屏幕截图 2026-11-21 093729.png",
+      "screenshot_sha256": "91032671ddf5c6ca97de714a055e285742c6022c81f8a463ab01b8ed056e490f",
+      "raw_file": "粘贴的文本 (2)(2).txt",
+      "raw_sha256": "846bc9a62f76832977f9eb65ce39b08bd30baf62526ce39934b7409b84667f96",
+      "raw_rows": 100,
+      "columns": 11,
+      "unique_keyword_url": 98,
+      "reported_us_natural_organic_monthly": 18200,
+      "reported_organic_ranking_keywords": 762,
+      "strict_core_wordcloud_homepage_unique_kw": 54,
+      "strict_core_homepage_rank_sample_traffic": 13088,
+      "strict_core_kd_le29_keywords": 0,
+      "strict_core_kd_le29_sample_traffic": 0
+    }
+  ],
+  "method": "Normalize exact Unicode trimmed/casefold keyword+actual destination URL. Keep max Semrush estimated traffic on same keyword+URL across AI overview/video/image features. Exclude brand navigation, unrelated intents, and alternate query-string tool destinations. Restrict to unambiguous word-cloud/tag-cloud/word-collage task phrases. Follower Top20 sorted by dedup modeled row traffic; intersection with head tool homepage Top100 exact keywords.",
+  "explicit_keywords": [
+    {
+      "keyword": "word cloud generator",
+      "volume_US": 18100,
+      "KD": 65,
+      "head_rank": "2",
+      "follower_rank": "1",
+      "follower_sample_traffic": 4488
+    },
+    {
+      "keyword": "word cloud",
+      "volume_US": 22200,
+      "KD": 63,
+      "head_rank": "1",
+      "follower_rank": "2",
+      "follower_sample_traffic": 1443
+    },
+    {
+      "keyword": "word cloud generator free",
+      "volume_US": 5400,
+      "KD": 50,
+      "head_rank": "2",
+      "follower_rank": "1",
+      "follower_sample_traffic": 442
+    },
+    {
+      "keyword": "cloud words creator",
+      "volume_US": 9900,
+      "KD": 59,
+      "head_rank": "2",
+      "follower_rank": "4",
+      "follower_sample_traffic": 435
+    },
+    {
+      "keyword": "wordcloud",
+      "volume_US": 6600,
+      "KD": 75,
+      "head_rank": "1",
+      "follower_rank": "2",
+      "follower_sample_traffic": 429
+    },
+    {
+      "keyword": "generate word cloud",
+      "volume_US": 1000,
+      "KD": 36,
+      "head_rank": "5",
+      "follower_rank": "1",
+      "follower_sample_traffic": 248
+    }
+  ],
+  "exact_overlap": {
+    "top20_keyword_matches": 17,
+    "top20_denominator": 20,
+    "top20_percent": 85,
+    "top20_matched_rank_sample_traffic": 10149,
+    "top20_total_rank_sample_traffic": 10753,
+    "top20_weighted_percent": 94.38,
+    "follower_all_core_eligible_keyword_count": 54,
+    "follower_all_core_matching_keyword_count": 40,
+    "follower_all_core_matching_traffic": 11923,
+    "follower_all_core_total_traffic": 13088,
+    "follower_all_core_weighted_percent": 91.1,
+    "count_gate_70pct": true,
+    "weighted_gate_70pct": true,
+    "match_status": "EXACT_KEYWORD_MATCH_VERIFIED"
+  },
+  "sensitivity_broad_keyword_filter": {
+    "later_top20_matches": 17,
+    "later_top20_total": 20,
+    "top20_matched_traffic": 10261,
+    "top20_traffic": 10865,
+    "broad_eligible_keywords": 91,
+    "broad_matched_keywords": 49,
+    "broad_matched_traffic": 12878,
+    "broad_total_rank_sample": 15161,
+    "broad_weighted_percent": 84.94,
+    "match_remains_verified": true
+  },
+  "explicit_missing": [
+    "official Pages head and follower US monthly values",
+    "head vs follower own launch-date independently confirmed exact first product site deployment",
+    "follower 3-6-12month on-keyword growth curve",
+    "matched success-vs-failure contemporaries",
+    "recent lower authority Google Top10 entry evidence",
+    "Ads display revenue",
+    "2026 standalone follower with similarly high 70% exact keyword overlap"
+  ],
+  "additional_recent_peer": {
+    "domain": "wordbulb.com",
+    "tool_url": "https://wordbulb.com/word-cloud-generator",
+    "external_public_announcement_date": "2026-02-22",
+    "differentiator": "clickable word cloud with embeddable per-word hyperlinks, shapes and local layout",
+    "keyword_overlap_status": "UNVERIFIED",
+    "reported_semrush_organic_US": null
+  },
+  "final_domain_status": "NO_GO",
+  "recommendation": "Do not buy new generic English word-cloud domain; reuse this as verified same-keyword cohort methodology, continue searching for fresh matching entrant cohorts with achievable KD."
+}
