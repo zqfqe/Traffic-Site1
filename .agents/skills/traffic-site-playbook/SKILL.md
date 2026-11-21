@@ -83,3 +83,21 @@ description: 研究、筛选、验证、建设和验收免费 Google SEO 流量�
 已找回 Tap BPM、Piano Chord、Convert Units 三项研究的 6 份真实无表头 TSV，共 2,800 行。研究前先执行 `python scripts/traffic_site.py lookup <domain>` 和 `python scripts/audit_rank_exports.py --verify-metadata`。需要复算原件时在**私有目录**运行 `python scripts/audit_rank_exports.py --source-dir <private-folder> --project <tap-bpm|piano-chord|convert-units>`；不能把原始文件复制到 GitHub。
 
 必须区分：原始排名**记录行数**、按 `domain+keyword+URL` 去重的排名行数、不同关键词**文本**数、不同搜索意图数和实际**功能页面数**。去重样本估算流量不是整站访问量、不是工具页访问量，尤其不是后来者成功证据。核对 `data/original-exports.csv`、`data/audits/` 与 `data/SCHEMA.md` 后再引用旧指标；来源日期来自原研究方案，不能称为今天新鲜流量。
+
+## v1.4 防止重复索取用户数据（强制）
+
+**用户已经提供过的 Semrush 数据必须视为可复用资产，不得让用户重复导出。** 每次续研前先查聊天历史、data/sources.csv、data/evidence.csv、data/audits/ 与原始文件 SHA；按 domain + country + report + report date + row range 判断是否已有原件。
+
+1. **先复用，不重问。** 已有 Domain Overview、Positions、Pages、Backlinks 或导出文件时，直接引用已存证据；不要因为新一轮话题变化就要求用户同一份报告重查。原始文件与审计 JSON 应优先复用。
+2. **报告类型不能混淆。** Domain Overview、Pages、Positions 不是彼此替代品。若 Pages 缺失，明确记为“未取得 Pages 证据”，不得把 Positions 按 URL 汇总冒充官方 Pages；但缺失本身不构成再次向用户索取的理由。
+3. **助手先完成自己的工作。** 缺报告时，先用现有排名 URL、公开 SERP、目标页面功能检查、站点公开历史/RDAP/网页存档、公开竞品和其他独立后来者进行交叉验证。公开来源无法给出 Semrush 专属估算时，标为未知，不伪造补齐。
+4. **默认不向用户追加查询。** 用户说“继续”时，不能把上轮未提交的报告再次列成任务。将其标成内部证据缺口，先推进其他可验证工作或换候选。不要每轮重复出现同一个“下一步请查”。
+5. **只有一次性批量请求例外。** 只有当缺失数据会直接改变 GO/PENDING/NO_GO，且公开核查与替代候选均无法解决时，才可以在用户明确要求或同意继续 Semrush 协作后，把多个候选合并成一份最小查询清单。清单需标注“此前未提供”，并确保没有任何已完成的同域、同国、同报告重复项。若用户不提交，接受未知并继续，不再次催问。
+6. **候选研究要持续前进。** 同一轮出现多个未补齐的报告时，最多把它们登记为 gap，不要让整个研究停摆；优先找可由助手独立完成的证据与新的独立后来者。若关键证据始终拿不到，保持 PENDING 并转下一个候选。
+7. **输出只报告差异。** 续研回答优先写“本轮新增证据 / 已有证据复用 / 仍未知 / 决策变化”，不重抄用户已提供的指标，也不重复要求已提交的数据。
+
+### 本轮可复用数据示例（2026-11-21）
+- abacktools.com: 已有 US Domain Overview（约 8.2K/月）及 US Positions 前 100；Global Overview（约 55.9K/月）含 ES 约 8K 国家分布。ES Pages/Positions 未见原始报告，但不得因此反复向用户索取。
+- moldraw.com: 已有 US Domain Overview（约 9.8K/月）及 US Positions 前 100；Global Overview（约 21.2K/月）。US Pages 未见原始报告；不得再次要求 US Positions。
+- runconvert.com: 已有 Global Overview、US Pages 截图（389 URL 报告的部分页面）及正确 US Positions 200 行原始导出；不得再要求通用 Overview 或 Positions。WAV 专项缺失记为未知并降低优先级。
+- calcometry.com: 当前台账没有 US Domain Overview 原件；先由助手查公开信息/历史与同类站，不得在每轮把用户手动查询当默认下一步。
