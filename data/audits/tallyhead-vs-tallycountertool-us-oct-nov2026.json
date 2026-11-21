@@ -58,16 +58,24 @@
     "positions_screen_sha256": "5af2748f38e9ecf22f478a13d21c01542190ed4f2eedb3f0b720d704c5b43f50",
     "raw_rows": 100,
     "raw_rank_traffic_sample": 1518,
-    "dedup_keyword_url_pairs": 97,
-    "dedup_rank_traffic_sample": 1424,
-    "numeric_rank_rows": 94,
-    "numeric_rank_traffic_sample": 1410,
-    "ai_only_rows": 3,
-    "ai_only_rank_traffic_sample": 14,
-    "kd_le29_numeric_pairs": 27,
-    "kd_le29_numeric_rank_traffic_sample": 132,
-    "kd_le29_numeric_traffic_share_percent": 9.36,
-    "top_terms_numeric_total_pct": 59.01
+    "top_terms_numeric_total_pct": 59.01,
+    "raw_total_including_non_tool_blog": 100,
+    "one_non_tool_blog_row": {
+      "ranked_url": "https://tallycountertool.com/blogs/the-best-free-online-tool-to-count-anything-instantly",
+      "keyword": "total counter",
+      "traffic_est": 3
+    },
+    "tool_url_raw_rows": 99,
+    "tool_url_raw_rank_traffic_sample": 1515,
+    "tool_url_dedup_keyword_url_pairs": 96,
+    "tool_url_dedup_rank_traffic_sample": 1421,
+    "tool_url_numeric_rank_rows": 93,
+    "tool_url_numeric_rank_traffic_sample": 1407,
+    "tool_url_ai_only_rows": 3,
+    "tool_url_ai_only_rank_traffic_sample": 14,
+    "tool_url_kd_le29_numeric_pairs": 26,
+    "tool_url_kd_le29_numeric_traffic": 129,
+    "tool_url_kd_le29_numeric_traffic_share_percent": 9.1684
   },
   "cross_url_same_word": {
     "method": "Casefold + Unicode NFKC + whitespace normalized exact keyword, URL normalized, max rank traffic for duplicated SERP feature rows; strip 3 obvious brand-navigation keywords. Comparing head top100 with later entrant first100, different dates.",
@@ -78,22 +86,22 @@
     "top20_follower_traffic_sample_total": 1192,
     "top20_confirmed_shared_traffic": 1082,
     "top20_shared_traffic_fraction_lower_bound": 0.907718,
-    "follower_first100_valid_nonbrand_rank_traffic_sample_total": 1422,
+    "follower_first100_valid_nonbrand_rank_traffic_sample_total": 1419,
     "follower_first100_confirmed_shared_keyword_rank_traffic": 1197,
-    "first100_shared_weighted_traffic_fraction_lower_bound": 0.841772,
+    "first100_shared_weighted_traffic_fraction_lower_bound": 0.843551797,
     "alternative_exclude_possibly_other_brand_locounter": {
       "top20_shared_count": 12,
       "top20_total_count": 20,
       "top20_shared_fraction": 0.6,
       "top20_shared_traffic_fraction": 0.897278,
-      "first100_shared_weighted_traffic_fraction": 0.834802
+      "first100_shared_weighted_traffic_fraction": 0.8366445916
     },
     "alternative_exclude_both_locounter_and_tele_counter": {
       "top20_shared_count": 12,
       "top20_total_count": 20,
       "top20_shared_fraction": 0.6,
       "top20_shared_traffic_fraction": 0.843583,
-      "first100_shared_weighted_traffic_fraction": 0.766598
+      "first100_shared_weighted_traffic_fraction": 0.7689906348
     },
     "head_ranked_keywords_total": 895,
     "head_exported_original_rank_rows": 100,
@@ -130,6 +138,7 @@
     "User original rank-row TSV and screenshots remain private and must not be committed to GitHub.",
     "Official Semrush Pages model and sum(rank-row traffic) are different estimators; do not substitute. No verified AdSense revenue or RPM.",
     "Seller 8-9K/mo Google clicks and $35/mo are unaudited self-reports.",
-    "Only a matched same-tool task and partial exact-word overlap are demonstrated; head full rank export and weak-growing paired later entrant missing."
+    "Only a matched same-tool task and partial exact-word overlap are demonstrated; head full rank export and weak-growing paired later entrant missing.",
+    "One top100 Positions row is a blog /blogs/the-best-free-online-tool-to-count-anything-instantly with rank traffic3. For strict cross-URL overlap, exclude it. Tool homepage sample is 99 raw rows, 96 dedup, 1,421 rank-sample traffic."
   ]
 }
