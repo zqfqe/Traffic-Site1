@@ -1,0 +1,129 @@
+{
+  "title": "RunConvert corrected Semrush US Pages and Positions audit",
+  "date_report": "2026-11-19",
+  "date_review": "2026-11-21",
+  "country": "US",
+  "sources": [
+    {
+      "file": "屏幕截图 2026-11-21 083508.png",
+      "sha256": "d2688513370f7963c703cb6cdb1a1f06654d1394f34bf1d0cef2af1be7a1d634",
+      "report": "Semrush US Pages segment 1"
+    },
+    {
+      "file": "屏幕截图 2026-11-21 083519.png",
+      "sha256": "57c89167dd1bcd89bcbb2f07780a1f59175cc4089bc21f61ace502c0d98c5829",
+      "report": "Semrush US Pages segment 2"
+    },
+    {
+      "file": "屏幕截图 2026-11-21 083524.png",
+      "sha256": "2f8e3d9b66b1e9e1dafe9e96d08a3ed031e6469e14950869a2ec68ec02b294f5",
+      "report": "Semrush US Pages segment 3"
+    },
+    {
+      "file": "粘贴的文本 (1)(3).txt",
+      "sha256": "0f6b1686fae3c2c17512c02d41a9603e0e351553d79a7e8f43e3b79595697af7",
+      "report": "Semrush US Positions 200 original 10-col TSV"
+    }
+  ],
+  "us_overview_organic_traffic_est": 1400,
+  "page_report": {
+    "all_pages_count": 389,
+    "report_partial": true,
+    "top10_estimated_traffic_sum": 1274,
+    "top10_traffic_percent_sum": 93.35,
+    "top10": [
+      [
+        "/",
+        462,
+        33.87
+      ],
+      [
+        "/mp4-to-mp4",
+        199,
+        14.58
+      ],
+      [
+        "/mp4-to-mp3",
+        168,
+        12.31
+      ],
+      [
+        "/image-converter",
+        109,
+        7.99
+      ],
+      [
+        "/jpg-to-png",
+        108,
+        7.91
+      ],
+      [
+        "/mov-to-mp4",
+        59,
+        4.32
+      ],
+      [
+        "/font-converter",
+        54,
+        3.95
+      ],
+      [
+        "/mp4-converter",
+        50,
+        3.66
+      ],
+      [
+        "/zh/m4a-to-mp3",
+        43,
+        3.15
+      ],
+      [
+        "/opus-to-m4a",
+        22,
+        1.61
+      ]
+    ]
+  },
+  "positions": {
+    "raw_rows": 200,
+    "unique_keyword_texts": 182,
+    "unique_keyword_url_pairs": 185,
+    "unique_url_paths": 55,
+    "raw_row_sum": 1364,
+    "dedup_sample_traffic_sum": 1300,
+    "all_200_target_domains": [
+      "www.runconvert.com"
+    ],
+    "kd_groups": [
+      {
+        "range": "<=29",
+        "rows": 66,
+        "sample_traffic": 646
+      },
+      {
+        "range": "30-59",
+        "rows": 73,
+        "sample_traffic": 421
+      },
+      {
+        "range": ">=60",
+        "rows": 46,
+        "sample_traffic": 233
+      }
+    ],
+    "wav_compressor_url_rows": 0,
+    "wav_related": [
+      {
+        "keyword": "wav converted",
+        "url": "https://www.runconvert.com/wav-to-wav",
+        "rank": 45,
+        "kd": 38,
+        "volume": 90,
+        "sample_estimated_traffic": 0
+      }
+    ]
+  },
+  "status": "PENDING_NEW_ENTRANT_VALIDATION",
+  "reason": "No proven WAV compressor nonbrand tool-page SEO success in RunConvert despite domain-level growth; do not infer literal 0 visits from partial pages and top200 rank sample.",
+  "url_filter_next_if_needed": "https://www.runconvert.com/wav-compressor"
+}
