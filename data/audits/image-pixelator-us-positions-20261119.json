@@ -1,0 +1,121 @@
+{
+  "audit_date": "2026-11-21",
+  "semrush_report_date": "2026-11-19",
+  "country": "US",
+  "methodology": "Normalize keyword case+whitespace and URL trailing slash; max estimated rank-row traffic for duplicate keyword+URL. 11-column TSV. Ranking samples are not Semrush Organic Research Pages or actual GSC.",
+  "screenshots": [
+    {
+      "domain": "pixelateimage.co",
+      "original_filename": "屏幕截图 2026-11-21 092113.png",
+      "sha256": "b6dc3d09879968895a733c6d711803c8a577b3fc0258175451d475c40cc8d0cf"
+    },
+    {
+      "domain": "pixelateimage.io",
+      "original_filename": "屏幕截图 2026-11-21 092140.png",
+      "sha256": "9fca6f1f4247d33ea4f165d32aa1c42487be55be1b3867a329b7f2799ce00665"
+    }
+  ],
+  "pixelateimage.co": {
+    "original": "Screenshot, plus raw 60 keyword rows pasted inline in user conversation (not separate mounted file)",
+    "domain_organic_estimated_monthly_visits": 623,
+    "ranked_keywords_reported": 60,
+    "traffic_cost_est_USD": 1300,
+    "main_keyword": "pixelate image",
+    "main_keyword_intent": "informational",
+    "main_keyword_volume": 8100,
+    "main_keyword_kd": 53,
+    "main_rank": "5, standard web organic",
+    "main_keyword_traffic_est": 356,
+    "main_keyword_share_pct": 57.14,
+    "duplicate_main_keyword_same_url_feature_rows": [
+      356,
+      59,
+      34
+    ],
+    "low_kd_observations": [
+      {
+        "keyword": "pixelate",
+        "KD": 28,
+        "rank": "7",
+        "traffic": 57,
+        "warning": "Navigational intent, broad not exact photo editing"
+      },
+      {
+        "keyword": "pixelate images",
+        "KD": 15,
+        "rank": "12",
+        "traffic": 5
+      },
+      {
+        "keyword": "blocky image",
+        "KD": 20,
+        "rank": "15",
+        "traffic": 1
+      }
+    ],
+    "tool_page_natural_traffic_est": null,
+    "independent_project_footprint": "Devpost project started 2026-03-22 (not exact website first online)",
+    "conclusion": "Moderate new-entrant modeled search traffic, dependent on KD53 head and broad navigational word, not sufficient scalable low-KD ads path."
+  },
+  "pixelateimage.io": {
+    "raw_export_filename": "粘贴的文本 (1)(4).txt",
+    "raw_export_sha256": "1b893c502f19543d2318b50c98efea6b0bff81018a457d1b17ffa36523facff6",
+    "raw_rows": 144,
+    "raw_row_width": 11,
+    "unique_keyword_url_combinations": 130,
+    "unique_keyword_texts": 130,
+    "distinct_ranked_urls": 2,
+    "raw_rank_traffic_sample_sum": 500,
+    "dedup_rank_traffic_sample_sum": 493,
+    "us_domain_organic_estimated_monthly_visits": 500,
+    "traffic_cost_est_USD": 1200,
+    "kd_groups": [
+      {
+        "band": "<=29",
+        "rows": 37,
+        "sample_estimated_traffic": 19
+      },
+      {
+        "band": "30-59",
+        "rows": 91,
+        "sample_estimated_traffic": 474
+      },
+      {
+        "band": "unknown",
+        "rows": 2,
+        "sample_estimated_traffic": 0
+      }
+    ],
+    "low_kd_positive": [
+      {
+        "kw": "pixelater",
+        "rank": 8,
+        "KD": 25,
+        "traffic": 10
+      },
+      {
+        "kw": "pixelated images",
+        "rank": 10,
+        "KD": 26,
+        "traffic": 9
+      }
+    ],
+    "homepage_ranked_combinations": 112,
+    "homepage_rank_sample_traffic": 493,
+    "invert_image_colors_ranked_combinations": 18,
+    "invert_image_colors_rank_sample_traffic": 0,
+    "main_keyword": "image pixelator",
+    "main_keyword_volume": 6600,
+    "main_keyword_KD": 49,
+    "main_keyword_rank": "4 (image / 图片), not regular web organic #4",
+    "main_keyword_sample_estimated_traffic": 429,
+    "main_keyword_reported_share_pct": 85.8,
+    "no_assumed_launch_date": true,
+    "owner_changelog_discrepancy": "v1.0 initial dated 2025-08-16 but later versions v1.2.1/1.2.2 dated 2025-01-27",
+    "official_pages_traffic_est": null,
+    "conclusion": "Modeled US traffic dominated by single mid/high KD image-result keyword, only 19 low KD sample visits. Not proof of broad, reproducible follower SEO success."
+  },
+  "final_decision": "NO_GO",
+  "domain_purchase_recommendation": false,
+  "no_more_semrush_requests_on_these_sites": true
+}
