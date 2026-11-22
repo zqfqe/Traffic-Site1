@@ -30,3 +30,37 @@
 ## 来源
 - GitHub 原始证据：`src:orig-ptsyll-br-gerarapido-positions100-20261120`，历史导出 SHA-256 由原 `data/sources.csv` 保存。
 - 本轮公开页：https://www.invertexto.com/dado-online ; https://gerarapido.com.br/dado-online ; https://www.geravalida.com.br/dado-online ; https://tools123.app/dado-online/ ; https://www.choalabs.com/pt/fun/dice-roll 。
+
+## 2026-11-22 原始 Semrush BR Pages 截图补证（覆盖先前“缺 Pages”缺口）
+
+用户上传两张 **Semrush → Organic Research → Pages，国家 Brazil，报告日期 2026-11-20** 截图：
+- `conversation:2026-11-22/屏幕截图 2026-11-22 081811.png`，来源 `src:orig-invertexto-br-pages-header-20261120`；
+- `conversation:2026-11-22/屏幕截图 2026-11-22 081818.png`，来源 `src:orig-invertexto-br-pages-dice-20261120`。
+这是 **ORIGINAL_AVAILABLE 用户原始截图**，不是公开估算或助手生成报告。截图未提供原始 CSV，原件 SHA-256 暂空，不要冒充完成原始文件哈希核验。
+
+### 原始截图直接读到的数值
+| 对象 / BR URL | Semrush 估算自然流量/月 | 站点占比 | 排名关键词 | 页面主要关键词 |
+| --- | ---: | ---: | ---: | --- |
+| `invertexto.com` 全域 | 约 1,300,000 | 100% | 截图未列整站总词数 | — |
+| `/dado-online` | **约 1,300** | **0.10%** | **170** | `dado virtual` |
+| `/letras-diferentes` | 约 653,800 | 51.10% | 4,000 | `letras diferentes` |
+| `/calculadora-de-horas` | 约 70,100 | 5.47% | 约 1,200 | `calculadora de horas` |
+| `/contador-caracteres` | 约 67,300 | 5.26% | 421 | `contador de caracteres` |
+| `/numeros-por-extenso` | 约 42,300 | 3.30% | 约 1,300 | `por extenso` |
+| `/converter-maiusculas-minusculas` | 约 35,200 | 2.74% | 559 | `maiuscula minuscula` |
+
+截图显示全站 Pages 476、自然搜索页面 459。该站整体体量**不能**用来证明骰子工具页有 1.3M 流量。骰子页面 Traffic Change 显示 **+1K**，但截图无法确认对比时间基准；不得当作 3/6/12 月持续增长。
+
+### 对骰子方向的更新
+1. **成熟站精确工具 URL 的 BR 自然流量已被官方 Pages 截图确认**，之前“缺 Pages”不再成立；不过该页面在大站只占 0.10%，属于较小工具 URL。
+2. 页面主要词为 `dado virtual`，而已存 `gerarapido.com.br/dado-online` 的 BR Positions 主词是 `dado online`。**同任务 ≠ 严格同词**，需要双方同国同 URL Positions 精确词表才可算双70%。
+3. `gerarapido` 2026-11-20 原始 Positions 前100 样本该 URL 估算排名行流量合计 3,726，与 `invertexto` 官方 Pages 的 1,300 **统计口径不同，不能直接算流量优势倍数或后来者成功**。
+4. 状态仍 **PENDING_OTHER_EVIDENCE**：BR 实际 SERP/KD 完整簇、头部同 URL Positions、较晚上线和独立性、同词双70%、3/6/12 月增长及弱增长对照未完成；**不购域名**。不要再次索取已提供的 Invertexto BR Pages 或 Gerarapido BR Positions。
+
+### 从同一截图复用的成熟站新线索（不是新站 GO）
+- P1 `pt-br-hours-calculator`：`https://www.invertexto.com/calculadora-de-horas` BR URL 约70.1K/月，约1.2K关键词；与此前 US `time-card-hours-us` NO_GO 国家与搜索任务不同，不能直接复用否决。
+- P1 `pt-br-number-to-words`：`https://www.invertexto.com/numeros-por-extenso` BR URL 约42.3K/月，约1.3K关键词；浏览器本地数字拼写/货币变体可实现，但巴葡语法正确性需测试。
+- 其他不重复购域名线索：`/letras-diferentes` 约653.8K/月，但用户已有西语花字站，避免重复独立站；`/contador-caracteres` 约67.3K/月，已有 ES 通用字符计数 NO_GO（BR 未证伪）；`/converter-maiusculas-minusculas` 约35.2K/月，US 大小写转换已有 PENDING。**这些只做待审查市场线索，不能由高 Pages 流量跳过 KD/SERP/后来者门禁。**
+
+## 当前下一步
+在正常聊天内优先利用已提交的 BR Pages 截图筛选成熟方向；只对通过基础 SERP/KD/技术广告门槛的少数方向才研究同任务后来者。除非数据会改变决策且用户同意，不追加重复 Semrush 导出。
