@@ -48,3 +48,31 @@ Historical domain age counterexample: `fishmaths.com` carries a third-party regi
 - https://fishmaths.com/
 
 **Current overall project**: PENDING_NEW_ENTRANT_VALIDATION, no new domain buy, no A-grade successes. Mature BRS 100-row evidence already on file and NOT re-requested.
+
+## Follow-up: three new Semrush overviews supplied 2026-11-24 (report date 2026-11-23)
+
+**Critical scope correction:** each screenshot has **Global selected at top**. The large domain organic visits/keyword figures are GLOBAL, while the lower "Organic Search Research US" keyword sample is **US**. Do not interpret GLOBAL visits as US visits, nor individual keyword traffic predictions as URL-level or actual verified GSC visits.
+
+| Candidate | GLOBAL organic/month | Global keywords | AS | Referring domains | US organic keyword count shown | US same-task ranking signal | Interpretation |
+|---|---:|---:|---:|---:|---:|---|---|
+| tankvolume-calculator.com | 458 | ~2,400 | 10 | ~1,700 | 1,078 | `aquarium tank calculator` #3, vol320, estimated rank-row 17.28; `aquarium water volume calculator` #2 vol140 11.11; `volume of a aquarium` #2 vol110 8.64 | **Strongest relevant organic keyword signal**, mixed-domain tank tool plus well-volume terms |
+| aquariumvolume.com | 614 | ~1,800 | 10 | 208 | 305 | `aquarium volume converter` #10 vol2,900 est33.63; `volume of aquarium calculator` #19 vol2,900 est3.63; also trapezoidal and octagon geometry words | **Relevant but mixed exact intent**; global growth in 2026, US site/page traffic not available |
+| tankratio.com | 102 | 582 | 6 | 36 | 413 | `20 gallon tank dimensions` vol2,400 and estimated rank-row98.01 **image-feature position shown, no clear numbered organic position**, additional tank dimensions words under ~1 each | **Weak/adjacent intent**, not validated volume-tool SEO win |
+
+Semrush screenshots archived by SHA-256 in `data/sources.csv`:
+- tankvolume: `6bab62ce9aeb2a4788ff86d8295ccc9724129f6bf64f3784b9e37c3f4be2ab4e` / `屏幕截图 2026-11-24 105436.png`
+- aquariumvolume: `4753214623490388fc1f53b87bab2415a6778e1d026eaa1ef34ba8f41a60ba3e` / `屏幕截图 2026-11-24 105500.png`
+- tankratio: `e6c20a6e1ca8b6c04b1720d1dc6adf3007431d47b0bf2c118ebb5786cca85984` / `屏幕截图 2026-11-24 105522.png`
+
+**Public live tool cross-check:** tankvolume exact URL `/aquarium-volume-calculator/` has dimension/fill-depth input but the domain also serves wells, oil/water tanks and generic geometry. `aquariumvolume.com` is a broad aquarium shape site with homepage converter and geometry page clusters. `tankratio.com/tank-volume-calculator/` actually has the same shape-based tool, but dominant SEO keyword *tank dimensions* could land on a **different URL**, and image/SERP feature results must not be classified as a confirmed conventional blue-link win.
+
+### Highest-information-gain next gate
+
+1. **Priority A: tankvolume-calculator.com, US Organic Research > Pages, sorted by Traffic, first20 URLs**; check exact `/aquarium-volume-calculator/` plus `/fish-tank-volume-calculator/`, `/fish-tank-volume-calculator-litres/`, and other aquarium-specific URLs separately. If the relevant URLs do not appear, filter by URL/path before claiming a zero.
+2. **Priority B: aquariumvolume.com, US Organic Research > Pages first20 URLs**; isolate homepage and actual relevant aquarium volume URLs, rather than adding geometry-only or unrelated conversion tasks together. A non-brand word is not necessarily an exact-task word.
+3. Only if relevant US Pages has substantial estimated natural tool visits: obtain **US Organic Research > Positions filtered by exact URL, first50 with Keyword/Position/Volume/KD/Traffic/URL/SERP feature**. Match against existing mature Bulk Reef Supply exact URL Top100, request more mature rows only if truly necessary. Compute *count* and *rank-traffic-weighted* overlap >=70% separately; SERP-feature-only ranks cannot substitute for conventional organic rankings.
+4. Verify actual launch chronology via independent archive/RDAP (registration date does not equal tool first launch), 3/6/12-month US keyword/URL growth, potential historic domain/redirects, and relevant backlink concentration. Do not count `aquariumvolume.com` and `aquariumvolumes.com` as independent without checking ownership.
+5. Three first-pass overviews are **already supplied**. Do not re-request them, do not default to asking for every other candidate's overview, and do not resume investigating FishTankMath heater keywords. Other candidates are an internal reserve.
+
+**Gate:** `PENDING_NEW_ENTRANT_VALIDATION`. There is positive *ranking* evidence but **no confirmed A-grade independently dated, same-exact-URL 70/70 qualified follower**; **do not purchase a domain**. Public content includes 2025 copyright and 2026 publication dates but none is definitive product launch date.
+
