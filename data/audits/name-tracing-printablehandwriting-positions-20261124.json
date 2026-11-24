@@ -1,0 +1,68 @@
+{
+  "audit_version": "1.0",
+  "observed_date": "2026-11-24",
+  "country": "US",
+  "project_id": "us-name-tracing-handwriting-worksheets-20261124",
+  "head": {
+    "domain": "createprintables.com",
+    "tool_url": "https://www.createprintables.com/name-tracing-worksheet-practice/",
+    "data_scope": "historically provided DOMAIN Positions top100, not exact URL top50",
+    "source_id": "name-tracing-head-us-positions-paste-20261124"
+  },
+  "follower": {
+    "domain": "printablehandwriting.com",
+    "tool_url": "https://printablehandwriting.com/tracing/name-tracing-worksheets",
+    "data_scope": "DOMAIN Positions top100, not exact URL top20",
+    "original_source_sha256": "183c3d1603edd396e5cd51ff1b9becefca937a910bee177e405a094c0fbefac1",
+    "source_id": "name-tracing-printablehandwriting-us-domain-positions100-20261124"
+  },
+  "sample": {
+    "domain_raw_rows": 100,
+    "name_tool_url_rows_in_domain_top100": 13,
+    "name_tool_url_sample_traffic": 451,
+    "pages_report_exact_tool_estimated_us_traffic": 582,
+    "ratio_sample_to_pages_traffic": 0.774914,
+    "serp_feature_rows": {
+      "image": {
+        "rows": 1,
+        "sample_traffic": 234
+      },
+      "sitelink": {
+        "rows": 1,
+        "sample_traffic": 17
+      },
+      "ordinary_numeric": {
+        "rows": 11,
+        "sample_traffic": 200
+      }
+    },
+    "rows_kd_lte29": 13,
+    "exact_overlap_observed_against_truncated_head_domain_top100": {
+      "confirmed_common_keywords": 2,
+      "observed_follower_name_tool_keyword_count": 13,
+      "observed_common_keyword_sample_traffic": 53,
+      "observed_follower_name_tool_traffic": 451,
+      "confirmed_count_ratio_lower_observation": 0.153846,
+      "confirmed_traffic_ratio_lower_observation": 0.117517,
+      "common_keyword_examples": [
+        "print name",
+        "name writing practice sheet"
+      ]
+    },
+    "normal_only_overlap_observed": {
+      "confirmed_common": 2,
+      "follower_ordinary_rows": 11,
+      "common_traffic": 53,
+      "follower_ordinary_traffic": 200,
+      "observed_ratio_count": 0.181818,
+      "observed_ratio_traffic": 0.265
+    },
+    "highest_image_feature_sample_traffic": 234,
+    "note": "Head domain top100 is censored and follower domain top100 contains only 13 name-tool rows; absence of a keyword in the head's top100 does NOT prove it does not rank on head's exact URL. The matching metrics above are directly observed lower bounds, not validated full top20 overlap. The highest image result must not be read as ordinary blue-link traffic."
+  },
+  "exact_overlap_status": "UNVERIFIED",
+  "success_grade": "B",
+  "go_status": "PENDING_NEW_ENTRANT_VALIDATION",
+  "needed_if_reopened": "First obtain both US Organic Research Positions filtered by exact tools' URLs, follower top20-50 and head counterpart top50-100, keeping SERP position format and traffic. Compute 70/70 on deduped ordinary nonbrand exact keywords; separately verify actual tool launch date, 3/6/12 month tool URL growth, image SERP dependence and ads suitability. No repeats of domain Overview or Pages.",
+  "raw_semrush_export_committed": false
+}
