@@ -64,3 +64,7 @@ A specific historical difference: Convert Units original **600 row-level estimat
 - 达到上述关键词配对后，仍要证实**较晚独立上线、同工具 URL 的非品牌自然流量增长、同方向弱增长对照、SERP/KD、入场成本和广告政策**；否则不得升级 A 或 GO。
 
 注意：当前程序化 schema 及 GitHub CSV validator **尚未自动计算该跨站关键词重合率**；需人工提供/复核上述 audit 报告，不可因旧脚本 `validate` 通过就宣称硬门禁已达成。
+
+## v1.8 抗 AI 替代性门禁（2026-12-01 起）
+
+不新增 CSV 列、不改历史记录。新 GO 的 `rationale` 必须包含唯一的 `AI_RESILIENCE=PASS` 标记，并写明三个任务的 AI 对照、核心访问理由及 research/ 证据报告定位。FAIL 用 NO_GO，PENDING 用 PENDING_OTHER_EVIDENCE；两者不建议购域名。CLI 只检查 GO 标记格式，不证明实际 AI 替代性；评估见 `.agents/skills/traffic-site-playbook/references/ai-resilience.md`。历史 GO 保留原日期，后续重新决策须执行新门禁。

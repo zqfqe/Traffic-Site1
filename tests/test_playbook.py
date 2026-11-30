@@ -75,6 +75,15 @@ class PlaybookTests(unittest.TestCase):
         dec=copy.deepcopy(self.d)
         dec[0].update(status='GO',demand_verified='yes',serp_verified='yes',differentiation_verified='yes',technical_verified='yes',cost_verified='yes',follower_evidence_id=record['evidence_id'])
         self.assertEqual(t.validate_rows(self.c,records,dec),[])
+        # New GO must pass the AI gate; historical decisions stay unchanged.
+        dec[0]['decision_date']='2026-12-01'
+        dec[0]['rationale']='Synthetic evidence only'
+        self.assertTrue(any('AI_RESILIENCE=PASS required' in x for x in t.validate_rows(self.c,records,dec)))
+        for marker in ['AI_RESILIENCE=PENDING', 'AI_RESILIENCE=FAIL', 'AI_RESILIENCE=PASS AI_RESILIENCE=FAIL']:
+            dec[0]['rationale']=marker
+            self.assertTrue(any('AI_RESILIENCE=PASS required' in x for x in t.validate_rows(self.c,records,dec)))
+        dec[0]['rationale']='AI_RESILIENCE=PASS synthetic task evidence'
+        self.assertEqual(t.validate_rows(self.c,records,dec),[])
         # Synthetic record is confined to tests; never appended to actual evidence files.
 
     def test_a_class_wrong_domain_and_overstated_nonbrand_fails(self):

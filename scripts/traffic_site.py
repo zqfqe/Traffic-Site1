@@ -188,6 +188,10 @@ def validate_rows(candidates: list[dict[str,str]], evidence: list[dict[str,str]]
         evid=row['follower_evidence_id']
         if evid and evid not in evidence_by_id: errors.append(f'{label}: unknown follower_evidence_id {evid}')
         if row['status']=='GO':
+            if is_iso_date(row['decision_date']) and row['decision_date'] >= '2026-12-01':
+                markers = [word for word in row['rationale'].split() if word.startswith('AI_RESILIENCE=')]
+                if markers != ['AI_RESILIENCE=PASS']:
+                    errors.append(f'{label}: GO blocked — AI_RESILIENCE=PASS required as a unique whitespace-separated marker')
             if not evid:
                 errors.append(f'{label}: GO blocked — no verified follower evidence')
             elif evid in evidence_by_id:

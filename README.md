@@ -14,7 +14,7 @@
 | 1 | 找成熟免费工具流量站 | 具体哪个成熟域名和免费工具 URL 真实有 Google 自然搜索流量？ | 淘汰，换成熟站 |
 | 2 | 需求与关键词 / URL | Semrush 目标国 Domain Overview → Pages 前20 → 工具 URL Positions；非品牌工具页有贡献吗？ | 停止查后来者 |
 | 3 | 基础可行性 | KD≤29 优先、实际 Google SERP、关键词意图聚类、可超越空间存在吗？ | 早停 / PENDING_OTHER_EVIDENCE |
-| 4 | 工程/广告/成本排雷 | 能浏览器本地/低维护/低固定成本做吗？有版权、广告、安全风险吗？ | 早停 |
+| 4 | 工程/广告/成本排雷 | 能浏览器本地/低维护/低固定成本做吗？有版权、广告、安全风险吗？核心任务是否通过抗 AI 替代性门禁？ | 早停 |
 | 5 | 形成短名单 | 是否值得在这个明确方向投入后来者研究？ | 归档并换方向 |
 | 6 | 查同方向较新独立域名 | 是否和成熟站同用户任务、同国家、同主要非品牌词、同工具 URL？ | 暂缓，不无限补数据 |
 | 7 | 严格同关键词配对 | 后来者 Top20 词数≥70%重合，且共同词贡献的后来者工具排名样本流量≥70%？ | PARTIAL/UNVERIFIED，不算同词成功 |
@@ -30,6 +30,12 @@
 - [Semrush 先老站后新站的取证规则](.agents/skills/traffic-site-playbook/references/semrush-evidence.md)
 - [后发者的严格同任务同词验证](.agents/skills/traffic-site-playbook/references/matched-follower-keyword-overlap.md)
 - [按调查顺序填写的候选报告](.agents/skills/traffic-site-playbook/templates/candidate-report.md)
+
+## v1.8 · 抗 AI 替代性（2026-12-01）
+
+**抗 AI 替代性是新项目的硬性前置门槛，而非加分项。** 第4步在后来者深查前验证核心任务是否仍需真实访问网站；第9步复核 AI 搜索、Agent 与人类广告流量风险。直接答案即可完成且没有独立访问价值则 NO_GO，证据不足则 PENDING_OTHER_EVIDENCE；均不买域名。原有门禁全部保留。
+
+详见 [抗 AI 替代性门禁、100分评分与优先方向](.agents/skills/traffic-site-playbook/references/ai-resilience.md)。新 GO 还必须在决策 rationale 记录 `AI_RESILIENCE=PASS` 和证据定位；历史结论不改写。
 
 ## 结构
 
