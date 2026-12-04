@@ -565,3 +565,7 @@ us-karnaugh-boolean-logic,32x8.com,HEAD,US,en,HEAD_COMPETITOR,2026-11-25,US952 r
 "us-astronomy-field-of-view","astronomy.tools","HEAD","US","en","HEAD_COMPETITOR","2026-12-04","Existing equipment database and field of view tool."
 "us-lithophane-maker","","PROJECT","US","en","NO_GO","2026-12-04","Duplicate of existing MeshCAD planned lithophane-maker route; no standalone site."
 "us-lithophane-maker","itslitho.com","HEAD","US","en","HEAD_COMPETITOR","2026-12-04","Specialist lithophane generator; brand traffic and information intent."
+"us-seating-chart-maker","","PROJECT","US","en","PENDING_OTHER_EVIDENCE","2026-12-04","Focus classroom seating with constraints; no exact prior match in four registries."
+"us-seating-chart-maker","seatingchartmaker.app","HEAD","US","en","HEAD_COMPETITOR","2026-12-04","Free basic plan; December2023 changelog; large unrelated wheel traffic."
+"us-seating-chart-maker","shufflebuddy.com","FOLLOWER_CANDIDATE","US","en","RESEARCHED","2026-12-04","Same-task classroom seating; 2025-07-03 public story; US SERP rank5 snapshot, organic trend unknown."
+"us-seating-chart-maker","seatplan.io","FOLLOWER_CANDIDATE","US","en","RESEARCHED","2026-12-04","Same-category seating editor; US SERP rank4 snapshot; age, overlap and traffic unknown."
