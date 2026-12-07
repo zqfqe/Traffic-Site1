@@ -140,3 +140,7 @@ python scripts/audit_rank_exports.py --source-dir /private/semrush-originals --p
 CI 仅运行 `--verify-metadata` 检查提交的证据指纹和汇总内部一致性，不可能访问私有 Library 的原始文件。详见 [SCHEMA 与复算说明](data/SCHEMA.md)。
 
 基础证据审计 v1.3：2026-11-20；研究顺序规则 v1.7：2026-11-21。
+
+### 合规外链与真实用户发现（2026-12-07）
+
+在成熟站及严格同任务后来者完成原有核验后，复用其真实第三方引用，寻找与目标工具高度相关、有读者价值且允许提交的资源页。记录具体来源页、目标工具页、适用行业、编辑规则、日期与证据；没有数据标未知，不要求额外付费 API 或重复索取 Semrush 数据。禁止购买、交换、批量生成或自动垃圾提交外链，不发送邮件外联，不因外链数量或权重估值直接判断 GO。该研究用于可复制增长路径与自然推荐，不新增购域名硬门槛、不改变原有研究顺序。已上线项目的统一外链台账及执行规范见私有 [Website-Portfolio-Manager](https://github.com/chenmu2024/Website-Portfolio-Manager/blob/main/docs/BACKLINKS.md)。

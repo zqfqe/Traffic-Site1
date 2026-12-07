@@ -122,6 +122,8 @@
 - 目标净利所需 PV、现金盈亏平衡 PV、中等压力后净利、生存余量及风险缓解措施：
 - 若仅未经验证的乐观假设支持盈利，或关键风险未知：PENDING_OTHER_EVIDENCE，不建议购域名。
 
+- 竞品真实引用与自然推荐机会（可得时）：来源页面 URL、实际引用目标、行业相关性、编辑规则、证据日期；未知不编造。只记录合法、用户有价值的机会，不作为新增 GO 门禁。上线后统一交给 Website-Portfolio-Manager 私有外链台账。
+
 ## 7. 决策、域名建议与证据登记
 
 **决策四选一：** `GO / PENDING_NEW_ENTRANT_VALIDATION / PENDING_OTHER_EVIDENCE / NO_GO`
