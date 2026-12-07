@@ -1,4 +1,4 @@
-# Traffic Site Playbook · v2.0
+# Traffic Site Playbook · v2.1
 
 专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
@@ -30,6 +30,12 @@
 - [Semrush 先老站后新站的取证规则](.agents/skills/traffic-site-playbook/references/semrush-evidence.md)
 - [后发者的严格同任务同词验证](.agents/skills/traffic-site-playbook/references/matched-follower-keyword-overlap.md)
 - [按调查顺序填写的候选报告](.agents/skills/traffic-site-playbook/templates/candidate-report.md)
+
+## v2.1 · 后来者验证与用户查询门禁（2026-12-07）
+
+**v2.1 用户 Semrush 请求门禁（2026-12-07）：** 成熟方向必须先完成非品牌工具页流量、KD/SERP、A/B 盈利潜力、抗 AI 与低维护初筛；然后由助手从成熟站真实排名词反查目标国 Google 自然 SERP 前10–20或国别明确的共同排名报告。每个拟查后来者须先提供实际共同非品牌关键词、自然排名、具体工具 URL、国家/日期/来源、较晚上线线索、独立性及可核实自然流量或增长信号。仅功能相似、域名新、一次索引/排名或营销自述不得进入用户查询名单。优先自主取证和授权 Semrush；确有决定性缺口才默认请求1–2个最有希望域名，扩大须用户明确要求且逐站说明信息增益。没有合格站就记录缺口并换方向；不要求批量查无信号域名。完整双70%、A 级增长、匹配弱增长对照仍是购域名条件。
+
+详见 [正式 Skill](.agents/skills/traffic-site-playbook/SKILL.md) 与 [Semrush SOP](.agents/skills/traffic-site-playbook/references/semrush-evidence.md)。废止旧的5–8家发现、4–6家查询数量指引，不以数量替代证据。
 
 ## v1.8 · 抗 AI 替代性（2026-12-01）
 

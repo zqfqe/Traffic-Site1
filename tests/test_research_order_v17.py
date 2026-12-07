@@ -91,6 +91,26 @@ class ResearchOrderV17Tests(unittest.TestCase):
             "## 强制门禁",
         )
 
+    def test_follower_user_query_prefilter_v21(self):
+        base = ".agents/skills/traffic-site-playbook/"
+        for path in ("README.md", base + "SKILL.md",
+                     base + "references/feasibility-gates.md",
+                     base + "references/semrush-evidence.md",
+                     base + "references/matched-follower-keyword-overlap.md",
+                     base + "templates/candidate-report.md"):
+            body = (ROOT / path).read_text(encoding="utf-8")
+            self.assertIn("v2.1 用户 Semrush 请求门禁", body, path)
+            self.assertIn("1–2个", body, path)
+        skill = (ROOT / base / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("SERP-first", skill)
+        self.assertIn("不得提前查后来者", skill)
+        self.assertIn("无合格后来者", skill)
+        self.assertNotIn("集中查看约4–6家的目标国家域名", skill)
+        self.assert_order(base + "SKILL.md",
+                          "## v2.1 后来者查询前置门禁",
+                          "1. **寻找成熟流量站",
+                          "6. **寻找严格同方向后来者")
+
 
 if __name__ == "__main__":
     unittest.main()
