@@ -45,7 +45,7 @@
 
 **早停**：除域名外的持续成本明显不可接受、需要高频人工更新、法律/广告风险不可控，又无低维护替代路线，直接淘汰；不要投入后来者数据搜集。免费竞争者是需求佐证而不是自动否决理由。
 
-**抗 AI 替代性硬门禁（v1.8）：** 按 [ai-resilience.md](ai-resilience.md) 记录目标国 SERP、三个代表任务的 AI 对照、真实访问理由、风险与结论。FAIL → NO_GO；PENDING → PENDING_OTHER_EVIDENCE；仅 PASS 进入下一步。不得用高流量或低 KD 抵消。
+**抗 AI 替代性硬门禁（v2.2，升级 v1.8）：** 按 [ai-resilience.md](ai-resilience.md) 记录目标国 SERP、三个代表任务的 AI 对照、真实访问理由、风险与结论。FAIL → NO_GO；PENDING → PENDING_OTHER_EVIDENCE；仅 PASS 进入下一步。不得用高流量或低 KD 抵消。
 
 ## 5. 形成少量方向短名单
 
@@ -92,7 +92,7 @@
 
 按 [ad-monetization.md](ad-monetization.md) 完成目标国可达 PV、Page RPM 三情景、月净利润及目标收入所需 PV；无真实 RPM 时仅作假设并注明。以经济性排序，不将 CPC 直接乘以自然流量。B 类不因流量一般而否决，也不因高 CPC 而自动 GO。
 
-第9步必须复核 AI 替代与 Agent 人类访问风险；新 GO 需要抗 AI PASS 及报告定位。
+第9步必须复核任务替代、搜索入口流失与 Agent 绕过人类页面访问三类风险，按 ai-resilience.md 完成基准/AI 压力情景、净利润和生存余量；新 GO 需要抗 AI PASS 及报告定位。关键证据不足不得 GO。
 
 ## 10. GO / PENDING / NO_GO 和购域名关卡
 
@@ -109,7 +109,7 @@
 - [ ] 70% Top20 词数与70%加权流量双门槛的真实 URL 排名证据
 - [ ] 后发者持续非品牌工具 URL 增长及匹配弱增长对照
 - [ ] 可执行的差异化产品、SEO 入场路径和真实收支风险
-- [ ] 抗 AI 替代性 PASS，代表任务对照、独立访问理由、风险与证据日期已记录；新 GO rationale 含 `AI_RESILIENCE=PASS` 及报告定位
+- [ ] 抗 AI 替代性 PASS，代表任务对照、独立访问理由、三类风险、AI 压力情景、生存余量与证据日期已记录；新 GO rationale 含 `AI_RESILIENCE=PASS` 及报告定位
 - [ ] 已记录 A/B 路线、同国 CPC/商业意图、PV/RPM 三情景、成本、净利润及证据/假设，未用固定流量线机械淘汰
 - [ ] 结论为 GO；否则不购域名
 

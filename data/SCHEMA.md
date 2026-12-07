@@ -69,6 +69,10 @@ A specific historical difference: Convert Units original **600 row-level estimat
 
 不新增 CSV 列、不改历史记录。新 GO 的 `rationale` 必须包含唯一的 `AI_RESILIENCE=PASS` 标记，并写明三个任务的 AI 对照、核心访问理由及 research/ 证据报告定位。FAIL 用 NO_GO，PENDING 用 PENDING_OTHER_EVIDENCE；两者不建议购域名。CLI 只检查 GO 标记格式，不证明实际 AI 替代性；评估见 `.agents/skills/traffic-site-playbook/references/ai-resilience.md`。历史 GO 保留原日期，后续重新决策须执行新门禁。
 
+## v2.2 抗 AI 报告扩展（2026-12-07）
+
+新研究报告在原 research/ 定位内增加三类风险、SERP/任务对照证据、独立专项评分及覆盖率、AI 压力情景与生存余量；不新增 CSV 列、不改历史分值、证据或决策。现有唯一 AI_RESILIENCE=PASS 标记与 CLI 校验不变，不能代替人工证据核验。详见 `.agents/skills/traffic-site-playbook/references/ai-resilience.md`。
+
 ## v2.1 历史台账规范化（2026-12-07）
 
 - `ZZ` 是保留的非国家范围标记（全球或未知），具体原始范围必须写入 notes；不能用于目标国 SERP、同国重合率或 A 级成功。不得据此虚构国家库。

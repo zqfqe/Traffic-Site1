@@ -1,4 +1,4 @@
-# Traffic Site Playbook · v2.1
+# Traffic Site Playbook · v2.2
 
 专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
@@ -37,7 +37,11 @@
 
 详见 [正式 Skill](.agents/skills/traffic-site-playbook/SKILL.md) 与 [Semrush SOP](.agents/skills/traffic-site-playbook/references/semrush-evidence.md)。废止旧的5–8家发现、4–6家查询数量指引，不以数量替代证据。
 
-## v1.8 · 抗 AI 替代性（2026-12-01）
+## v2.2 · 抗 AI 替代性与广告流量生存（2026-12-07）
+
+v2.2 抗 AI 升级：分别验证任务替代、搜索入口流失、Agent 绕过人类页面访问三类风险。第4步做三项真实任务对照与目标国 SERP 抽样、独立价值评分；第9步用基准及 AI 压力情景复核净利润和生存余量。高 KD、CPC、成熟站/后来者流量及成本属于独立商业门禁，不再混入抗 AI 专项评分。新 GO 必须有独立访问理由、关键任务证据、明确的搜索/Agent 风险和合理压力情景；关键证据不足 PENDING_OTHER_EVIDENCE，核心任务已被更低摩擦等效替代且无独立价值 NO_GO。不得因高分放松原双70%、A 级增长、弱增长对照、低维护、广告合规及用户 Semrush 请求门禁。
+
+原 v1.8 门禁仍适用，新增量化压力测试与证据分层；评分只作诊断，不是成功率或流量预测。
 
 **抗 AI 替代性是新项目的硬性前置门槛，而非加分项。** 第4步在后来者深查前验证核心任务是否仍需真实访问网站；第9步复核 AI 搜索、Agent 与人类广告流量风险。直接答案即可完成且没有独立访问价值则 NO_GO，证据不足则 PENDING_OTHER_EVIDENCE；均不买域名。原有门禁全部保留。
 
