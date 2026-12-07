@@ -30,7 +30,7 @@ class PlaybookTests(unittest.TestCase):
         self.assertEqual(t.validate_repository(),[])
 
     def test_eight_weak_candidates_are_not_success(self):
-        follower=[row for row in self.e if row['role']=='FOLLOWER_CANDIDATE']
+        follower=[row for row in self.e if row['project_id']=='tap-bpm' and row['role']=='FOLLOWER_CANDIDATE']
         self.assertEqual(len(follower),8)
         self.assertTrue(all(r['success_grade']=='C' and r['cohort_verified']=='no' for r in follower))
         self.assertTrue(all(float(r['organic_traffic_est'])<=9 for r in follower))

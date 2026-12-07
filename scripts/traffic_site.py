@@ -146,6 +146,7 @@ def validate_rows(candidates: list[dict[str,str]], evidence: list[dict[str,str]]
         if row['cohort_verified']=='yes' and (not row['first_launch_date'] or not row['launch_source']):
             errors.append(f'{label}: verified cohort requires dated launch proof')
         if row['success_grade']=='A':
+            if row['country'] == 'ZZ': errors.append(f'{label}: A requires a specific target-country database, not global/unknown scope')
             if 'Pages' not in row['source_report'] or 'Positions' not in row['source_report']:
                 errors.append(f'{label}: A requires Pages + Positions nonbrand source verification')
             if row['role']!='FOLLOWER_CANDIDATE' or row['cohort_verified']!='yes':
@@ -209,7 +210,7 @@ def validate_rows(candidates: list[dict[str,str]], evidence: list[dict[str,str]]
                 sid = ref[4:]
                 if sid not in source_map:
                     errors.append(f'evidence[{row["evidence_id"]}]: linked source {sid!r} missing from sources.csv')
-                elif row['success_grade'] == 'A' and source_map[sid]['verification_level'] in {'CHAT_SUMMARY_ONLY', 'BUNDLE_NOT_PER_ROW'}:
+                elif row['success_grade'] == 'A' and source_map[sid]['verification_level'] in {'CHAT_SUMMARY_ONLY', 'BUNDLE_NOT_PER_ROW', 'PUBLIC_REFERENCE'}:
                     errors.append(f'evidence[{row["evidence_id"]}]: A-grade cannot cite weak or unlinked summary as primary proof')
     return errors
 
@@ -223,16 +224,24 @@ def validate_sources(sources: list[dict[str,str]], root: Path = ROOT) -> list[st
         if not ID_RE.fullmatch(sid): errors.append(f'{label}: invalid source_id')
         if sid in ids: errors.append(f'{label}: duplicate source_id')
         ids.add(sid)
-        if row['source_type'] not in {'USER_SCREENSHOT','USER_SCREENSHOT_BUNDLE','USER_RESEARCH_DOCUMENT','USER_SEMRUSH_EXPORT','HISTORICAL_CHAT','REPO_RECORD'}:
+        if row['source_type'] not in {'USER_SCREENSHOT','USER_SCREENSHOT_BUNDLE','USER_RESEARCH_DOCUMENT','USER_SEMRUSH_EXPORT','HISTORICAL_CHAT','REPO_RECORD','PUBLIC_WEB'}:
             errors.append(f'{label}: unknown source_type')
         if row['source_date'] and not is_iso_date(row['source_date']): errors.append(f'{label}: invalid source_date')
         if row['country'] and not COUNTRY_RE.fullmatch(row['country']): errors.append(f'{label}: invalid country')
         if not row['title']: errors.append(f'{label}: missing title')
         loc = row['source_location']
-        if not loc.startswith(('library:', 'conversation:', 'chat:', 'repo:')) or len(loc.split(':',1)[1]) == 0:
+        if row['source_type'] == 'PUBLIC_WEB':
+            parsed = urlsplit(loc)
+            if parsed.scheme not in {'http', 'https'} or not parsed.hostname or parsed.username or parsed.password:
+                errors.append(f'{label}: PUBLIC_WEB requires a valid public HTTP(S) URL')
+            if row['verification_level'] != 'PUBLIC_REFERENCE':
+                errors.append(f'{label}: PUBLIC_WEB must remain a PUBLIC_REFERENCE, not original evidence')
+        elif not loc.startswith(('library:', 'conversation:', 'chat:', 'repo:')) or len(loc.split(':',1)[1]) == 0:
             errors.append(f'{label}: source_location must be an explicit library/conversation/chat/repo locator')
-        if row['verification_level'] not in {'ORIGINAL_AVAILABLE','DERIVED_DOCUMENT','CHAT_SUMMARY_ONLY','BUNDLE_NOT_PER_ROW'}:
+        if row['verification_level'] not in {'ORIGINAL_AVAILABLE','DERIVED_DOCUMENT','CHAT_SUMMARY_ONLY','BUNDLE_NOT_PER_ROW','PUBLIC_REFERENCE'}:
             errors.append(f'{label}: invalid verification_level')
+        if row['verification_level'] == 'PUBLIC_REFERENCE' and row['source_type'] != 'PUBLIC_WEB':
+            errors.append(f'{label}: PUBLIC_REFERENCE requires PUBLIC_WEB source type')
         sha = row['sha256']
         if sha and not re.fullmatch(r'[a-f0-9]{64}', sha): errors.append(f'{label}: invalid SHA-256')
         if loc.startswith('repo:'):

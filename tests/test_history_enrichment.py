@@ -50,6 +50,18 @@ class HistoricalResearchEvidenceTests(unittest.TestCase):
         issues=t.validate_rows(self.c,rows,self.d,self.s)
         self.assertTrue(any('weak or unlinked summary' in x for x in issues))
 
+    def test_public_reference_and_global_scope_cannot_support_a_grade(self):
+        rows=copy.deepcopy(self.e)
+        candidate=next(x for x in rows if x['domain']=='tappingbpm.com')
+        public=next(x for x in self.s if x['source_type']=='PUBLIC_WEB')
+        candidate.update(country='ZZ',source_reference='src:'+public['source_id'],success_grade='A',cohort_verified='yes',first_launch_date='2026-04-01',launch_source='TEST',growth_evidence='TEST',tool_page_url='https://tappingbpm.com/',tool_page_traffic_est='1000',nonbrand_tool_traffic_est='800',organic_traffic_est='1300',source_report='Semrush Organic Research Pages + Positions')
+        issues=t.validate_rows(self.c,rows,self.d,self.s)
+        self.assertTrue(any('specific target-country' in x for x in issues))
+        self.assertTrue(any('weak or unlinked summary' in x for x in issues))
+        invalid=copy.deepcopy(public)
+        invalid['source_location']='conversation:not-a-public-url'
+        self.assertTrue(any('valid public HTTP(S) URL' in x for x in t.validate_sources([invalid])))
+
     def test_provenance_hash_and_duplicate_detection(self):
         sources=copy.deepcopy(self.s)
         sources.append(copy.deepcopy(sources[0]))

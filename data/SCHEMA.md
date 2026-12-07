@@ -68,3 +68,9 @@ A specific historical difference: Convert Units original **600 row-level estimat
 ## v1.8 抗 AI 替代性门禁（2026-12-01 起）
 
 不新增 CSV 列、不改历史记录。新 GO 的 `rationale` 必须包含唯一的 `AI_RESILIENCE=PASS` 标记，并写明三个任务的 AI 对照、核心访问理由及 research/ 证据报告定位。FAIL 用 NO_GO，PENDING 用 PENDING_OTHER_EVIDENCE；两者不建议购域名。CLI 只检查 GO 标记格式，不证明实际 AI 替代性；评估见 `.agents/skills/traffic-site-playbook/references/ai-resilience.md`。历史 GO 保留原日期，后续重新决策须执行新门禁。
+
+## v2.1 历史台账规范化（2026-12-07）
+
+- `ZZ` 是保留的非国家范围标记（全球或未知），具体原始范围必须写入 notes；不能用于目标国 SERP、同国重合率或 A 级成功。不得据此虚构国家库。
+- `PUBLIC_WEB` 仅允许明确的 HTTP(S) 公共来源 URL，且 `verification_level=PUBLIC_REFERENCE`；只代表已记录可查来源，不保证其内容、排名或流量已独立核验，不能作为 A 级主要证据。用户原件仍须按原有 SHA-256 规则管理。
+- 历史迁移：标准化 ID 并同步关联引用；保留原始 partial launch date 在 launch_source，不推断具体日；无哈希的原件标签降为 DERIVED_DOCUMENT；补齐证据对应候选链接不代表新研究。原始记录可从 Git 历史恢复。无流量值、成功等级或 GO 决策因迁移而提升。
