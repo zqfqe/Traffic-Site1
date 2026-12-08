@@ -782,3 +782,5 @@ us-karnaugh-boolean-logic,32x8.com,HEAD,US,en,HEAD_COMPETITOR,2026-11-25,US952 r
 "us-screen-display-testing","testufo.com","HEAD","US","en","HEAD_COMPETITOR","2026-12-08","Mature display motion tests"
 "us-screen-display-testing","screentester.io","FOLLOWER_CANDIDATE","US","en","RESEARCHED","2026-12-08","Strong recent growth candidate, not A grade"
 "us-screen-display-testing","screentest.run","FOLLOWER_CANDIDATE","US","en","RESEARCHED","2026-12-08","Low traffic comparator; strict exact matching not yet established"
+"fr-online-notepad","","PROJECT","FR","fr","PENDING_OTHER_EVIDENCE","2026-12-08","Early stop for independent advertising site priority; weak exact French tool URL ranking sample, no verified SERP or later entrant."
+"fr-online-notepad","notepad-online.com","HEAD","FR","fr","RESEARCHED","2026-12-08","Original 100 rows, 88 keyword+URL pairs; exact /fr/ sample 616, KD<=29 sample483. Country provisional; no further user query recommended."
