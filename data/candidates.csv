@@ -909,3 +909,7 @@ roofing-calculator-2026,costflowai.com,FOLLOWER_CANDIDATE,US,en,PENDING_NEW_ENTR
 "us-rc-car-gearing-workbench","rccalculator.com","HISTORICAL","US","en","RESEARCHED","2026-12-09","Actual free RC gear ratio calculator; public organic unavailable."
 "us-rc-car-gearing-workbench","ecalc.ch","HISTORICAL","US","en","RESEARCHED","2026-12-09","Free limited demo, paid membership; frequent motor database updates. Public organic unavailable."
 "us-rc-car-gearing-workbench","rcsky.de","HISTORICAL","DE","de","RESEARCHED","2026-12-09","German RC gear ratio tool; DE organic unknown."
+"us-unix-permissions-calculator","","PROJECT","US","en","PENDING_OTHER_EVIDENCE","2026-12-09","Unix permission calculator: chmod octal/symbolic conversion and umask. No credible mature organic report; AI replacement risk high."
+"us-unix-permissions-calculator","4dev.net","HISTORICAL","US","en","RESEARCHED","2026-12-09","Free local Unix permission conversion"
+"us-unix-permissions-calculator","findutils.com","HISTORICAL","US","en","RESEARCHED","2026-12-09","Interactive permission calculator; competitor references to chmod-calculator.com and permissions-calculator.org"
+"us-unix-permissions-calculator","utilitiesbunker.com","HISTORICAL","US","en","RESEARCHED","2026-12-09","Free local chmod and umask tool"
