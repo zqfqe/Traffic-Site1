@@ -16,7 +16,7 @@ category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_c
 "home-cooking","us-sourdough-hydration-calculator;us-recipe-batch-scaler","2","0","1","1","0","2026-12-09","1","2026-12-09","2026-12-09-home-aquarium-recipe","Recipe batch scaler US SERP; possible existing kitchen site extension, defer"
 "home-parenting","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
 "home-pets","us-aquarium-volume-calculator;us-aquarium-stocking-planner","2","0","1","1","0","2026-12-09","2","2026-12-09","2026-12-09-aqadvisor-pos100","Real lowKD demand, weak ad scale and data quality risk; defer and rotate"
-"home-garden","mulch-quantity-us;us-vegetable-garden-layout-planner","2","0","0","2","0","2026-12-09","0","","","Review history; discover different tasks"
+"home-garden","mulch-quantity-us;us-vegetable-garden-layout-planner;us-lawn-seed-material-planner","3","0","0","3","0","2026-12-09","1","2026-12-09","2026-12-09-lawn-rapid","Core CPC1.51, retailer page SEO unknown; defer."
 "diy-materials","roofing-calculator-2026;sand-calculator-us;aggregate-volume-stone-gravel-us;wallpaper-roll-estimator-us;us-cross-brand-paint-color-match","5","0","0","5","0","2026-12-09","0","","","Review history; discover different tasks"
 "diy-woodwork","us-sheet-cut-list-optimizer;us-carpentry-layout-geometry","2","0","0","2","0","2026-12-09","0","","","Review history; discover different tasks"
 "diy-interior","us-room-layout-planner;us-gallery-wall-hanging-layout;us-lighting-layout-planner","3","0","0","3","0","2026-12-09","10","2026-12-09","2026-12-09-lighting-bock-final-audit","Bock original CPC data and user qualitative AU low traffic report. P0 research retained, active pass paused; rotate next generic topic."
