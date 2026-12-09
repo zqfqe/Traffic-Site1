@@ -1,0 +1,17 @@
+# Residential lighting: market capacity and international English comparison
+
+2026-12-09. P0 user-directed follow-up. PENDING_OTHER_EVIDENCE; not a purchase recommendation.
+
+## Existing user source reanalysis
+Python local FSG Positions100 file, source lighting-fsg-pos100-20261209. 77 unique plain numeric-ranked keywords, highest traffic row retained per normalized keyword; sum keyword volume 21570, KD<=29 volume 21310, positive-traffic keywords volume20550; traffic sample766 unchanged. US inferred, no CPC header. Related search volume may overlap; not unique searchers, comprehensive market or realistic clicks. Do not sum prior competitors' overlapping volumes.
+
+## New product comparisons
+- https://downlight.app/ — Metric planner with fan clearance, heatmap, editable fixture input. Target country is research hypothesis, launch and SEO unknown.
+- https://www.wattlebase.com.au/downlight-layout-planner — Free whole-house browser planner, offline, room schedule and marking list; SaaS lead funnel, not verified ads/organic.
+- https://lightguru.co.uk/downlight-spacing-calculator/ — 2D/3D layout, CSV coordinates, metric rooms; simplified flux/area brightness; launch and SEO unknown.
+- https://waclighting.com/downlighting-estimator/ — Support documentation Feb6 2024; embedded estimator only general horizontal illumination. Oct2026 global organic68.11K mixed brand; no tool page organic proof.
+WAC public Semrush Oct2026 global organic68110, all-channel visits116460 distinct; US top five dominated by brand and generic timer. https://www.semrush.com/website/waclighting.com/overview/. WAC support https://support.waclighting.com/hc/en-us/articles/21156599864087-Downlight-Estimator dates Feb6 2024; actual iframe tool not runtime tested. No tool URL SEO.
+Bock https://www.bocklighting.com/tools/lighting-layout now accessible; describes IES, heatmap, uniformity, CU, LLF, spacing. No live runtime. Prior Dec1 US historical SERP #2 on both core queries. Public Semrush preview unavailable. Candidate already registered, not new. GB/AU KWS Trends downlight reports and public Semrush lightguru/downlight.app unavailable; not zero. No new target-country SERP verified. Locale vocabulary and metric/imperial UI are product localization cues, not demand measurement. No country-specific safety claims.
+
+## Revenue scenario (not forecast)
+Sample 21570 searches per month, assumed aggregate click share 10/20/30%, 2 pages per visit, illustrative self-reported adjacent benchmark RPM9.27, $1 monthly domain cost. PV4314/8628/12942; net38.99/78.98/118.97. At 20% capture moderate AI pressure 0.675 yields 5823.9 PV, net52.99; severe .35 yields3019.8 PV net26.99. $100 net needs10896 PV, $300 32471 PV; on this sample at 2PV per visit implied capture25.26% and75.27% respectively. No measured attainable share/RPM, existing search AI presence already reflected in ranking observations and pressure scenarios are additional not measured. Page views not fabricated by pagination. No labor cost included. Existing adjacent modules require separate validated demand. Whole-house planning exists at Wattlebase; multiroom convenience, local editable projects and layout comparisons remain potential rather than proven differentiation. No live three-task AI benchmark or qualified entrants. No GO. No additional broad export or repeat requests. Bock exact URL could add new mature evidence, not entrant query; rotate unless material new evidence or user directs.
