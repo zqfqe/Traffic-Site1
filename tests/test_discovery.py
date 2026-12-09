@@ -25,6 +25,16 @@ class DiscoveryTest(unittest.TestCase):
             d.ingest(store,src,"competitors","other.example","US","2026-12-09")
             self.assertEqual(d.queue(d.load(store),{},"US","2026-12-09")[0]["state"],"CONFLICT_REVIEW")
 
+    def test_seeds_reuse_and_scope(self):
+        base=dict(role="HEAD",country="US",domain="head.example",organic_traffic_est="5000",observed_date="2026-12-01",source_reference="src:example",project_id="example")
+        other=dict(base,domain="other.example",country="GB")
+        stale=dict(base,domain="old.example",observed_date="2025-01-01")
+        obs=[dict(seed="head.example",country="US",kind="competitors",date="2026-12-08")]
+        rows=d.seeds([base,other,stale],obs,"US","2026-12-09")
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["last_competitor_import"],"2026-12-08")
+        self.assertEqual(rows[0]["next_action"],"Reuse imported competitors")
+
     def test_directory_and_invalid_reports(self):
         self.assertEqual(d.parse(b'<a href="https://tool.example/x">tool</a><a href="/local">local</a>',"directory"),[("https://tool.example/x",None,None)])
         with self.assertRaises(ValueError):
