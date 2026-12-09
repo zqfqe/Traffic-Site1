@@ -1,6 +1,6 @@
 category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_count,last_registry_date,rotation_rounds,last_round_date,last_round_id,next_action
-"game-rpg","us-dnd-character-statblock-tools","1","0","0","1","0","2026-12-08","0","","","Review history; discover different tasks"
-"game-sandbox","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
+"game-rpg","us-dnd-character-statblock-tools;us-diablo2-skill-planner","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-game-sandbox","Diablo II exact country tool SEO unavailable; defer"
+"game-sandbox","us-rust-game-calculators;us-acnh-island-planner;us-acnh-turnip-predictor","3","0","0","3","0","2026-12-09","1","2026-12-09","2026-12-09-game-sandbox","Rust low CPC/patch risk; ACNH exact SEO unverified; defer and rotate"
 "game-strategy","us-factory-game-production-planner;de-anno-production-planner","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-game-production","FactorioLab US CPC0 and unknown exact tool organic; Anno DE unknown; defer both; rotate"
 "game-tabletop","chess-analysis-free;tabletop-dice-us;us-dice-probability;us-mahjong-solitaire","4","0","2","2","0","2026-12-08","0","","","Review history; discover different tasks"
 "game-competitive","us-valorant-crosshair-generator","1","0","1","0","0","2026-12-08","0","","","Review history; discover different tasks"
