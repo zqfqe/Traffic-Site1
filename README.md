@@ -1,8 +1,12 @@
-# Traffic Site Playbook · v2.2
+# Traffic Site Playbook · v2.3
 
 专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
 > **购域名前硬性门禁：** 头部老站有流量 ≠ 新站能竞争。必须寻找较晚进入的**同类工具网站**，核验上线时间、非品牌工具页自然流量、增长曲线与可复制的入场路径；若没有可信成功样本，默认 `PENDING_NEW_ENTRANT_VALIDATION`，**不建议买域名**。
+
+## v2.3 · 全赛道轮换（2026-12-09）
+
+默认“继续找流量站”先读 [10大领域、60个细分赛道](data/categories.csv) 与 [赛道覆盖及进度](data/category-progress.csv)，再按 [轮换规则](.agents/skills/traffic-site-playbook/references/category-rotation.md) 选择历史研究较少的不同领域。默认不连续两轮研究同一大领域，明确新证据或用户指定时例外。历史去重、真实非品牌工具页自然流量、A/B双路线、抗AI、后来者和购域名门禁不变。进度计数不代表可盈利项目；100站建议分布不是配额。
 
 ## 固定研究顺序（v1.7 · 2026-11-21）
 
