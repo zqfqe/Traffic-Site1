@@ -1,0 +1,95 @@
+{
+  "observed_date": "2026-12-09",
+  "provider": "Semrush public Website Overview",
+  "scope_warning": "Domain organic estimates are global or unspecified scope; keyword preview explicitly has a separate country. Audience overlap is not organic keyword competition. No raw keyword exports, no GO.",
+  "observations": [
+    {
+      "domain": "smart84calc.com",
+      "snapshot_month": "2026-10",
+      "source_url": "https://www.semrush.com/website/smart84calc.com/overview/",
+      "organic_est_global_or_unspecified": 257570,
+      "organic_mom_pct": 1760.5,
+      "total_visits_global": 100530,
+      "keyword_country": "US",
+      "top_keyword_signal": {
+        "keyword": "graphing calculator",
+        "position": 2,
+        "volume": 1830000,
+        "cpc_usd": 0.24,
+        "traffic_share_pct": 94.22
+      },
+      "audience_related_domains": [
+        "ti84calculator.io",
+        "ti84calc.com"
+      ],
+      "tool_url": "https://smart84calc.com/",
+      "tool_source": "https://smart84calc.com/about-us/",
+      "state": "PENDING_SCOPE_KD_SERP",
+      "notes": "Sharp single-keyword concentration, low CPC, exact ranking URL and KD unknown; product trademark risk and sustained growth need verification. Audience overlap is not same-keyword proof."
+    },
+    {
+      "domain": "quiltersparadiseesc.com",
+      "snapshot_month": "2026-10",
+      "source_url": "https://www.semrush.com/website/quiltersparadiseesc.com/overview/",
+      "organic_est_global_or_unspecified": 8370,
+      "keyword_country": "US",
+      "top_keyword_signal": {
+        "keyword": "quilt calculator",
+        "position": 1,
+        "volume": 1600,
+        "cpc_usd": 0,
+        "traffic_share_pct": 5.6
+      },
+      "state": "EXISTING_SITE_OVERLAP",
+      "notes": "Existing quiltcutplanner.com is recorded BUILT; consider only useful incremental tool coverage, no standalone purchase."
+    },
+    {
+      "domain": "lastminuteengineers.com",
+      "snapshot_month": "2026-03",
+      "source_url": "https://www.semrush.com/website/lastminuteengineers.com/overview/?source=trending-websites",
+      "organic_est_global_or_unspecified": 44370,
+      "keyword_country": "MY",
+      "top_keyword_signal": {
+        "keyword": "esp32 pinout",
+        "position": 2,
+        "volume": 1300,
+        "cpc_usd": 0,
+        "traffic_share_pct": 17.5
+      },
+      "state": "STALE_MARKET_MISMATCH",
+      "notes": "Opened March snapshot differs from October search preview. Do not combine months. Tutorial-oriented and not target US evidence."
+    },
+    {
+      "domain": "pixelcalculator.com",
+      "snapshot_month": "2026-10",
+      "source_url": "https://www.semrush.com/website/pixelcalculator.com/overview/",
+      "organic_est_global_or_unspecified": 22800,
+      "keyword_country": "US",
+      "top_keyword_signal": {
+        "keyword": "pixel to inches converter",
+        "position": 2,
+        "volume": 4400,
+        "cpc_usd": 0,
+        "traffic_share_pct": 3.75
+      },
+      "state": "HISTORY_REUSE",
+      "notes": "Already researched under us-print-pixel-resolution. Public preview, not new material evidence."
+    },
+    {
+      "domain": "southwire.com",
+      "snapshot_month": "2026-10",
+      "source_url": "https://www.semrush.com/website/southwire.com/overview/",
+      "organic_est_global_or_unspecified": 178510,
+      "keyword_country": "US",
+      "top_keyword_signal": {
+        "keyword": "voltage drop calculator",
+        "position": 1,
+        "volume": 18100,
+        "cpc_usd": 0.75,
+        "traffic_share_pct": 2.92
+      },
+      "state": "MERCHANT_AND_SAFETY_REVIEW",
+      "notes": "Merchant whole-domain estimate, exact free-tool URL flow unknown. Electrical design safety and code version maintenance require review."
+    }
+  ]
+}
