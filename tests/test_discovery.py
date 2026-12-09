@@ -36,6 +36,16 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(rows[0]["last_competitor_import"],"2026-12-08")
         self.assertEqual(rows[0]["next_action"],"Reuse imported competitors")
 
+    def test_topic_preflight(self):
+        candidates=[dict(project_id="us-3d-file-viewer",domain="viewstl.com",notes="Browser STL viewer",status="RESEARCHED"),
+                    dict(project_id="morse-translator-us",domain="morsecode.world",notes="Morse code translator",status="PENDING_OTHER_EVIDENCE")]
+        decisions=[dict(project_id="us-3d-file-viewer",decision_date="2026-11-20",status="PENDING_OTHER_EVIDENCE",next_action="Check page",rationale="STL viewer"),
+                   dict(project_id="us-3d-file-viewer",decision_date="2026-12-09",status="NO_GO",next_action="Do not repeat",rationale="STL viewer")]
+        result=d.topic_preflight(candidates,decisions,["3d file viewer","Morse code","novel topic"])
+        self.assertEqual(result[0]["items"][0]["latest_decision"],"NO_GO")
+        self.assertEqual(result[1]["items"][0]["matched_domains"],["morsecode.world"])
+        self.assertEqual(result[2]["state"],"NO_EXACT_HISTORY_MATCH")
+
     def test_directory_and_invalid_reports(self):
         self.assertEqual(d.parse(b'<a href="https://tool.example/x">tool</a><a href="/local">local</a>',"directory"),[("https://tool.example/x",None,None)])
         with self.assertRaises(ValueError):
