@@ -88,7 +88,8 @@ def parse_export(source: Path, report: str, domain: str) -> tuple[list[dict],dic
     # Keep an auditable representative and NEVER add duplicate traffic together.
     seen={}
     for row in rows:
-        k=(row['keyword'].casefold().strip(), row['url'].rstrip('/').lower()) if report=='positions' else (row['url'].rstrip('/').lower(),)
+        # Preserve case-sensitive paths, query strings and trailing slash in report URLs.
+        k=(' '.join(row['keyword'].casefold().split()), row['url'].strip()) if report=='positions' else (row['url'].strip(),)
         best=seen.get(k)
         if best is None:
             seen[k]=row
