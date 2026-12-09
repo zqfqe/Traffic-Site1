@@ -74,3 +74,13 @@ Semrush 官方 2026-12-07 MCP 文档：
 - https://developer.semrush.com/api/v4/semrush-mcp/api-units/
 
 MCP 可在符合条件的 Semrush 订阅下调用真实 SEO 数据，但消耗已有 API units，不是 ChatGPT Plus 附带的无限免费 SEO 数据。当前无已授权可用的 Semrush MCP/API；不擅自购买、不用非授权绕过登录或限额。官方免费 Website Traffic Checker 的公开页面和交互查询有不同覆盖范围及限制（https://www.semrush.com/website/）；目前只采用正常公开网页研究，不承诺自动抓取或无人值守。
+
+## 数据许可与早停补充（2026-12-09）
+
+公开预览不等于免费批量数据授权。Semrush 官方服务和网站条款限制抓取及数据使用；不得实现网页抓取器、突破限额、训练模型或未经许可构建商业数据集。现有报告、API 导入及派生结果均须遵守各自授权范围、用途和保留期限；未经确认不得把提供商数据提交至共享仓库。优先保留来源链接、访问日期及研究者自主判断，必要时使用正式授权集成。
+- https://www.semrush.com/company/legal/terms-of-service/
+- https://www.semrush.com/company/legal/website-terms-of-use/
+- https://www.kwstrends.com/terms （个人非商业用途；禁止系统批量获取；未获商业许可前不作为商业筛选系统数据源）
+- https://analytics.explodingtopics.com/ （公开说明使用 Semrush 数据，免费交互审计每日3次；并非独立数据供应商或无限接口）
+
+图形计算器方向：先前增长案例 smart84calc.com 的主要词高度集中，关联网站 ti84calc.com 和 ti84calculator.io 的主要词含 TI 商标词。三者均不足以证明同一非品牌工具任务有可复制的低竞争入场机会。现阶段 PENDING_OTHER_EVIDENCE，暂停深查，不要求用户重复查图形计算器，不购域名。公开报告仅用于线索，相关受众不等于同词后来者。
