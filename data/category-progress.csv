@@ -52,7 +52,7 @@ category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_c
 "biz-marketing","cpm-ad-campaign-calculator-us","1","0","0","1","0","2026-11-21","0","","","Review history; discover different tasks"
 "biz-print","br-barcode-generator;us-print-color-management;us-zpl-label-viewer;us-print-pixel-resolution","4","0","1","3","0","2026-12-08","0","","","Review history; discover different tasks"
 "biz-document","generic-word-counter-us;text-case-conversion-us;es-character-counter;text-reversal-linebreak-us;us-table-data-format-20261124;us-seating-chart-maker;us-email-signature-generator;fr-online-notepad","8","0","2","6","0","2026-12-08","0","","","Review history; discover different tasks"
-"biz-professional","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
+"biz-professional","us-business-document-generators","1","0","0","1","0","2026-12-09","1","2026-12-09","2026-12-09-business-docs","US quote/estimate Pages confirmed; exact Positions and intent economics pending"
 "tech-hardware","screen-ruler;audio-browser-tests;keyboard-tester-us;reaction-time-browser-us;us-screen-size-comparison;us-gamepad-hardware-tester;us-mouse-hardware-diagnostics;us-screen-display-testing;us-pc-bottleneck-calculator","9","0","3","6","0","2026-12-08","0","","","Review history; discover different tasks"
 "tech-network","wifi-qr-generator;generic-ip-subnet-us;us-port-checker","3","0","1","2","0","2026-12-08","0","","","Review history; discover different tasks"
 "tech-file","us-browser-qr-scanner;us-browser-archive-extractor;us-font-file-inspection;us-local-ebook-reader","4","0","3","1","0","2026-12-09","0","","","Review history; discover different tasks"
