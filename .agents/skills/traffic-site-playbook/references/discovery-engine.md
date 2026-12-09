@@ -84,3 +84,17 @@ MCP 可在符合条件的 Semrush 订阅下调用真实 SEO 数据，但消耗�
 - https://analytics.explodingtopics.com/ （公开说明使用 Semrush 数据，免费交互审计每日3次；并非独立数据供应商或无限接口）
 
 图形计算器方向：先前增长案例 smart84calc.com 的主要词高度集中，关联网站 ti84calc.com 和 ti84calculator.io 的主要词含 TI 商标词。三者均不足以证明同一非品牌工具任务有可复制的低竞争入场机会。现阶段 PENDING_OTHER_EVIDENCE，暂停深查，不要求用户重复查图形计算器，不购域名。公开报告仅用于线索，相关受众不等于同词后来者。
+
+## 先做任务级去重（2026-12-09）
+
+除了域名 lookup，开始 web 研究前运行：
+```bash
+python scripts/discovery.py preflight "3d file viewer" "morse code" "cross stitch" "typing test"
+```
+输出与候选 notes、项目 ID、最新项目决策及下一动作匹配的记录；检查同义词及现有资产组合。短语无匹配不证明新赛道，命中也不自动否决新任务。已有结论若无实质新证据，不重复索取数据。
+
+本轮实际人工公开研究的结果：
+- 3D 查看器、Golf Handicap、Morse、Cross Stitch、Typing Test、包装模板、鼓机、泳池：历史库命中，复用现有记录，不重开相同项目。
+- 出版印刷封面/书脊模板：bookow.com/resources.php/about.php 可查到真实工具，bookprinttools.com 有本地模板输出；Semrush bookow.com 公开域名页本轮无法访问，目标国工具流量/KD 未知，平台官方免费工具及印刷规格变化是约束。仅 PENDING，不进入后来者验证。
+- 星盘方向：cafeastrology.com/free-natal-chart-report.html 确有免费功能，astro-charts.com 是成熟对照。公开 Semrush 预览有核心非品牌排名信号，但 CPC 偏低、KD 与具体工具页流量缺失；地点时区、历表授权与维护以及 AI 替代风险未排除。birthchart.net 主推付费个性化报告/图书，不是纯广告成功后来者。暂缓，不索取无决定性价值的用户报告。
+以上仅为本轮筛选记录，不新增 GO、不改变历史正式项目决策。来源链接用于核验，不在此新增第三方原始数据集。
