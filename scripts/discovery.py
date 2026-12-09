@@ -226,6 +226,43 @@ def seeds(evidence, observations, market, as_of, max_age=90):
         r["next_action"] = "Reuse imported competitors" if imports and (now-dt.date.fromisoformat(max(imports))).days <= max_age else "Consider country Competitors export; domain estimate only"
     return sorted(known.values(), key=lambda r:(r["next_action"].startswith("Reuse"),-Decimal(r["organic_est"]),r["domain"]))
 
+def topic_preflight(candidates, decisions, queries, limit=20):
+    """Match known task/keyword phrases before searching a new niche. No fuzzy rejection."""
+    def tokens(value):
+        return " ".join(re.findall(r"[^\W_]+", value.casefold(), flags=re.UNICODE))
+    def match(query, value):
+        q, v = tokens(query), tokens(value)
+        return bool(q) and (" "+q+" ") in (" "+v+" ")
+    latest = {}
+    for r in decisions:
+        pid = r["project_id"]
+        if pid not in latest or r["decision_date"] >= latest[pid]["decision_date"]:
+            latest[pid] = r
+    output = []
+    for query in queries:
+        projects = {}
+        for r in candidates:
+            if not any(match(query, r.get(k,"")) for k in ("project_id","domain","notes")):
+                continue
+            item = projects.setdefault(r["project_id"], {"project_id":r["project_id"],"domains":set(),"statuses":set()})
+            if r["domain"]:
+                item["domains"].add(r["domain"])
+            item["statuses"].add(r["status"])
+        for pid,r in latest.items():
+            if any(match(query,r.get(k,"")) for k in ("project_id","rationale","next_action")):
+                projects.setdefault(pid,{"project_id":pid,"domains":set(),"statuses":set()})
+        items=[]
+        for pid,r in projects.items():
+            decision=latest.get(pid,{})
+            items.append(dict(project_id=pid,matched_domains=sorted(r["domains"]),
+                              registry_statuses=sorted(r["statuses"]),
+                              latest_decision=decision.get("status"),decision_date=decision.get("decision_date"),
+                              next_action=decision.get("next_action")))
+        items.sort(key=lambda x:(not match(query,x["project_id"]),x["project_id"]))
+        output.append(dict(query=query,matched_projects=len(items),items=items[:limit],
+                           state="HISTORY_REVIEW" if items else "NO_EXACT_HISTORY_MATCH"))
+    return output
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--store", type=Path, default=DEFAULT)
@@ -242,6 +279,9 @@ def main(argv=None):
     seed.add_argument("--as-of",default=dt.date.today().isoformat())
     seed.add_argument("--max-age",type=int,default=90)
     seed.add_argument("--limit",type=int,default=20)
+    pre = sub.add_parser("preflight")
+    pre.add_argument("topics",nargs="+")
+    pre.add_argument("--limit",type=int,default=20)
     q = sub.add_parser("queue")
     q.add_argument("--country",required=True)
     q.add_argument("--as-of",default=dt.date.today().isoformat())
@@ -253,6 +293,12 @@ def main(argv=None):
     try:
         if args.cmd == "import":
             result=ingest(args.store,args.file,args.kind,args.seed,args.country,args.date)
+        elif args.cmd == "preflight":
+            if args.limit < 1:
+                raise ValueError("Positive limit required")
+            result={"topics":topic_preflight(read_table("candidates",args.data_dir),
+                                             read_table("decisions",args.data_dir),args.topics,args.limit),
+                    "warning":"Phrase match only. No match does not prove novelty; check synonyms, existing portfolio and historical sources. A match is review, not automatic rejection."}
         elif args.cmd == "seeds":
             if min(args.max_age,args.limit)<0:
                 raise ValueError("Nonnegative parameters required")
