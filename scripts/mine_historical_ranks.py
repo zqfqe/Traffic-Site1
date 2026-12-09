@@ -2,8 +2,8 @@
 """Mine hash-verified historical headerless Semrush exports without re-requesting them.
 
 Use the existing audit's verified keyword/URL/sample estimates; only the
-inspected 10/11-column format is eligible for KD and numeric rank review.
-The 12-column format is deliberately excluded from KD/CPC classification.
+inspected 10/11/12-column formats are eligible for KD and numeric rank review.
+Unknown layouts are excluded; the 12-column layout has an extra position column.
 Raw reports and keyword output remain private.
 """
 from __future__ import annotations
@@ -32,12 +32,13 @@ def mine(specs, source_dir):
             continue
         audit,_=parse_original(path,spec)  # SHA, URL host, shape, counts, audited sample totals.
         sources.append(audit)
-        if int(spec["expected_columns"]) not in (10,11) or int(spec["traffic_column_index"])!=4:
+        layout=(int(spec["expected_columns"]),int(spec["traffic_column_index"]))
+        if layout not in {(10,4),(11,4),(12,5)}:
             audit["review_status"]="UNSUPPORTED_RANK_KD_LAYOUT"
             continue
         audit["review_status"]="NUMERIC_RANK_KD_LAYOUT"
         for row in csv.reader(path.read_text(encoding="utf-8-sig").splitlines(),delimiter="\t"):
-            rank,kd=number(row[2]),number(row[7])
+            rank,kd=number(row[2]),number(row[8 if layout==(12,5) else 7])
             if rank is None or rank != int(rank) or not 1<=rank<=20 or kd is None or not 0<=kd<=29:
                 continue
             keyword=" ".join(row[0].casefold().split())
@@ -45,8 +46,8 @@ def mine(specs, source_dir):
                 continue
             # Do not conflate distinct report snapshots, domains, countries or URLs.
             key=(spec["domain"],spec["scope_country"],spec["report_snapshot_date"],row[-2].strip(),keyword)
-            traffic=Decimal(row[4].replace(",","").strip())
-            cpc=number(row[8]) if len(row)==11 else None
+            traffic=Decimal(row[layout[1]].replace(",","").strip())
+            cpc=number(row[9]) if layout==(12,5) else number(row[8]) if layout==(11,4) else None
             item=dict(keyword=row[0],rank=int(rank),kd=str(kd),cpc_report_value=str(cpc) if cpc is not None else None,
                       cpc_currency=None,traffic=traffic,source_id=spec["source_id"])
             old=winners.get(key)
