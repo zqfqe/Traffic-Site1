@@ -1,0 +1,18 @@
+# Moving & Storage Planner — new home-space prefilter
+
+2026-12-09; category rotation after lighting. Four-ledger domain/task search no matches; distinct from pallet industrial packing, room design and generic cleaning/chore list. Status PENDING_OTHER_EVIDENCE, not GO.
+
+- https://www.moving.com/move-planner/ — Free dated checklist planner with registration for custom list; print option; exact US rank6 on dated Nov23 SERP, October Semrush domain organic71430 and moving checklist rank6 volume49500 CPC1.19; page flow unknown.
+- https://www.upack.com/moving-resources/documents-and-tools/space-estimators — Space estimator; Oct2026 global organic112020, US top5 all branded, no exact tool flow.
+- https://www.uhaul.com/MovingSupplies/Moving-Supplies-Calculator/ — Established packing supplies calculator, published circa2013 according to crawl; merchant sales, no verified SEO.
+- https://umziehen.de/umzug-transport/kisten-kosten-wie-viele-umzugskartons-brauche-ich-12111 — German moving and box-calculator content, local country tool organic unknown.
+- https://www.moebelshuttle.de/kubikmeterrechner/ — Furniture volume list and PDF output tied to quote funnel; SEO unknown.
+- https://movecalclab.com/ — Claims 18 free moving/storage calculators; launch and country organic unknown.
+- https://storagesizecalculator.com/ — Storage inventory and size comparison/visualizer; public SEO inaccessible.
+- https://storagesizelab.com/ — Inventory and scale floor plan visualizer; public SEO inaccessible; not a qualified entrant.
+
+Sources: https://www.semrush.com/website/moving.com/overview/ (Oct 2026 global organic 71,430; all-channel visits151,400; US moving checklist rank6 volume49,500 CPC1.19). https://fr.semrush.com/website/upack.com/overview/ (Oct global organic112,020; all-channel visits913,980; US top5 branded). https://www.kwstrends.com/keywords/us/moving-checklist Nov23 US Google historical rank6 exact Moving.com/move-planner, rank1 Move.org printable guide; AI Overview supplies generic timeline. KWS volume24,000 difficulty53 CPC3.22; related leads moving out of state checklist1500/difficulty22/CPC4.77, checklist for moving out of state1000/28/4.77, moving checklist pdf800/26/3.47, moving cross country checklist650/28/5.93, moving to another state checklist620/26/4.80. Third-party not Semrush KD and not competitor positions; overlapping intent, no sum. https://www.moving.com/moving-boxes/packing-calculator.asp actual box calculator, exact organic unknown. DE local box/volume tools, no local ranking. Public Semrush storage-size independent domains inaccessible; direct country keyword reports inaccessible, not zero. No later entrants qualified.
+
+Scope hypothesis: local room-by-room inventory, editable box dimensions and quantities, furniture clearance/storage 2D fit, printable labels and inventory, reusable checklist. Exclude live quotes, price/rate database, legal/address-change requirements, truck payload/load safety guarantees. Generic checklist AI/search easily generates, physical layout and inventory state could provide independent value; 3-task desk assessment only (basic checklist vs AI, exact physical dimensions and obstruction geometry, printable persistent inventory), no live runtime or validated performance. No verified ad RPM. At assumed RPM10 and cash cost1/month, net300 needs30100 human PV; moderate .675 factor requires44593 baseline PV; severe .35 requires86000 baseline PV. No validated attainable PV, no forecast.
+
+Next: one mature US exact URL Positions /move-planner/ top100 with country/date/CPC/KD and traffic; not unqualified entrant request. If mostly generic informational/weak demand defer. No repeat queries or purchase. No full repository validator run.
