@@ -1,5 +1,5 @@
 category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_count,last_registry_date,rotation_rounds,last_round_date,last_round_id,next_action
-"game-rpg","us-dnd-character-statblock-tools;us-diablo2-skill-planner","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-game-sandbox","Diablo II exact country tool SEO unavailable; defer"
+"game-rpg","us-dnd-character-statblock-tools;us-diablo2-skill-planner;us-dark-souls-build-planner","3","0","0","3","0","2026-12-09","2","2026-12-09","2026-12-09-game-privacy-verified","Souls build planner low organic/CPC; no follower request"
 "game-sandbox","us-rust-game-calculators;us-acnh-island-planner;us-acnh-turnip-predictor","3","0","0","3","0","2026-12-09","1","2026-12-09","2026-12-09-game-sandbox","Rust low CPC/patch risk; ACNH exact SEO unverified; defer and rotate"
 "game-strategy","us-factory-game-production-planner;de-anno-production-planner","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-game-production","FactorioLab US CPC0 and unknown exact tool organic; Anno DE unknown; defer both; rotate"
 "game-tabletop","chess-analysis-free;tabletop-dice-us;us-dice-probability;us-mahjong-solitaire;us-dnd-encounter-builder","5","0","2","3","0","2026-12-09","1","2026-12-09","2026-12-09-game-competitive","Encounter builder exact country SEO unverified; defer"
@@ -57,5 +57,5 @@ category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_c
 "tech-network","wifi-qr-generator;generic-ip-subnet-us;us-port-checker","3","0","1","2","0","2026-12-08","0","","","Review history; discover different tasks"
 "tech-file","us-browser-qr-scanner;us-browser-archive-extractor;us-font-file-inspection;us-local-ebook-reader","4","0","3","1","0","2026-12-09","0","","","Review history; discover different tasks"
 "tech-dev","favicon-generator-us;generic-hex-binary-converters-us;binary-text-translator-us;browser-text-diff-us;generic-json-validator-us;epoch-converter-us;hex-text-decoder-us;us-regex-testing-studio","8","0","4","4","0","2026-12-07","0","","","Review history; discover different tasks"
-"tech-privacy","caesar-cipher-decoder-us","1","0","1","0","0","2026-11-23","0","","","Review history; discover different tasks"
+"tech-privacy","caesar-cipher-decoder-us;fr-image-privacy-redaction","2","0","1","1","0","2026-12-09","1","2026-12-09","2026-12-09-game-privacy-verified","FR face blur real SERP, direct terms small and incumbents strong; defer"
 "tech-os","general-utility-benchmark;us-unix-permissions-calculator","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-tech-os-permissions","Archive: no mature natural SEO evidence; rotate"
