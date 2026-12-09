@@ -36,3 +36,16 @@ python -m unittest discover -s tests -v
 - 公开目录链接不等于成熟站。域名估流不等于非品牌工具页流量，队列状态不等于项目决策。
 - 每轮记录：新域名数、重复域名数、真实证据候选数、用户查询次数、最终 GO 数及实际耗时。目标先降低每个有效候选的查询成本；每日 GO 数仅作观测，不设强制配额。
 - 若后续接入官方 SEO 数据 API，必须经用户授权，明确成本和许可，不改变原有证据门禁。
+
+## 热门工具页面及关键词批量筛选
+
+先从真实的成熟站 Pages 报告确定值得检查的 URL，再导出同国、同日期和相同范围的 Positions。两个报告不必同时存在，但不能把缺失证据填成零。
+
+```bash
+python scripts/discovery.py seeds --country US
+python scripts/opportunity_scan.py --domain example.com --country US --date 2026-12-09 --pages /private/pages.csv --positions /private/positions.csv --cpc-currency USD --output staging/discovery/opportunities.json
+```
+
+默认 KD≤29、自然排名1–20、CPC≥3 USD 仅为复核优先级，不是硬性通过门槛。CPC 必须核实报告货币后显式声明 USD；缺失或未知货币不进入高 CPC 分类。Pages 流量估算与 Positions 排名样本分开，不能相加或作为实际访问量。精确 URL 保留路径大小写、查询字符串及尾斜杠。所有关键词的品牌、商品、博客、工具意图需人工复核；自动报告不得写成非品牌工具流量、后来者成功或 GO。使用真实排名词反查 SERP 后才能补充竞品网络。
+
+原始导出及包含关键词的结果留在私有 staging，不提交到 GitHub。没有授权在线数据来源时，本模块是离线筛选，并不是全天自动搜站。
