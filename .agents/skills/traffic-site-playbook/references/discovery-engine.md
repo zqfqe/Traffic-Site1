@@ -59,3 +59,18 @@ python scripts/mine_historical_ranks.py --source-dir /private/semrush-originals 
 该命令读取原有 six-file catalog，逐个核对原始 SHA-256、URL host、列数、历史行数与排名样本汇总，支持已检查的 10/11/12 列无表头布局；缺失文件明确列出，哈希不符则停止。仅筛选数字排名 1–20 且 KD≤29，按域名、国家、快照日、精确 URL 和关键词去重。CPC 保留原报告数值但货币未知，不作高 CPC 判定。输出含关键词，仅保留于私有 staging。不要提交原始导出或完整关键词结果。
 
 2026-12-09 本地独立复算：全部六份文件 SHA-256 和原有统计相符；共 2,800 原始行，1,646 条满足筛选条件的去重记录，涉及 625 个页面（taptempo.io 1、anotherproducer.com 7、pitchchanger.io 14、pianochord.org 166、convert-units.info 437）。这些是历史排名样本，不是新增项目、工具页访问量或 GO 数量。钢琴和音频主题应优先检查与现有站功能重合，单位换算的数值型落地页应合并搜索意图，不得把每个数值页视作独立站机会。记录有价值的新任务再查同国 SERP 和新证据。
+
+## 在线数据获取：公开证据优先（2026-12-09 实测）
+
+在线研究先检索公开索引的 Semrush Website Overview，再直接打开报告核实数据月份、自然搜索估流、关键词国家、排名、CPC USD；工具本身的 URL 必须从网站查证。公开搜索摘要和打开页面可能属于不同月份，若冲突，以可核实的具体快照记录，不拼接。例如 lastminuteengineers.com 的索引摘要显示 October 2026，而本次打开的报告显示 March 2026 / Malaysia，因此不得拿它当 October US 证据。
+
+本轮实际样本见 `data/discovery/public-pilot-20261209.json`。这是有出处的候选发现快照，不是完整报告或已批准项目。全域 organic 估流、全渠道 visits、国家关键词预览是三个不同字段；不能把 global 估流写进 US 队列，不用国家全渠道份额乘全域 SEO 估流。Audience overlap 是受众关系，不是 Organic Rankings Competitors，不得借此宣称同词成功。公开预览通常缺 KD、精确排名 URL、完整国家关键词表和历史增长。
+
+只有候选通过基础意图、重复、维护、AI 和商业排雷，且公开来源不能补齐决定性证据，才要求用户导出相应国家 Pages/Positions；已有报告优先复用。没有可靠数据的域名记录 UNKNOWN，而非 0。
+
+Semrush 官方 2026-12-07 MCP 文档：
+- https://developer.semrush.com/api/v4/semrush-mcp/access/
+- https://developer.semrush.com/api/v4/semrush-mcp/chatgpt/
+- https://developer.semrush.com/api/v4/semrush-mcp/api-units/
+
+MCP 可在符合条件的 Semrush 订阅下调用真实 SEO 数据，但消耗已有 API units，不是 ChatGPT Plus 附带的无限免费 SEO 数据。当前无已授权可用的 Semrush MCP/API；不擅自购买、不用非授权绕过登录或限额。官方免费 Website Traffic Checker 的公开页面和交互查询有不同覆盖范围及限制（https://www.semrush.com/website/）；目前只采用正常公开网页研究，不承诺自动抓取或无人值守。
