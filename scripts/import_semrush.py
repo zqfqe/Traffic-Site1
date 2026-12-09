@@ -22,9 +22,10 @@ KEYS = {
     'traffic': ['traffic','traffic (desc)','traffic estimate','traffic est.','估算流量','流量'],
     'volume': ['volume','search volume','search vol.','搜索量','美国搜索量'],
     'kd': ['kd','keyword difficulty','keyword difficulty %','kd %','kd%','难度','关键词难度'],
+    'cpc': ['cpc','cpc (usd)','cpc usd','每次点击费用','每次点击成本'],
     'page_keywords': ['keywords', 'keywords count', 'number of keywords', '关键词数', '自然搜索关键词'],
 }
-OUTPUT_FIELDS = ['keyword','url','position','traffic_est','volume','kd','page_keywords','source_row','review_flags']
+OUTPUT_FIELDS = ['keyword','url','position','traffic_est','volume','kd','cpc','page_keywords','source_row','review_flags']
 
 
 def key_name(v: str) -> str:
@@ -76,11 +77,11 @@ def parse_export(source: Path, report: str, domain: str) -> tuple[list[dict],dic
         keyword=values.get('keyword','') if report=='positions' else ''
         flags=[]
         if mismatch: flags.append('URL_HOST_MISMATCH');bad_urls+=1
-        for metric in ('position','traffic','volume','kd','page_keywords'):
+        for metric in ('position','traffic','volume','kd','cpc','page_keywords'):
             val=values.get(metric,'')
             if val and not numeric(val): flags.append('UNPARSED_'+metric.upper())
         rows.append({'keyword':keyword,'url':url,'position':numeric(values.get('position','')),'traffic_est':numeric(values.get('traffic','')),
-            'volume':numeric(values.get('volume','')),'kd':numeric(values.get('kd','')),'page_keywords':numeric(values.get('page_keywords','')),
+            'volume':numeric(values.get('volume','')),'kd':numeric(values.get('kd','')),'cpc':numeric(values.get('cpc','')),'page_keywords':numeric(values.get('page_keywords','')),
             'source_row':str(n),'review_flags':';'.join(flags)})
     if not rows: raise ValueError('No rows with usable URLs')
     # Duplicate export rows may arise from keyword/page repeated across SERP features.
