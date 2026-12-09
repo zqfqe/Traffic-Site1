@@ -27,7 +27,7 @@ category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_c
 "eng-print3d","us-lithophane-maker","1","0","1","0","0","2026-12-04","0","","","Review history; discover different tasks"
 "eng-cad","us-3d-file-viewer;us-gis-vector-file-converter","2","0","0","2","0","2026-12-07","0","","","Review history; discover different tasks"
 "eng-electronics","resistor-color-code-us;us-karnaugh-boolean-logic;us-gerber-viewer;us-logic-circuit-simulator;us-antenna-design-calculator","5","0","1","4","0","2026-12-06","0","","","Review history; discover different tasks"
-"eng-materials","us-pipe-tube-fabrication-templates","1","0","0","1","0","2026-12-09","1","2026-12-09","2026-12-09-craft-fabrication","Mature Blocklayer US tool URL Pages/Positions needed; no later entrant request; check portfolio overlap"
+"eng-materials","us-pipe-tube-fabrication-templates","1","0","0","1","0","2026-12-09","1","2026-12-09","2026-12-09-craft-fabrication","Blocklayer Positions200: pipe plain sample162, low CPC; defer standalone; rotate to different domain group; no follower request"
 "eng-logistics","us-pallet-loading","1","0","1","0","0","2026-12-06","0","","","Review history; discover different tasks"
 "media-image","image-pixelator;circle-image-crop;image-color-picker-us;aspect-ratio-calculator-us;colorblind-simulator-standalone-us;us-interactive-color-mixer;us-photo-collage-editor","7","0","5","2","0","2026-12-07","0","","","Review history; discover different tasks"
 "media-video","us-subtitle-file-tools-20261124;us-video-frame-extractor;us-video-metadata-inspector;us-video-metadata-remover;us-cinematic-overlay-generator","5","0","3","2","0","2026-12-06","0","","","Review history; discover different tasks"
