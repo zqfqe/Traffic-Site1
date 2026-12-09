@@ -78,3 +78,7 @@ A specific historical difference: Convert Units original **600 row-level estimat
 - `ZZ` 是保留的非国家范围标记（全球或未知），具体原始范围必须写入 notes；不能用于目标国 SERP、同国重合率或 A 级成功。不得据此虚构国家库。
 - `PUBLIC_WEB` 仅允许明确的 HTTP(S) 公共来源 URL，且 `verification_level=PUBLIC_REFERENCE`；只代表已记录可查来源，不保证其内容、排名或流量已独立核验，不能作为 A 级主要证据。用户原件仍须按原有 SHA-256 规则管理。
 - 历史迁移：标准化 ID 并同步关联引用；保留原始 partial launch date 在 launch_source，不推断具体日；无哈希的原件标签降为 DERIVED_DOCUMENT；补齐证据对应候选链接不代表新研究。原始记录可从 Git 历史恢复。无流量值、成功等级或 GO 决策因迁移而提升。
+
+## 分类及轮换辅助台账（v2.3，2026-12-09）
+
+`categories.csv` 与 `category-progress.csv` 是调度辅助表，不是第五/第六张SEO证据表，不改变原四表字段或GO门禁。前者记录稳定 category_id、领域、名称、研究优先级、广告路线提示、任务示例、风险及领域级100站建议分布；目标数量按领域去重求和。后者每类别一行，project_ids 为分号分隔的独立 PROJECT ID，禁止跨主要类别重复；统计最新决策（同日期最后追加行）或无决策时的PROJECT状态。四个状态计数和等于 project_count；last_registry_date 为登记/决策最新日期而非流量时间。rotation_rounds 仅统计v2.3启用后实际批次，以last_round_id去重；历史轮次数未知。详见 [轮换规则](../.agents/skills/traffic-site-playbook/references/category-rotation.md)。分类及进度不得用于推断真实流量、后来者成功或GO。
