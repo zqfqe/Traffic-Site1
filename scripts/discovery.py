@@ -192,6 +192,33 @@ def queue(rows, known, market, as_of, min_traffic=1000, max_age=90):
     return sorted(out, key=lambda r:(priority[r["state"]],-Decimal(r["organic_est"] or 0),
                                      -len(r["seeds"]),r["domain"]))
 
+def seeds(evidence, observations, market, as_of, max_age=90):
+    """Use existing dated HEAD estimates to prioritize competitor report imports."""
+    country(market)
+    now = dt.date.fromisoformat(day(as_of))
+    known = {}
+    for r in evidence:
+        if r["role"] != "HEAD" or r["country"] != market or not r["domain"] or not r["organic_traffic_est"]:
+            continue
+        try:
+            age = (now - dt.date.fromisoformat(r["observed_date"])).days
+            value = Decimal(r["organic_traffic_est"])
+            domain = host(r["domain"])
+        except (ValueError, InvalidOperation):
+            continue
+        if not 0 <= age <= max_age or value <= 0:
+            continue
+        prev = known.get(domain)
+        if prev is None or (r["observed_date"], value) > (prev["date"], Decimal(prev["organic_est"])):
+            known[domain] = dict(domain=domain, date=r["observed_date"], organic_est=str(value),
+                                 source_reference=r["source_reference"], project_id=r["project_id"])
+    for domain, r in known.items():
+        imports = [x["date"] for x in observations if x["seed"] == domain and x["country"] == market
+                   and x["kind"] == "competitors" and x["date"] <= as_of]
+        r["last_competitor_import"] = max(imports) if imports else None
+        r["next_action"] = "Reuse imported competitors" if imports and (now-dt.date.fromisoformat(max(imports))).days <= max_age else "Consider country Competitors export; domain estimate only"
+    return sorted(known.values(), key=lambda r:(r["next_action"].startswith("Reuse"),-Decimal(r["organic_est"]),r["domain"]))
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--store", type=Path, default=DEFAULT)
@@ -203,6 +230,11 @@ def main(argv=None):
     imp.add_argument("--seed",required=True)
     imp.add_argument("--country",required=True)
     imp.add_argument("--date",required=True)
+    seed = sub.add_parser("seeds")
+    seed.add_argument("--country",required=True)
+    seed.add_argument("--as-of",default=dt.date.today().isoformat())
+    seed.add_argument("--max-age",type=int,default=90)
+    seed.add_argument("--limit",type=int,default=20)
     q = sub.add_parser("queue")
     q.add_argument("--country",required=True)
     q.add_argument("--as-of",default=dt.date.today().isoformat())
@@ -214,6 +246,11 @@ def main(argv=None):
     try:
         if args.cmd == "import":
             result=ingest(args.store,args.file,args.kind,args.seed,args.country,args.date)
+        elif args.cmd == "seeds":
+            if min(args.max_age,args.limit)<0:
+                raise ValueError("Nonnegative parameters required")
+            items=seeds(read_table("evidence",args.data_dir),load(args.store),args.country,args.as_of,args.max_age)
+            result={"total":len(items),"items":items[:args.limit],"warning":"Existing dated HEAD domain estimates; tool demand not proven by this list."}
         else:
             if min(args.min_traffic,args.max_age,args.limit)<0:
                 raise ValueError("Nonnegative queue parameters required")
