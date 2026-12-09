@@ -49,3 +49,13 @@ python scripts/opportunity_scan.py --domain example.com --country US --date 2026
 默认 KD≤29、自然排名1–20、CPC≥3 USD 仅为复核优先级，不是硬性通过门槛。CPC 必须核实报告货币后显式声明 USD；缺失或未知货币不进入高 CPC 分类。Pages 流量估算与 Positions 排名样本分开，不能相加或作为实际访问量。精确 URL 保留路径大小写、查询字符串及尾斜杠。所有关键词的品牌、商品、博客、工具意图需人工复核；自动报告不得写成非品牌工具流量、后来者成功或 GO。使用真实排名词反查 SERP 后才能补充竞品网络。
 
 原始导出及包含关键词的结果留在私有 staging，不提交到 GitHub。没有授权在线数据来源时，本模块是离线筛选，并不是全天自动搜站。
+
+## 优先复用已审计历史原始排名
+
+```bash
+python scripts/mine_historical_ranks.py --source-dir /private/semrush-originals --output staging/discovery/historical-opportunities.json
+```
+
+该命令读取原有 six-file catalog，逐个核对原始 SHA-256、URL host、列数、历史行数与排名样本汇总，支持已检查的 10/11/12 列无表头布局；缺失文件明确列出，哈希不符则停止。仅筛选数字排名 1–20 且 KD≤29，按域名、国家、快照日、精确 URL 和关键词去重。CPC 保留原报告数值但货币未知，不作高 CPC 判定。输出含关键词，仅保留于私有 staging。不要提交原始导出或完整关键词结果。
+
+2026-12-09 本地独立复算：全部六份文件 SHA-256 和原有统计相符；共 2,800 原始行，1,646 条满足筛选条件的去重记录，涉及 625 个页面（taptempo.io 1、anotherproducer.com 7、pitchchanger.io 14、pianochord.org 166、convert-units.info 437）。这些是历史排名样本，不是新增项目、工具页访问量或 GO 数量。钢琴和音频主题应优先检查与现有站功能重合，单位换算的数值型落地页应合并搜索意图，不得把每个数值页视作独立站机会。记录有价值的新任务再查同国 SERP 和新证据。
