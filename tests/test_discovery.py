@@ -1,0 +1,39 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import discovery as d
+
+class DiscoveryTest(unittest.TestCase):
+    def test_import_and_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            src=p/"competitors.csv"
+            store=p/"obs.json"
+            src.write_text("Domain,Organic Traffic,Common Keywords\nwww.alpha.example,5K,22\nalpha.example,5K,22\nbeta.example,0,1\ngamma.example,,3\nseed.example,100,2\n",encoding="utf-8")
+            self.assertEqual(d.ingest(store,src,"competitors","seed.example","US","2026-12-09")["added"],3)
+            self.assertEqual(d.ingest(store,src,"competitors","seed.example","US","2026-12-09")["added"],0)
+            rows=d.queue(d.load(store),{},"US","2026-12-09")
+            states={r["domain"]:r["state"] for r in rows}
+            self.assertEqual(states,{"alpha.example":"MATURE_LEAD_REVIEW","beta.example":"LOW_ESTIMATE_REVIEW","gamma.example":"TRAFFIC_UNKNOWN"})
+            self.assertEqual(d.queue(d.load(store),{},"GB","2026-12-09"),[])
+            self.assertEqual(d.queue(d.load(store),{},"US","2027-06-09")[0]["state"],"TRAFFIC_UNKNOWN")
+            known={"alpha.example":[{"status":"NO_GO","project_id":"old"}]}
+            self.assertEqual(d.queue(d.load(store),known,"US","2026-12-09")[-1]["state"],"HISTORY_REUSE")
+            src.write_text("Domain,Organic Traffic\nalpha.example,7K\n",encoding="utf-8")
+            d.ingest(store,src,"competitors","other.example","US","2026-12-09")
+            self.assertEqual(d.queue(d.load(store),{},"US","2026-12-09")[0]["state"],"CONFLICT_REVIEW")
+
+    def test_directory_and_invalid_reports(self):
+        self.assertEqual(d.parse(b'<a href="https://tool.example/x">tool</a><a href="/local">local</a>',"directory"),[("https://tool.example/x",None,None)])
+        with self.assertRaises(ValueError):
+            d.parse(b"Domain,unknown\nalpha.example,1\n","competitors")
+        with self.assertRaises(ValueError):
+            d.metric("not available")
+        self.assertIsNone(d.metric(""))
+        self.assertEqual(d.metric("0"),"0")
+        self.assertEqual(d.metric("1.2K"),"1200.0")
+
+if __name__ == "__main__":
+    unittest.main()
