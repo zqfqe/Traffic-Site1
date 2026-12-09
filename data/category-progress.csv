@@ -12,7 +12,7 @@ category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_c
 "fun-social","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
 "fun-sports","round-robin-schedule-us;elimination-bracket-printable-us;gb-darts-scoreboard","3","0","0","3","0","2026-12-03","0","","","Review history; discover different tasks"
 "home-space","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
-"home-schedule","date-arithmetic;online-timer-us;tally-counter-us;sunrise-sunset-time-us;us-household-chore-cleaning-planner","5","0","0","5","0","2026-12-09","1","2026-12-09","2026-12-09-home-household","101planners Positions500: core household sample450; broader seven URLs1028; defer; rotate; no follower request"
+"home-schedule","date-arithmetic;online-timer-us;tally-counter-us;sunrise-sunset-time-us;us-household-chore-cleaning-planner;us-custom-printable-calendar-maker","6","0","0","6","0","2026-12-09","2","2026-12-09","2026-12-09-home-calendar-print","US mature Pages split needed; no follower request"
 "home-cooking","us-sourdough-hydration-calculator","1","0","1","0","0","2026-11-25","0","","","Review history; discover different tasks"
 "home-parenting","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
 "home-pets","us-aquarium-volume-calculator","1","0","1","0","0","2026-11-24","0","","","Review history; discover different tasks"
