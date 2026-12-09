@@ -1,7 +1,7 @@
 category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_count,last_registry_date,rotation_rounds,last_round_date,last_round_id,next_action
 "game-rpg","us-dnd-character-statblock-tools","1","0","0","1","0","2026-12-08","0","","","Review history; discover different tasks"
 "game-sandbox","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
-"game-strategy","","0","0","0","0","0","","0","","","Explore; no mapped PROJECT records (not proof of no history)"
+"game-strategy","us-factory-game-production-planner;de-anno-production-planner","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-game-production","FactorioLab US CPC0 and unknown exact tool organic; Anno DE unknown; defer both; rotate"
 "game-tabletop","chess-analysis-free;tabletop-dice-us;us-dice-probability;us-mahjong-solitaire","4","0","2","2","0","2026-12-08","0","","","Review history; discover different tasks"
 "game-competitive","us-valorant-crosshair-generator","1","0","1","0","0","2026-12-08","0","","","Review history; discover different tasks"
 "game-creation","us-dungeon-map-maker;us-vtt-token-maker;us-minecraft-skin-editor;us-fantasy-world-map-generator","4","0","2","2","0","2026-12-08","0","","","Review history; discover different tasks"
