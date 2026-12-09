@@ -1,0 +1,38 @@
+# Discovery Engine — 批量候选发现 v2.4
+
+目标是减少反复猜域名、重复查 Semrush 和在单一弱方向消耗时间。现有 0–10 步 GO 门禁全部保留。本模块只产生待审候选，不生产可信 SEO 数据，不自动购域名。
+
+## 每轮操作（约30分钟为研究预算，不是自动定时保证）
+
+1. 读取历史台账及赛道覆盖进度，选择未充分研究的领域。
+2. 优先复用已有正面流量证据的成熟站。从 Semrush 对应国家 Organic Research / Competitors 导出整张表（含表头），一次导入几十个竞品，而非逐个查猜测域名。
+3. 从成熟大型工具站 Pages 导出中选择实际高流量免费工具 URL；由对应 Positions 真实非品牌词反查同国 SERP。发现的独立域名以一行一个域名的文本导入。不要把博客、商品和品牌需求当工具需求。
+4. 可补充已合法取得的公开工具目录 HTML；提取外部链接只用于发现，不代表 SEO 流量。
+5. 生成队列，先处理 MATURE_LEAD_REVIEW，再补 CONFLICT_REVIEW / TRAFFIC_UNKNOWN 的必要证据；历史命中先复用，低估流候选优先早停但保留高 CPC B 路线。不得把队列排名当 GO。
+6. 仅成熟方向达到现有 1–4 步初筛后才开始后来者验证。每次最多向用户索取 1–2 个具有决定性信息增益的域名报告（遵守 v2.1）。没有合格项目便轮换赛道，不凑数量。
+7. 将新项目的实际取证、决策与来源按原有 data/SCHEMA.md 归档。队列与可信证据库分离。
+
+## 命令
+
+在仓库根目录执行，Python 3.10+，无需 pip、API Key 或服务器。
+
+```bash
+python scripts/discovery.py import /private/competitors.csv --kind competitors --seed example.com --country US --date 2026-12-09
+python scripts/discovery.py import /private/domains.txt --kind domains --seed example.com --country US --date 2026-12-09
+python scripts/discovery.py import /private/directory.html --kind directory --seed example.com --country US --date 2026-12-09
+python scripts/discovery.py queue --country US --limit 20 --output staging/discovery/queue-us.json
+python -m unittest discover -s tests -v
+```
+
+示例域名和日期仅说明格式。必须换成真实报告来源、目标国和观察日期。Competitors 报告必须有明确域名与自然流量表头，支持 CSV/TSV 和常见中英文表头；不猜测无表头文件。可先手动确认报告字段口径再改为支持的表头，不得把流量份额/付费/总访问填成自然流量。
+
+默认持久化 data/discovery/observations.json。保存报告 SHA-256、来源文件名、种子域、目标国、日期、候选域及估流，不保存原始报告全文。私有授权的数据仅在允许保存及共享的环境内使用；默认建议在本地维护（或显式使用 --store /private/discovery.json，放在子命令前），提交派生数据之前确认数据授权。原始报告不要上传到 GitHub。重复导入同一记录不会扩张候选数量；多次估流不累加。多来源同日冲突先复核。默认超过90天或未来日期的估流不作当前优先级依据。www 合并，其他子域保留。
+
+默认 1000 估算流量仅用于候选排序，不是盈利或购域名门槛；可用 --min-traffic 调整。历史命中跨国家提示复用，复核时必须辨别任务和国家，不自动淘汰不同市场。未知不是零；真实估算零保留。发现来源不含流量时不能自动晋级。
+
+## 数据边界和效率验收
+
+- 程序目前是**批量导入、发现和排序**工具，不是 Semrush 在线抓取器，也没有自动调用外部搜索或绕过登录/验证码的功能。
+- 公开目录链接不等于成熟站。域名估流不等于非品牌工具页流量，队列状态不等于项目决策。
+- 每轮记录：新域名数、重复域名数、真实证据候选数、用户查询次数、最终 GO 数及实际耗时。目标先降低每个有效候选的查询成本；每日 GO 数仅作观测，不设强制配额。
+- 若后续接入官方 SEO 数据 API，必须经用户授权，明确成本和许可，不改变原有证据门禁。
