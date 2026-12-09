@@ -58,4 +58,4 @@ category_id,project_ids,project_count,go_count,no_go_count,pending_count,other_c
 "tech-file","us-browser-qr-scanner;us-browser-archive-extractor;us-font-file-inspection;us-local-ebook-reader","4","0","3","1","0","2026-12-09","0","","","Review history; discover different tasks"
 "tech-dev","favicon-generator-us;generic-hex-binary-converters-us;binary-text-translator-us;browser-text-diff-us;generic-json-validator-us;epoch-converter-us;hex-text-decoder-us;us-regex-testing-studio","8","0","4","4","0","2026-12-07","0","","","Review history; discover different tasks"
 "tech-privacy","caesar-cipher-decoder-us","1","0","1","0","0","2026-11-23","0","","","Review history; discover different tasks"
-"tech-os","general-utility-benchmark","1","0","0","1","0","2026-11-21","0","","","Review history; discover different tasks"
+"tech-os","general-utility-benchmark;us-unix-permissions-calculator","2","0","0","2","0","2026-12-09","1","2026-12-09","2026-12-09-tech-os-permissions","Archive: no mature natural SEO evidence; rotate"
