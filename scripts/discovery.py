@@ -200,6 +200,13 @@ def seeds(evidence, observations, market, as_of, max_age=90):
     for r in evidence:
         if r["role"] != "HEAD" or r["country"] != market or not r["domain"] or not r["organic_traffic_est"]:
             continue
+        # Some legacy organic_traffic_est fields describe Pages estimates. Admit
+        # only explicitly domain-level reports; ambiguous scopes need review.
+        report = r.get("source_report", "").casefold()
+        if not ("domain overview" in report or "domain organic overview" in report):
+            continue
+        if any(token in report for token in ("positions", "organic research pages", "traffic analytics")):
+            continue
         try:
             age = (now - dt.date.fromisoformat(r["observed_date"])).days
             value = Decimal(r["organic_traffic_est"])
