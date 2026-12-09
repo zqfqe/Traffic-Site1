@@ -55,6 +55,10 @@ v2.2 抗 AI 升级：分别验证任务替代、搜索入口流失、Agent 绕�
 - 根目录 `data/` 为结构化台账；`references/research-register.md` 只是历史快照，不得把旧指标当实时排名。
 - GitHub 仓库当前的 Skill 入口是 `.agents/skills/traffic-site-playbook/SKILL.md`，不要在根目录复制维护另一份版本。
 
+## v2.4 批量候选发现（每轮必读）
+
+先读取 [Discovery Engine](references/discovery-engine.md)，复用已有候选队列及来源，执行 `python scripts/discovery.py seeds --country US` 和 `python scripts/discovery.py queue --country US`（根据本轮国家调整）。优先沿已验证成熟站的 Competitors 报告扩展，而非猜测域名；已获授权的报告通过 discovery.py import 批量导入。无候选数据时按赛道轮换并自主发现，未知流量不当作零。队列状态不能替代成熟站工具页证据、抗AI、双70%及A等级后来者门禁，不能扩大向用户索取报告的范围。
+
 ## 固定研究顺序（v1.7：先成熟站，后后来者）
 
 **严禁从「找到一个最近上线的新站」直接跳到购域名验证。** 常规选题研究必须先发现真实有自然流量的**成熟免费工具站**，验证它的**目标国、非品牌工具页流量**和**基础可进入性**；通过初筛后，才寻找**同功能、同主词的后来者**。后来者成功验证仍是购域名前强制门禁，但**不是第一阶段的搜站入口**。如果用户明确指定一个新站，可以直接调查该对象，但必须补齐成熟站与初筛阶段，不能把个案调查冒充完整筛选。

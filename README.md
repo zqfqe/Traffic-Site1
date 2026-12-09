@@ -1,8 +1,12 @@
-# Traffic Site Playbook · v2.3
+# Traffic Site Playbook · v2.4
 
 专为**免费 Google SEO 流量工具站**设计的证据驱动型选题、后来者验证、建站与发布工作流程，以展示广告变现和极低固定成本为目标。
 
 > **购域名前硬性门禁：** 头部老站有流量 ≠ 新站能竞争。必须寻找较晚进入的**同类工具网站**，核验上线时间、非品牌工具页自然流量、增长曲线与可复制的入场路径；若没有可信成功样本，默认 `PENDING_NEW_ENTRANT_VALIDATION`，**不建议买域名**。
+
+## v2.4 · 批量候选发现引擎（2026-12-09）
+
+优先执行 `python scripts/discovery.py seeds --country US`，从既有正面成熟站域名估流选择值得扩展竞品网络的种子；批量导入目标国 Competitors 报告，结合历史去重、来源 SHA-256 和时效生成候选队列。详见 [Discovery Engine](.agents/skills/traffic-site-playbook/references/discovery-engine.md)。没有在线 SEO API；不自动提升可信证据或 GO，原有门禁不变。
 
 ## v2.3 · 全赛道轮换（2026-12-09）
 
