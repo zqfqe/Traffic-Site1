@@ -23,3 +23,5 @@ jobs:
         run: python scripts/traffic_site.py freshness --max-age-days 90
       - name: Smoke-test Semrush CSV staging without network calls
         run: python scripts/import_semrush.py tests/fixtures/semrush_positions.csv --report positions --domain example-tool.com --country US --date 2026-11-20 --output /tmp/semrush-test
+      - name: Smoke-test offline research round from the live registry
+        run: python scripts/research_round.py --country US --limit 3

@@ -226,13 +226,29 @@ def seeds(evidence, observations, market, as_of, max_age=90):
         r["next_action"] = "Reuse imported competitors" if imports and (now-dt.date.fromisoformat(max(imports))).days <= max_age else "Consider country Competitors export; domain estimate only"
     return sorted(known.values(), key=lambda r:(r["next_action"].startswith("Reuse"),-Decimal(r["organic_est"]),r["domain"]))
 
-def topic_preflight(candidates, decisions, queries, limit=20):
+def topic_preflight(candidates, decisions, queries, limit=20, portfolio=()):
     """Match known task/keyword phrases before searching a new niche. No fuzzy rejection."""
     def tokens(value):
         return " ".join(re.findall(r"[^\W_]+", value.casefold(), flags=re.UNICODE))
     def match(query, value):
         q, v = tokens(query), tokens(value)
         return bool(q) and (" "+q+" ") in (" "+v+" ")
+    def task_words(value):
+        words = set()
+        for word in tokens(value).split():
+            if word in {"a", "an", "the", "for", "with", "and", "free", "online"}:
+                continue
+            if len(word) > 4 and word.endswith("ies"):
+                word = word[:-3] + "y"
+            elif len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+                word = word[:-1]
+            words.add(word)
+        return words
+
+    def variant(query, title):
+        wanted = task_words(query)
+        return len(wanted) >= 2 and wanted <= task_words(title)
+
     latest = {}
     for r in decisions:
         pid = r["project_id"]
@@ -242,7 +258,8 @@ def topic_preflight(candidates, decisions, queries, limit=20):
     for query in queries:
         projects = {}
         for r in candidates:
-            if not any(match(query, r.get(k,"")) for k in ("project_id","domain","notes")):
+            if not (any(match(query, r.get(k,"")) for k in ("project_id","domain","notes"))
+                    or variant(query, r["project_id"])):
                 continue
             item = projects.setdefault(r["project_id"], {"project_id":r["project_id"],"domains":set(),"statuses":set()})
             if r["domain"]:
@@ -258,9 +275,16 @@ def topic_preflight(candidates, decisions, queries, limit=20):
                               registry_statuses=sorted(r["statuses"]),
                               latest_decision=decision.get("status"),decision_date=decision.get("decision_date"),
                               next_action=decision.get("next_action")))
-        items.sort(key=lambda x:(not match(query,x["project_id"]),x["project_id"]))
+        items.sort(key=lambda x:(not match(query,x["project_id"]), not variant(query,x["project_id"]),x["project_id"]))
+        owned = [
+            {"site_id": site["id"], "name": site.get("name"), "url": site.get("url")}
+            for site in portfolio
+            if any(match(query, value) or variant(query, value)
+                   for value in (site.get("name") or "", site.get("url") or "", *(site.get("aliases") or [])))
+        ]
         output.append(dict(query=query,matched_projects=len(items),items=items[:limit],
-                           state="HISTORY_REVIEW" if items else "NO_EXACT_HISTORY_MATCH"))
+                           portfolio_matches=owned[:limit],
+                           state="HISTORY_REVIEW" if items or owned else "NO_EXACT_HISTORY_MATCH"))
     return output
 
 def main(argv=None):
@@ -282,6 +306,7 @@ def main(argv=None):
     pre = sub.add_parser("preflight")
     pre.add_argument("topics",nargs="+")
     pre.add_argument("--limit",type=int,default=20)
+    pre.add_argument("--portfolio",type=Path,help="Optional private Portfolio config/sites.json")
     q = sub.add_parser("queue")
     q.add_argument("--country",required=True)
     q.add_argument("--as-of",default=dt.date.today().isoformat())
@@ -297,8 +322,10 @@ def main(argv=None):
             if args.limit < 1:
                 raise ValueError("Positive limit required")
             result={"topics":topic_preflight(read_table("candidates",args.data_dir),
-                                             read_table("decisions",args.data_dir),args.topics,args.limit),
-                    "warning":"Phrase match only. No match does not prove novelty; check synonyms, existing portfolio and historical sources. A match is review, not automatic rejection."}
+                                             read_table("decisions",args.data_dir),args.topics,args.limit,
+                                             json.loads(args.portfolio.read_text(encoding="utf-8-sig")) if args.portfolio else ()),
+                    "portfolio_checked":bool(args.portfolio),
+                    "warning":"Phrase and task-title token matches are review leads. Check synonyms, market and scope before treating a task as duplicate."}
         elif args.cmd == "seeds":
             if min(args.max_age,args.limit)<0:
                 raise ValueError("Nonnegative parameters required")

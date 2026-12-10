@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "project_id": "us-gamepad-hardware-tester",
+      "decision_id": "2026-12-10-gamepad-second-head-public-recheck",
+      "country": "US",
+      "url": "https://gpadtester.com/",
+      "report": "Positions",
+      "scope": "Exact URL, Top 100, organic only; confirm country, URL, rank, KD, CPC and estimated traffic.",
+      "created_on": "2026-12-10",
+      "review_until": "2026-12-17",
+      "next_action": "Reuse any supplied exact-root report first. If unavailable after authorized/public evidence checks, this is the one outstanding mature-site export. Test the stick drift cluster and attainable ad economics. Do not request follower reports or buy.",
+      "source": "research/2026-12-10-gamepad-second-head-public-recheck.md"
+    }
+  ]
+}

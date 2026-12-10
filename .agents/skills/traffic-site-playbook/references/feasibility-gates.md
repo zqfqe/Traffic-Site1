@@ -8,7 +8,7 @@
 
 先核查本仓库 `data/candidates.csv`、`data/evidence.csv`、`data/decisions.csv`、`data/sources.csv`、`data/audits/`、历史附件和已有站点，避免重复 NO_GO、无意义重查或将原件误记为新数据。每条证据需国家/语言、报告类型、日期和来源 ID；不把旧截图冒充今天。
 
-目标始终是**免费 Google SEO 工具流量站**，主要通过展示广告变现，除域名外尽可能零固定费用；默认 US 英文与高价值非英语市场约 50:50 并行（用户指定市场优先），按 [local-language-markets.md](local-language-markets.md) 执行第0–3步市场筛选和第9步收益对照；不主动选择印度。不能因为竞争对手免费、没有订阅收费功能就拒绝研究。
+目标始终是**免费 Google SEO 工具流量站**，主要通过展示广告变现，除域名外尽可能零固定费用；默认英文研究约 70%–80%（US 优先），高价值非英语约 20%–30%（用户指定市场优先），按 [local-language-markets.md](local-language-markets.md) 执行第0–3步市场筛选和第9步收益对照；不主动选择印度。不能因为竞争对手免费、没有订阅收费功能就拒绝研究。
 
 **双路线规则（v1.9）：** 按 [ad-monetization.md](ad-monetization.md) 同时发现高流量型 A 与低竞争高商业价值型 B。绝对流量仅为优先级线索，不能单独触发早停。高 CPC 不能抵消真实需求、抗 AI、安全、成本、同词及后来者门禁。
 
