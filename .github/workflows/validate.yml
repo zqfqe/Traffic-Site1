@@ -13,15 +13,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Run regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test offline research round from the live registry
+        run: python scripts/research_round.py --country US --limit 3
       - name: Validate evidence, schema, skill references and decision gates
         run: python scripts/traffic_site.py validate
       - name: Verify six original Semrush export audit manifests
         run: python scripts/audit_rank_exports.py --verify-metadata
-      - name: Run regression suite
-        run: python -m unittest discover -s tests -v
       - name: Audit historical evidence freshness without changing the decisions
         run: python scripts/traffic_site.py freshness --max-age-days 90
       - name: Smoke-test Semrush CSV staging without network calls
         run: python scripts/import_semrush.py tests/fixtures/semrush_positions.csv --report positions --domain example-tool.com --country US --date 2026-11-20 --output /tmp/semrush-test
-      - name: Smoke-test offline research round from the live registry
-        run: python scripts/research_round.py --country US --limit 3
