@@ -180,3 +180,8 @@ v2.2 抗 AI 升级：分别验证任务替代、搜索入口流失、Agent 绕�
 ### 合规外链与真实用户发现（2026-12-07）
 
 在成熟站及严格同任务后来者完成原有核验后，复用其真实第三方引用，寻找与目标工具高度相关、有读者价值且允许提交的资源页。记录具体来源页、目标工具页、适用行业、编辑规则、日期与证据；没有数据标未知，不要求额外付费 API 或重复索取 Semrush 数据。禁止购买、交换、批量生成或自动垃圾提交外链，不发送邮件外联，不因外链数量或权重估值直接判断 GO。该研究用于可复制增长路径与自然推荐，不新增购域名硬门槛、不改变原有研究顺序。已上线项目的统一外链台账及执行规范见私有 [Website-Portfolio-Manager](https://github.com/chenmu2024/Website-Portfolio-Manager/blob/main/docs/BACKLINKS.md)。
+
+
+## 外链增长体系接口（2026-12-10）
+
+已验证成熟竞品及后来者的真实外部引用来源，可移交私有仓库 [Website-Backlink-Engine](https://github.com/chenmu2024/Website-Backlink-Engine) 的 `.agents/skills/backlink-engine/SKILL.md` 研究。保留具体竞品工具URL、真实来源页、观察日期与报告定位；不凭域名权威分推断可获取性。外链研究不替代本Skill任何GO门禁，不新增购域名前强制外链指标。项目发现不执行外部投稿。
