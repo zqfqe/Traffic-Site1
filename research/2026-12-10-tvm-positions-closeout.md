@@ -1,0 +1,7 @@
+# TVM financial calculator — 2026-12-10 closeout
+
+User supplied a 200-row Positions paste for fncalculator.com following US report request; source filename 粘贴的文本 (1)(20261210-074514).txt. Parsed original mounted file, 200 rows each 11 columns, 193 numeric position records (including sitelinks), 191 distinct keyword+URL pairs keeping highest traffic; non-numeric AI Overview rows excluded. Sample modeled traffic is not measured sessions or full-domain organic. No raw vendor rows copied to repo.
+
+Decision: NO_GO standalone TVM under current low-KD target. Its exact TVM URL sample has 52 pairs; only two KD<=29, one worksheet intent. Core queries exceed threshold. Low-KD estimated traffic share below 1%; no qualified follower or ad monetization verification. Do not repeat report unless material evidence.
+
+Adjacent tool page review: salary raise calculator existing site payraisecalculator.org, useful expansion research (not new standalone); Treasury bill calculator has low-KD sample but limited modeled flow, tax-equivalent yield has high-CPC/low-KD signal but only a small sample; YTM and WACC similarly small and AI substitution risk. Defer standalone launches. No domain purchase. Country assumed US from requested scope, file itself has no country metadata. Candidate registry to be updated separately; other structured ledgers not changed in this note.
