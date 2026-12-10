@@ -1,0 +1,11 @@
+# Webcam recorder — US prefilter, 2026-12-10
+
+PENDING_OTHER_EVIDENCE; no domain purchase. Manually checked candidates, decisions, evidence and sources for webcam/screen recorder, exact webcamera.io, and related task terms; no matches returned. Portfolio config has Audio Effects Studio but no named webcam recorder. Personal context lookup recovered prior contact sheet and password generator research; no positive historical match for webcam/screen recorder in returned results. This does not establish exhaustive absence. No discovery script run.
+
+Public evidence observed Dec10:
+- https://www.semrush.com/website/webcamera.io/overview/ October 2026 report, global organic positive and actual US nonbrand camera/video recorder ranks. Camera intent mixes preview, testing, capture and recording; country-specific tool traffic and KD unavailable. Actual site https://webcamera.io/ confirms recording and some server processing UI; 123apps ecosystem, not isolated independent monetization proof.
+- https://www.semrush.com/website/screencapture.com/overview/ October 2026 report, positive global organic but US preview includes how-to/tutorial and download queries; free tool https://www.screencapture.com/ offers paid watermark removal. Screen recording is adjacent but not exact same task.
+- https://screenrecorder.dev/ and https://recorder.video/ advertise local recording without uploads, but no verified same-task organic traffic or independent later-entrant growth. Do not count as validated followers.
+- https://www.semrush.com/website/storyboardthat.com/overview/?source=trending-websites opened August 2026 snapshot; preview mixes brand and educational content, not sufficient exact tool SEO. Defer.
+
+Browser local capture plausible using MediaRecorder/getUserMedia/getDisplayMedia, mobile screen capture and codecs constrain support. Privacy and recording consent, no intrusive ads in recording, actual browser testing needed. One high-information report: webcamera.io US unfiltered Positions top100, split exact recording intent from camera preview and photo/test queries; no follower query before gate. KD, exact tool page traffic, successful entrant and ad economics unknown. No GO. Research note only; formal CSVs not updated in this operation.
