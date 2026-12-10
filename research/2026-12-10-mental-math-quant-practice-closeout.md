@@ -1,0 +1,5 @@
+# Mental math and quant practice — closeout 2026-12-10
+
+Two private user-supplied headerless 11-column Positions exports, requested US scope, country and USD not encoded in originals. Exact keyword+URL deduplication by maximum estimated traffic; includes SERP features, not real visits or domain totals. No raw provider records committed. The math trainer sample is small and the high-CPC/low-KD overlap is brand or ambiguous. TraderMath's sample is primarily articles, firms and salaries; broad training pages contribute a minority and the low-KD high-CPC overlap belongs to directories, jobs or courses, not core interactive training. Dedicated heart of product has weak observed SEO scale; independent later-entrant growth and ad profit unverified. NO_GO for a standalone ad-funded build under current evidence, not a universal market verdict. Reopen only for material new same-task evidence. No extra user reports or purchase.
+
+Private sources: mental-math-pos100-20261210; quant-practice-pos200-20261210.
