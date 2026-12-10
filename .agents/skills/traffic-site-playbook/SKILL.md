@@ -185,3 +185,8 @@ v2.2 抗 AI 升级：分别验证任务替代、搜索入口流失、Agent 绕�
 ## 外链增长体系接口（2026-12-10）
 
 已验证成熟竞品及后来者的真实外部引用来源，可移交私有仓库 [Website-Backlink-Engine](https://github.com/chenmu2024/Website-Backlink-Engine) 的 `.agents/skills/backlink-engine/SKILL.md` 研究。保留具体竞品工具URL、真实来源页、观察日期与报告定位；不凭域名权威分推断可获取性。外链研究不替代本Skill任何GO门禁，不新增购域名前强制外链指标。项目发现不执行外部投稿。
+
+
+## 建站竞品外链交接（2026-12-10）
+
+用户已确认：每个获准建站的GO项目必须启动[建站竞品外链交接](https://github.com/chenmu2024/Website-Backlink-Engine/blob/main/standards/BACKLINK-INTAKE.md)。默认从已经验证的真实同任务竞品中选3–5个（成熟1–2、成功后来者优先2、小型独立站可选1），先复用原有报告，确缺时一次性提供准确域名、工具URL与Semrush Backlink Analytics → Backlinks 导出清单；默认仅原始CSV/XLSX，不要求用户过滤，其他报告按需。不要在弱线索阶段扩大人工查询，不改变原有后来者和购域名前门禁。将实际报告证据、角色、日期、范围交给 Website-Backlink-Engine 的 batch intake，缺报告注明awaiting_reports。建站方案应包含被引用功能与原创引用资产；外链交接状态不得假报完成，不新增外链数量上线硬门禁。
