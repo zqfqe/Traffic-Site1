@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from discovery import topic_preflight
-from research_round import round_plan
+from research_round import round_plan, round_summary
 
 
 class ResearchRoundTest(unittest.TestCase):
@@ -58,3 +58,43 @@ class ResearchRoundTest(unittest.TestCase):
                                   ["tests for drift stick"], portfolio=portfolio)
         self.assertEqual(result["items"][0]["project_id"], self.project)
         self.assertEqual(result["portfolio_matches"][0]["site_id"], "w001")
+
+    def test_pending_request_survives_new_decision_and_expiry(self):
+        requested = dict(self.check, check_id="checker-us-root", status="requested",
+                         status_on="2026-12-10", status_source="request in research record")
+        replacement = dict(self.decision, decision_id="new-review")
+        result = round_plan([replacement], [self.project_row], [], [], [requested],
+                            "US", "2026-12-18")
+        self.assertEqual(result["next_checks"], [])
+        self.assertEqual(result["awaiting_reports"], [requested])
+        received = dict(requested, status="received", status_on="2026-12-18", status_source="user export")
+        result = round_plan([replacement], [self.project_row], [], [], [received], "US", "2026-12-18")
+        self.assertEqual(result["awaiting_reports"], [])
+        self.assertEqual(result["reports_to_review"], [received])
+
+    def test_matching_registry_report_makes_waiting_request_reviewable(self):
+        requested = dict(self.check, status="requested", status_on="2026-12-10", status_source="request")
+        positions = dict(self.page, source_report="Organic Research Positions")
+        result = round_plan([self.decision], [self.project_row], [positions], [],
+                            [requested], "US", "2026-12-10")
+        self.assertEqual(result["awaiting_reports"], [])
+        self.assertEqual(result["reports_to_review"][0]["registry_source"], "src:page")
+
+    def test_only_latest_five_market_rounds_and_known_time_count(self):
+        rows = [
+            {"round_id": f"r{i}", "country": "US", "finished_at": f"2026-12-0{i}T10:00:00+08:00",
+             "elapsed_seconds": 120 if i % 2 == 0 else None, "manual_report_requests": 1,
+             "reused_projects": ["repeat"], "closed_checks": [f"c{i}"],
+             "progressed_projects": ["advance"], "source": "research log"}
+            for i in range(1, 7)
+        ]
+        rows.append(dict(rows[-1], round_id="other-market", country="GB"))
+        result = round_summary(rows, "US", "2026-12-10")
+        self.assertEqual(result["round_ids"], ["r6", "r5", "r4", "r3", "r2"])
+        self.assertEqual(result["reused_projects"], 1)
+        self.assertEqual(result["closed_checks"], 5)
+        self.assertEqual(result["progressed_projects"], 1)
+        self.assertEqual(result["timed_rounds"], 3)
+        self.assertEqual(result["seconds_per_progressed_project"], 360)
+        self.assertEqual(result["manual_report_requests"], 5)
+        self.assertIsNone(round_summary([], "US", "2026-12-10")["seconds_per_progressed_project"])

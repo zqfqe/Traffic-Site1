@@ -1,6 +1,8 @@
 {
   "checks": [
     {
+      "check_id": "us-gpadtester-root-positions100",
+      "status": "ready",
       "project_id": "us-gamepad-hardware-tester",
       "decision_id": "2026-12-10-gamepad-second-head-public-recheck",
       "country": "US",

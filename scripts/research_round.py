@@ -2,12 +2,12 @@
 """Resume a defensible evidence check and find batch discovery inputs offline."""
 import argparse
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 import json
 from pathlib import Path
 
-from discovery import DEFAULT, ROOT, country, host, load, seeds
+from discovery import DEFAULT, ROOT, country, host, load, save, seeds
 from traffic_site import read_table
 
 
@@ -21,8 +21,114 @@ def current_decisions(decisions, as_of):
     return latest
 
 
+def check_queue(checks, latest, market_projects, evidence, market, as_of):
+    ready, waiting, received, skipped = [], [], [], []
+    keys = set()
+    for check in checks:
+        if check["country"] != market:
+            continue
+        project = check["project_id"]
+        check_id = check.get("check_id")
+        key = (market, check["url"], check["report"].casefold(), check.get("scope", "").casefold())
+        if key in keys:
+            raise ValueError(f"Duplicate report scope: {key}")
+        keys.add(key)
+
+        status = check.get("status", "ready")
+        if status not in {"ready", "requested", "received", "completed"}:
+            raise ValueError(f"Invalid report state: {status}")
+        if status != "ready":
+            state_date = date.fromisoformat(check["status_on"])
+            if state_date.isoformat() > as_of:
+                status = "ready"
+            elif not check.get("status_source"):
+                raise ValueError(f"Report state requires a source: {check_id}")
+        decision = latest.get(project, {})
+        detail = {"project_id": project}
+        if check_id:
+            detail["check_id"] = check_id
+
+        if project not in market_projects:
+            reason = "market_unconfirmed"
+        elif decision.get("status") not in ("PENDING_OTHER_EVIDENCE", "PENDING_NEW_ENTRANT_VALIDATION"):
+            reason = "not_pending"
+        elif status == "completed":
+            reason = "already_completed"
+        elif check["created_on"] > as_of:
+            reason = "outside_review_window"
+        else:
+            matched = next((row for row in reversed(evidence)
+                            if row["project_id"] == project and row["country"] == market
+                            and row["tool_page_url"] == check["url"]
+                            and check["created_on"] <= row["observed_date"] <= as_of
+                            and check["report"].casefold() in row["source_report"].casefold()
+                            and "preview" not in row["source_report"].casefold()), None)
+            if matched is not None:
+                reason = "matching_report_in_registry_review_it_first"
+                received.append({**check, "registry_source": matched.get("source_reference")})
+            elif status == "received":
+                reason = "received_review_first"
+                received.append(check)
+            elif status == "requested":
+                reason = "awaiting_report_no_duplicate_request"
+                waiting.append(check)
+            elif decision.get("decision_id") != check["decision_id"]:
+                reason = "decision_changed_or_market_unconfirmed"
+            elif as_of > check["review_until"]:
+                reason = "outside_review_window"
+            else:
+                ready.append(check)
+                continue
+        skipped.append({**detail, "reason": reason})
+    return ready, waiting, received, skipped
+
+
+def round_summary(records, market, as_of):
+    # Comparable windows use explicit finish times and the same target country.
+    seen = set()
+    selected = []
+    for row in records:
+        round_id = row["round_id"]
+        if round_id in seen:
+            raise ValueError(f"Duplicate round ID: {round_id}")
+        seen.add(round_id)
+        finished = datetime.fromisoformat(row["finished_at"])
+        if finished.utcoffset() != timedelta(hours=8):
+            raise ValueError("Round finish time must specify UTC+08:00")
+        for key in ("elapsed_seconds", "manual_report_requests"):
+            value = row[key]
+            if value is not None and (type(value) is not int or value < 0):
+                raise ValueError(f"{key} must be a nonnegative integer or null")
+        for key in ("reused_projects", "closed_checks", "progressed_projects"):
+            ids = row[key]
+            if not isinstance(ids, list) or any(not isinstance(value, str) or not value for value in ids):
+                raise ValueError(f"{key} must be a list of identifiers")
+        if not row["source"]:
+            raise ValueError("Round needs a research record or source")
+        if row["country"] == market and finished.date().isoformat() <= as_of:
+            selected.append(row)
+
+    recent = sorted(selected, key=lambda row: row["finished_at"], reverse=True)[:5]
+    reused = {project for row in recent for project in row["reused_projects"]}
+    closed = {check for row in recent for check in row["closed_checks"]}
+    progressed = {project for row in recent for project in row["progressed_projects"]}
+    measured = [row for row in recent if row["elapsed_seconds"] is not None]
+    time_total = sum(row["elapsed_seconds"] for row in measured)
+    timed_progress = {project for row in measured for project in row["progressed_projects"]}
+    request_counts = [row["manual_report_requests"] for row in recent if row["manual_report_requests"] is not None]
+    return {
+        "recorded_rounds": len(recent), "comparison_target": 5,
+        "round_ids": [row["round_id"] for row in recent],
+        "reused_projects": len(reused), "closed_checks": len(closed), "progressed_projects": len(progressed),
+        "timed_rounds": len(measured),
+        "seconds_per_progressed_project": round(time_total / len(timed_progress), 1) if timed_progress else None,
+        "manual_report_requests": sum(request_counts) if request_counts else None,
+        "rounds_with_request_counts": len(request_counts),
+    }
+
+
 def round_plan(decisions, candidates, evidence, observations, checks, market, as_of,
-               lookback=3, evidence_age=90, limit=5):
+               lookback=3, evidence_age=90, limit=5, records=()):
     country(market)
     today = date.fromisoformat(as_of)
     recent_start = (today - timedelta(days=lookback - 1)).isoformat()
@@ -31,28 +137,7 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
     market_projects = {row["project_id"] for row in candidates if row["target_country"] == market}
     recent = [row for row in latest.values()
               if recent_start <= row["decision_date"] and row["project_id"] in market_projects]
-    selected = []
-    skipped = []
-    for check in checks:
-        if check["country"] != market:
-            continue
-        project = check["project_id"]
-        decision = latest.get(project, {})
-        if project not in market_projects or decision.get("decision_id") != check["decision_id"]:
-            skipped.append({"project_id": project, "reason": "decision_changed_or_market_unconfirmed"})
-        elif decision["status"] not in ("PENDING_OTHER_EVIDENCE", "PENDING_NEW_ENTRANT_VALIDATION"):
-            skipped.append({"project_id": project, "reason": "not_pending"})
-        elif not check["created_on"] <= as_of <= check["review_until"]:
-            skipped.append({"project_id": project, "reason": "outside_review_window"})
-        elif any(row["project_id"] == project and row["country"] == market
-                 and row["tool_page_url"] == check["url"]
-                 and check["created_on"] <= row["observed_date"] <= as_of
-                 and check["report"].casefold() in row["source_report"].casefold()
-                 and "preview" not in row["source_report"].casefold()
-                 for row in evidence):
-            skipped.append({"project_id": project, "reason": "matching_report_in_registry_review_it_first"})
-        else:
-            selected.append(check)
+    ready, waiting, received, skipped = check_queue(checks, latest, market_projects, evidence, market, as_of)
 
     pages = {}
     for row in evidence:
@@ -85,8 +170,11 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
             "demand_checked": sum(row["demand_verified"] == "yes" for row in recent),
             "demand_and_serp_checked": sum(row["demand_verified"] == row["serp_verified"] == "yes" for row in recent),
         },
-        "next_checks": selected[:2],
-        "other_pending_checks": len(selected[2:]),
+        "next_checks": ready[:1],
+        "other_pending_checks": len(ready[1:]),
+        "awaiting_reports": waiting,
+        "reports_to_review": received,
+        "research_performance": round_summary(records, market, as_of),
         "skipped_checks": skipped,
         "page_seeds": page_seeds[:limit],
         "domain_seeds": seeds(evidence, observations, market, as_of, evidence_age)[:limit],
@@ -98,22 +186,36 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--country", default="US")
-    parser.add_argument("--as-of", default=date.today().isoformat())
+    parser.add_argument("--as-of", default=datetime.now(timezone(timedelta(hours=8))).date().isoformat())
     parser.add_argument("--lookback", type=int, default=3)
     parser.add_argument("--max-age", type=int, default=90)
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--store", type=Path)
+    parser.add_argument("--record-round", type=Path, help="Append a completed round JSON record to the local history")
     args = parser.parse_args(argv)
     if min(args.lookback, args.limit) < 1 or args.max_age < 0:
         parser.error("lookback and limit must be positive, max-age nonnegative")
     folder = args.data_dir / "discovery"
     manifest = folder / "active-checks.json"
     checks = json.loads(manifest.read_text(encoding="utf-8"))["checks"] if manifest.exists() else []
+    history = folder / "round-history.json"
+    records = json.loads(history.read_text(encoding="utf-8"))["rounds"] if history.exists() else []
+    if args.record_round:
+        record = json.loads(args.record_round.read_text(encoding="utf-8"))
+        country(record["country"])
+        prior = next((row for row in records if row["round_id"] == record["round_id"]), None)
+        if prior is not None and prior != record:
+            parser.error("round ID already exists with different data")
+        if prior is None:
+            records.append(record)
+        round_summary(records, record["country"], args.as_of)
+        if prior is None:
+            save(history, {"rounds": records})
     result = round_plan(
         read_table("decisions", args.data_dir), read_table("candidates", args.data_dir),
         read_table("evidence", args.data_dir), load(args.store or folder / DEFAULT.name), checks,
-        args.country, args.as_of, args.lookback, args.max_age, args.limit,
+        args.country, args.as_of, args.lookback, args.max_age, args.limit, records,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
