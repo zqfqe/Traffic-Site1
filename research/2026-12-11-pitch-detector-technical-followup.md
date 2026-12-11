@@ -1,0 +1,15 @@
+# Pitch detector technical follow-up — 2026-12-11
+
+Status unchanged PENDING_OTHER_EVIDENCE; P1 research priority. No domain purchase. Reuse prior exact-URL keyword audit and decision, no duplicate Semrush request.
+
+## Executed synthetic test
+Independent Python MPM-style normalized autocorrelation, FFT correlation, parabolic interpolation, 4096 samples, rates 44100/48000, 9 frequencies 82.4069–1046.502 Hz, 5 repeats each per signal type; seeded random noise. Not Pitchy library, browser benchmark, or real microphone QA. Sine 90/90 <=5 cents, max 0.009; harmonic 90/90, max 0.064; missing fundamental 90/90, max 0.071; noisy harmonics 79/90 <=5 cents, 87/90 <=10 cents, max 15.137. Overall 349/360 <=5 cents and 357/360 <=10 cents, zero octave errors in these cases. Median computation 0.27–0.29 ms on local Python environment; not end-to-end latency. One silence and one white-noise frame rejected; simultaneous 220 and 329.6276 Hz produced spurious 109.914 Hz. Monophonic scope and mixed-signal rejection required. Fixed noiseless repetitions are not independent real-world observations.
+
+## AI comparison partial
+Python processed synthetic three-note sequence 220/261.6256/329.6276 Hz with offsets -18/0/+23 cents, returned -18/0/+22.99. Five-note synthetic range 110–440 Hz returned 24 semitones. AI-generated code can replace offline analysis in principle; live continuous microphone feedback not executed in this environment. Mature tool page https://www.onlinemictest.com/tuners/pitch-detector/ publicly documents local microphone interaction; no comparative same-input browser run. https://pitchlama.com/ advertises file analysis, live curve, CSV/PNG export, reference tones and hardware report; these are no longer unique differentiators, not independently tested. AI resilience remains PENDING; dated US SERP features and comparative real microphone runs missing.
+
+## Economics
+Assume 14k visits/month (not a conversion of Semrush into measured traffic), 1.5 PV/visit, $12 page RPM, $1/month amortized domain (hypothetical), D=0. Base 21k PV/$251 net cash; moderate s=.25 a=.10 => 14175 PV/$169.10; severe s=.50 a=.30 =>7350 PV/$87.20. To earn $300 net requires 25084 post-stress PV rounded up, or 24774 base visits under moderate stress; $800 requires 66750 post-stress PV or 65926 base visits under moderate stress. No observed RPM or payments.
+
+## Further public checks
+https://pitch-detector.com/changelog accessible, ads.txt inaccessible to web reader. https://pitch-detector.com.cutestat.com/ displays publisher identifier and speculative daily income, not actual revenue evidence. Pitchlama.com, onkeypitch.com, pitchdetector.io and pitchdetector.cc are same-task functional leads, not verified US natural rankings or weak-growth controls. No evidence of actual owner payouts obtained. No new A grade. Historical exact URL growth, independent ownership and strict matched weak control remain unknown. No official US SERP recheck or actual real-device accuracy. No decision CSV mutation; no CLI validation in this follow-up. No Work mode.
