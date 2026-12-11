@@ -1,0 +1,14 @@
+# Browser-local screen recording — US prefilter 2026-12-11
+
+Candidate/decision registers and portfolio config inspected for screen recording; no literal exact project match. Historical cross stitch, pixel art and teleprompter excluded. No CLI execution.
+
+Sources accessed Dec11:
+- https://www.semrush.com/website/screen-recorder.com/overview/ October report updated Nov11: global organic model 154200 (-19.99% MoM), global all-channel 403150, US all-channel197280 (48.93%), AS45 RD2220. US preview screen recorder #3 vol90500 CPC1.46; screen recording software #9 vol823000 CPC3.44 mixed desktop software; screen record #4 vol33100 CPC1.46; no exact URL or KD. Earlier September public snapshot different country and traffic, do not combine.
+- https://screen-recorder.com/ actual free web recorder powered by ScreenPal; local in-browser recording per official FAQ, desktop downloads and cloud upload optional; not independent ads-only comparator. No end-to-end media test.
+- https://www.semrush.com/website/screencapture.com/overview/ October global organic34640, US all-channel48040, AS42 RD4100; US preview screen capture #1 vol8100 CPC2.18, screen capture recording windows #8 vol18100 CPC2.04; mixed tutorial/download intent; Movavi referral destination, no entrant proof.
+- https://www.semrush.com/website/screenrec.com/overview/ Oct global organic705530; US screen recording software #1, desktop software intent not matched local free tool.
+- https://screenio.net/ and https://stayput.dev/tools/screen-recorder local web recorder claims; https://www.reddit.com/r/screenrecorders/comments/1vivd24/browserbased_screen_recorder/ self-reported development August 2026, not launch verification. Public Semrush reports for screenio.net, screenrecording.app, recordcast.com and recordscreen.io inaccessible; not evidence of zero traffic. No independent successful entrant verified.
+- https://es.semrush.com/website/cssgrid-generator.netlify.app/overview/ Oct global organic5140, US all-channel8820; grid css generator #1 vol590 CPC5.60; exact KD unknown, narrow size and AI substitution risk, defer adjacent CSS.
+- https://www.semrush.com/website/stitchfiddle.com/overview/ global organic119810, existing project; https://www.semrush.com/website/pic2pat.com/overview/ global organic14350, historical cross stitch. https://www.semrush.com/website/pixilart.com/overview/ pixel art historical, not new.
+
+PENDING_OTHER_EVIDENCE: screen recorder plausible local task via getDisplayMedia/MediaRecorder, desktop-first, system audio compatibility, long recording storage and privacy require actual QA. Broad software demand not equal browser recording traffic. One decisive mature exact root US Positions200 if user can provide, to isolate online/no-install/no-watermark keywords with KD<=29. No follower queries or domain purchase; no verified payment, ad RPM, AI resilience testing or cohort. No new GO. Research note only, structured ledgers not updated.
