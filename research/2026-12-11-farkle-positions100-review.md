@@ -1,0 +1,7 @@
+# Farkle exact URL Positions100 review — 2026-12-11
+
+Source: conversation:粘贴的文本 (1)(20261211-061739).txt. SHA-256 50bcdf79018bd08007627655c66e1758e9f4e196c42d9629b8e5e2a729f7c2ce. 100 rows, 11 tab-separated fields, same tool URL https://cardgames.io/farkle/. US inferred from requested scope; country/header/currency not embedded. Raw source stays private. Prior user November US Pages screenshot supports 16.6K modeled monthly page traffic; not directly comparable with this row sample.
+
+Python audit: raw sum 9903, 56 plain numeric rank keyword+URL dedup max sum7142, 36 AI overview, 5 numeric-feature and 3 image pack records excluded. 26 low-KD (<=29) plain numeric pairs sum2194; 15 explicit online/free/play/playing terms excluding multiplayer, KCD2 and 10000 intent sum901. Four explicit terms KD<=20 sum202. Explicit screening includes spelling variation and excludes split/concatenated online spelling by conservative regex. Main low-KD misspelling dominates. CPC currency inferred, no high-CPC row. Core game names competitive. No verified same-task later entrant growth, revenue, SERP or implemented AI/technical tests.
+
+P2 reserve, PENDING_OTHER_EVIDENCE; no purchase or further Farkle report absent material new evidence. Do not infer market-wide absence of demand. Next potential mature page check Cribbage (prior user US Pages screenshot: 51.8K page estimate, 539 keywords, 257 referring domains). Previous CardGames multi-file archive failed, this standalone report does not imply structured ledgers updated. No raw third-party reports committed.
