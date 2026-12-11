@@ -1,0 +1,7 @@
+# Pinochle exact URL Positions100 review — 2026-12-11
+
+Source: conversation:粘贴的文本 (1)(20261211-062829).txt; SHA-256 ba0fdf229d1f464f22bcd871395427ed50032b65633bece6c5e0c0a1d5d7d9ae. Actual Python read: 100 records, all 11 TSV fields. US and USD inferred from requested scope; header absent. Prior November US Pages screenshots: 25.2K modeled exact URL traffic, 476 keywords, 251 referring domains. Not comparable directly to Positions samples.
+
+Raw row traffic sample 31,002; plain numeric deduplicated keyword+URL maximum 63 pairs, 27,268 traffic; numeric incl features 73 pairs/28,411; 27 AI overview rows, 10 numeric-feature rows. Both numeric screens have zero KD<=29 pairs and minimum KD32. Three low-KD keywords appear only in AI overview, dedup maximum sample 219; one explicit free online play intent, one potential competitor navigation, one ambiguous spelling. Not ordinary rank evidence. Only CPC>=3 plain numeric query is potential competitor navigation, KD66. No verified later entrant, actual ad receipts, full AI or technical tests. Scoped decision NO_GO for current standalone US ad-supported Pinochle game proposal, not proof of impossible entry. No new reports or purchase absent material new evidence.
+
+Related actual audits: research/2026-12-11-farkle-positions100-review.md (P2 reserve) and research/2026-12-11-cribbage-positions100-review.md (scoped NO_GO). Pause this batch, rotate to another sector; not a blanket rejection of every classic game. Standalone research record does not imply structured ledgers updated. Raw data not committed.
