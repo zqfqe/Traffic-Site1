@@ -2,7 +2,7 @@
   "checks": [
     {
       "check_id": "us-gpadtester-root-positions100",
-      "status": "ready",
+      "status": "completed",
       "project_id": "us-gamepad-hardware-tester",
       "decision_id": "2026-12-10-gamepad-second-head-public-recheck",
       "country": "US",
@@ -11,8 +11,10 @@
       "scope": "Exact URL, Top 100, organic only; confirm country, URL, rank, KD, CPC and estimated traffic.",
       "created_on": "2026-12-10",
       "review_until": "2026-12-17",
-      "next_action": "Reuse any supplied exact-root report first. If unavailable after authorized/public evidence checks, this is the one outstanding mature-site export. Test the stick drift cluster and attainable ad economics. Do not request follower reports or buy.",
-      "source": "research/2026-12-10-gamepad-second-head-public-recheck.md"
+      "next_action": "Recovered prior domain Positions300 with 248 numeric homepage pairs, sufficient to close duplicate request. Historical not current. No new report or domain purchase absent material new evidence.",
+      "source": "research/2026-12-10-gamepad-second-head-public-recheck.md",
+      "status_on": "2026-12-11",
+      "status_source": "research/2026-12-11-gpadtester-recovered-positions300.md"
     }
   ]
 }
