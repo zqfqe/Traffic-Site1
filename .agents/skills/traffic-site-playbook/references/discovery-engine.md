@@ -6,7 +6,7 @@
 
 ## 每轮操作（约30分钟为研究预算，不是自动定时保证）
 
-1. 读取历史台账及赛道覆盖进度、现有资产组合，优先做任务级 preflight 和域名 lookup。按 v2.5 默认英文70%–80%、非英语20%–30%工作量动态轮换；用户指定市场优先。优先选择未充分研究的领域。
+1. 读取历史台账及赛道覆盖进度、现有资产组合，优先做任务级 preflight 和域名 lookup。按 v2.7 默认英语60%、非英语40%工作量动态轮换（见 [国别规则](local-language-markets.md)）；用户指定市场优先。优先选择未充分研究的领域。
 2. 优先复用已有正面流量证据的成熟站。从 Semrush 对应国家 Organic Research / Competitors 导出整张表（含表头），一次导入几十个竞品，而非逐个查猜测域名。
 3. 从成熟大型工具站 Pages 导出中选择实际高流量免费工具 URL；由对应 Positions 真实非品牌词反查同国 SERP。发现的独立域名以一行一个域名的文本导入。不要把博客、商品和品牌需求当工具需求。
 4. 可补充已合法取得的公开工具目录 HTML；提取外部链接只用于发现，不代表 SEO 流量。
@@ -50,7 +50,7 @@ python scripts/discovery.py seeds --country US
 python scripts/opportunity_scan.py --domain example.com --country US --date 2026-12-09 --pages /private/pages.csv --positions /private/positions.csv --cpc-currency USD --output staging/discovery/opportunities.json
 ```
 
-默认 KD≤29、自然排名1–20、CPC≥3 USD 仅为复核优先级，不是硬性通过门槛。CPC 必须核实报告货币后显式声明 USD；缺失或未知货币不进入高 CPC 分类。Pages 流量估算与 Positions 排名样本分开，不能相加或作为实际访问量。精确 URL 保留路径大小写、查询字符串及尾斜杠。所有关键词的品牌、商品、博客、工具意图需人工复核；自动报告不得写成非品牌工具流量、后来者成功或 GO。使用真实排名词反查 SERP 后才能补充竞品网络。
+默认 KD≤29、自然排名1–20、CPC≥3 USD 仅为强线索复核优先级；非英语专项按 v2.7 检查 CPC≥1 USD 的代表性词群，不将脚本默认阈值误作淘汰线，不是硬性通过门槛。CPC 必须核实报告货币后显式声明 USD；缺失或未知货币不进入高 CPC 分类。Pages 流量估算与 Positions 排名样本分开，不能相加或作为实际访问量。精确 URL 保留路径大小写、查询字符串及尾斜杠。所有关键词的品牌、商品、博客、工具意图需人工复核；自动报告不得写成非品牌工具流量、后来者成功或 GO。使用真实排名词反查 SERP 后才能补充竞品网络。
 
 原始导出及包含关键词的结果留在私有 staging，不提交到 GitHub。没有授权在线数据来源时，本模块是离线筛选，并不是全天自动搜站。
 
