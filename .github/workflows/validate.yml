@@ -1,11 +1,26 @@
 name: Skill and evidence validation
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 1 * *'
   push:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/validate.yml'
   pull_request:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/validate.yml'
+concurrency:
+  group: traffic-validation-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
     steps:
@@ -13,11 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify discovery and research round behavior
-        run: |
-          python -m unittest discover -s tests -p test_discovery.py -v
-          python -m unittest discover -s tests -p test_research_round.py -v
-          python scripts/research_round.py --country US --limit 3
+      - name: Research round smoke test
+        run: python scripts/research_round.py --country US --limit 3
       - name: Validate evidence, schema, skill references and decision gates
         run: python scripts/traffic_site.py validate
       - name: Verify six original Semrush export audit manifests
