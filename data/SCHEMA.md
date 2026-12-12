@@ -82,3 +82,7 @@ A specific historical difference: Convert Units original **600 row-level estimat
 ## 分类及轮换辅助台账（v2.3，2026-12-09）
 
 `categories.csv` 与 `category-progress.csv` 是调度辅助表，不是第五/第六张SEO证据表，不改变原四表字段或GO门禁。前者记录稳定 category_id、领域、名称、研究优先级、广告路线提示、任务示例、风险及领域级100站建议分布；目标数量按领域去重求和。后者每类别一行，project_ids 为分号分隔的独立 PROJECT ID，禁止跨主要类别重复；统计最新决策（同日期最后追加行）或无决策时的PROJECT状态。四个状态计数和等于 project_count；last_registry_date 为登记/决策最新日期而非流量时间。rotation_rounds 仅统计v2.3启用后实际批次，以last_round_id去重；历史轮次数未知。详见 [轮换规则](../.agents/skills/traffic-site-playbook/references/category-rotation.md)。分类及进度不得用于推断真实流量、后来者成功或GO。
+
+## Record identifier compatibility (2026-12-12)
+
+Project IDs retain lowercase letter-led slugs. Evidence, source and decision identifiers are opaque unique record keys; they may start with a digit and contain dot-separated domain segments, preserving historical references. `HEAD_CANDIDATE` in candidates denotes an unverified mature-site lead, not `HEAD` demand evidence or a successful entrant. Evidence roles and A-grade/GO requirements remain unchanged. `USER_SCREENSHOT` covers Semrush screenshots; a non-follower ungraded record uses `NA`.
