@@ -16,6 +16,13 @@ class PlaybookTests(unittest.TestCase):
         cls.e=t.read_table('evidence')
         cls.d=t.read_table('decisions')
 
+    def test_historical_record_ids_and_unverified_head_role(self):
+        self.assertIsNotNone(t.RECORD_ID_RE.fullmatch('2026-12-10-domain.example.com'))
+        self.assertIsNone(t.ID_RE.fullmatch('2026-12-10-domain.example.com'))
+        for bad in ('../source', 'a/b', 'a..b', '', 'a b'):
+            self.assertIsNone(t.RECORD_ID_RE.fullmatch(bad))
+        self.assertIn('HEAD_CANDIDATE', t.ALLOWED_ROLES)
+
     def test_domain_normalization(self):
         self.assertEqual(t.normalize_domain('https://www.TapBPMNow.com/some-page?src=foo'),'tapbpmnow.com')
         self.assertEqual(t.normalize_domain('www.taptempo.io/'),'taptempo.io')
