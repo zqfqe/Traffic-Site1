@@ -98,3 +98,16 @@ class ResearchRoundTest(unittest.TestCase):
         self.assertEqual(result["seconds_per_progressed_project"], 360)
         self.assertEqual(result["manual_report_requests"], 5)
         self.assertIsNone(round_summary([], "US", "2026-12-10")["seconds_per_progressed_project"])
+
+    def test_evidence_review_queue_is_not_a_report_request(self):
+        d = dict(self.decision, next_action="Defer; do not request another report", rationale="Existing evidence")
+        result = round_plan([d], [self.project_row], [self.page], [], [], "US", "2026-12-10")
+        self.assertEqual(result["registry_baseline"]["distinct_decided_projects"], 1)
+        self.assertEqual(result["evidence_worklist"]["total_demand_and_serp_checked_pending"], 1)
+        item = result["evidence_worklist"]["review_only"][0]
+        self.assertEqual(item["existing_next_action"], d["next_action"])
+        self.assertEqual(item["recent_evidence"][0]["source_reference"], "src:page")
+        self.assertEqual(result["next_checks"], [])
+        self.assertEqual(result["discovery_queue"], [])
+        closed = round_plan([dict(d, status="NO_GO")], [self.project_row], [self.page], [], [], "US", "2026-12-10")
+        self.assertEqual(closed["evidence_worklist"]["review_only"], [])

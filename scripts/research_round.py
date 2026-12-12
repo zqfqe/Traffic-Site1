@@ -7,7 +7,7 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
-from discovery import DEFAULT, ROOT, country, host, load, save, seeds
+from discovery import DEFAULT, ROOT, country, host, load, save, seeds, queue
 from traffic_site import read_table
 
 
@@ -127,6 +127,56 @@ def round_summary(records, market, as_of):
     }
 
 
+def evidence_worklist(latest, candidates, evidence, market, as_of, limit):
+    """Advisory offline worklist; never generates a user report request or a GO."""
+    projects = {r["project_id"] for r in candidates if r["target_country"] == market}
+    # Show latest known country evidence, not guessed keyword or traffic values.
+    by_project = {}
+    for r in evidence:
+        if r["country"] == market and r["observed_date"] <= as_of and r.get("source_reference"):
+            by_project.setdefault(r["project_id"], []).append(r)
+    eligible = []
+    for pid in projects:
+        d = latest.get(pid, {})
+        if d.get("status") not in {"PENDING_OTHER_EVIDENCE", "PENDING_NEW_ENTRANT_VALIDATION"}:
+            continue
+        if d.get("demand_verified") != "yes" or d.get("serp_verified") != "yes":
+            continue
+        refs = sorted(by_project.get(pid, []), key=lambda r: r["observed_date"], reverse=True)
+        # Existing decision is authoritative, including explicit defer/no-repeat instructions.
+        action = d.get("next_action", "")
+        eligible.append({
+            "project_id": pid, "decision_id": d["decision_id"], "decision_date": d["decision_date"],
+            "status": d["status"], "existing_next_action": action,
+            "existing_rationale": d.get("rationale", ""),
+            "recent_evidence": [{k: r.get(k, "") for k in
+                ("domain", "tool_page_url", "observed_date", "source_report", "source_reference")}
+                for r in refs[:3]],
+            "instruction": "Read existing decision and evidence; respect defer/no-repeat; no automatic request or reopening."
+        })
+    eligible.sort(key=lambda r: (r["decision_date"], r["project_id"]), reverse=True)
+    return {"total_demand_and_serp_checked_pending": len(eligible),
+            "review_only": eligible[:limit],
+            "remaining": max(0, len(eligible)-limit),
+            "warning": "Review list, not a ready queue. Existing decisions and active checks take precedence."}
+
+
+def registry_baseline(latest, candidates, evidence, checks, records, as_of):
+    markets = Counter(r["target_country"] for r in candidates
+                      if r.get("role") == "PROJECT" and r.get("target_country"))
+    pending = [r for r in latest.values() if r["status"].startswith("PENDING")]
+    return {
+        "as_of": as_of, "distinct_decided_projects": len(latest),
+        "latest_decisions": dict(Counter(r["status"] for r in latest.values())),
+        "pending_demand_and_serp_checked": sum(r["demand_verified"] == r["serp_verified"] == "yes" for r in pending),
+        "project_rows_by_country": dict(markets),
+        "recorded_evidence_rows": len(evidence),
+        "recorded_check_states": dict(Counter(r.get("status", "ready") for r in checks)),
+        "recorded_rounds": len(records),
+        "warning": "Registry coverage, not validated opportunities or measured research speed."
+    }
+
+
 def round_plan(decisions, candidates, evidence, observations, checks, market, as_of,
                lookback=3, evidence_age=90, limit=5, records=()):
     country(market)
@@ -162,6 +212,11 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
         page_seeds.append({key: row[key] for key in ("tool_page_url", "tool_page_traffic_est",
                            "project_id", "observed_date", "source_report", "source_reference")})
 
+    known = {}
+    for row in candidates:
+        if row.get("domain"):
+            known.setdefault(host(row["domain"]), []).append(row)
+    discovery_rows = queue(observations, known, market, as_of, max_age=evidence_age) if observations else []
     return {
         "country": market, "as_of": as_of,
         "recent_projects": {
@@ -170,6 +225,10 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
             "demand_checked": sum(row["demand_verified"] == "yes" for row in recent),
             "demand_and_serp_checked": sum(row["demand_verified"] == row["serp_verified"] == "yes" for row in recent),
         },
+        "registry_baseline": registry_baseline(latest, candidates, evidence, checks, records, as_of),
+        "evidence_worklist": evidence_worklist(latest, candidates, evidence, market, as_of, limit),
+        "discovery_queue": discovery_rows[:limit],
+        "discovery_queue_total": len(discovery_rows),
         "next_checks": ready[:1],
         "other_pending_checks": len(ready[1:]),
         "awaiting_reports": waiting,
