@@ -1,0 +1,14 @@
+# 2026-12-13 · US audio hardware diagnostics — V2.9 pre-screen and mature evidence recheck
+
+Existing project: audio-browser-tests (2026-11-21). Reopen based on new dated mature ranking evidence, not a new project. Registry shows earlier soundtest.app follower signal only; don't repeat follower query. Portfolio audio editing and pitch detector overlap in audio processing but hardware output diagnostics is a distinct primary task; check exact existing functions before any build.
+
+## 0A AI pre-screen
+Target US/en, nonmedical hardware diagnosis. Representative tasks: play isolated left/right signals and listen for correct routing; replay known sweep at comfortable low volume to identify audible anomalies; select microphone and observe live signal/record and replay. AI text cannot independently determine physical result. AI can generate or run equivalent Web Audio code and agents may integrate devices; dedicated one-click controls retain plausible real task value and require human listening. Evidence: functional reference pages https://www.audiocheck.net/audiotests_stereo.php and https://www.onlinemictest.com/sound-test/; https://www.onlinemictest.com/pre-call-test/. Assessment is reasoned task comparison, NOT real physical test or measured timing; no numeric score asserted. Preliminary PASS for market research only; SERP/agent risk and physical tests pending. Avoid medical audiometry claims and loud signal settings.
+
+## Mature site evidence (observed 2026-12-13, Nov 2026 report)
+- https://www.semrush.com/website/onlinemictest.com/overview/ : displayed domain organic search traffic 1.17M, AS57; public US keyword preview sound test rank1 volume27100 CPC1.92; audio test rank1 volume12100 CPC0.98; webcam test rank3 volume60500 CPC1.43; mic test rank7 volume110000 CPC0.38. Country-specific organic total and actual ranking URL not established by public preview. Actual sound-test tool exists at https://www.onlinemictest.com/sound-test/.
+- https://www.semrush.com/website/audiocheck.net/overview/ : displayed domain organic search traffic 76.76K, AS43, -13.36% MoM; US preview sound test rank4 volume27100 CPC1.92, left right audio test rank1 vol2900 CPC0, left and right audio test rank1 vol2400 CPC0. Actual stereo tool and phase tool exist. https://www.audiocheck.net/ discloses donation-based WAV downloads, not actual receipts.
+- Public site estimates and exact-page SEO differ; no claimed US domain totals, KD, exact URL flow, 12-month stability, receipts, or later entrant success.
+
+## Decision
+PENDING_OTHER_EVIDENCE. One decisive report: US Semrush Organic Rankings Positions (exact URL https://www.onlinemictest.com/sound-test/, top100, keyword, rank, traffic, volume, KD, CPC, URL, SERP features). No repeat prior pitch detector report; no follower report until viable demand. If that URL has no meaningful high-value low-KD tool cluster, stop rather than broadening to hypothetical features. No buy, no GO.
