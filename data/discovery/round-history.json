@@ -1,3 +1,23 @@
 {
-  "rounds": []
+  "rounds": [
+    {
+      "round_id": "2026-12-13-catalog-commercial-pilot-round1",
+      "country": "US",
+      "finished_at": "2026-12-13T17:02:11+08:00",
+      "elapsed_seconds": null,
+      "reused_projects": [
+        "us-font-file-inspection",
+        "svg-browser-tools",
+        "favicon-generator-us",
+        "us-halftone-dither-tools",
+        "us-local-target-size-video-compression",
+        "us-seamless-pattern-design",
+        "us-sprite-atlas-pack-workbench"
+      ],
+      "closed_checks": [],
+      "progressed_projects": [],
+      "manual_report_requests": 0,
+      "source": "research/2026-12-13-catalog-commercial-pilot-round1.md"
+    }
+  ]
 }
