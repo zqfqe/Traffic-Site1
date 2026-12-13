@@ -141,3 +141,7 @@ python scripts/discovery.py preflight "3d file viewer" "morse code" "cross stitc
 ## 跨体系网页证据复用（可选）
 
 `python scripts/reuse_page_evidence.py --evidence /private/collection.json --target https://example.com/tool --output /private/reuse.json` 将已成功采集的 `public-page-evidence-v1` 结构化报告转换为 SEO 竞品参考及外链精确正向观察。保留真实来源、日期、响应状态、哈希、解析器、缓存标记；只认成功 HTTP 200 同 URL 观察，未匹配为 unknown；保留 rel，不自动改变外链台账或验证状态。SEO 参考含标题、描述、标题结构、canonical、hreflang 及内部链接，不等价于本站技术审计、索引或排名证据。不联网、不新增依赖或发布门禁。正式审计/外链复核仍归原有体系，勿把旧缓存当当天新观察。
+
+## 竞品工具路由与交互信号提取（可选）
+
+`python scripts/competitor_profile.py --evidence /private/collection.json --output /private/profile.json` 对已取得的成功 HTTP 静态观察提取可能的工具路由、目录、文档、账户/说明及未知导航。依据 URL/锚文本进行启发式分类，并记录 HTML 表单、file/range 等输入、canvas、button 等标记数，不读取输入值。旧缓存无新增信号时为未知；解析修订号用于新缓存隔离。不能证明真实功能、文件本地处理、可见性或 AI 抗替代性，不自动访问下一层路由或写入正式记录。按已有 v2.9 先核实真实任务再评估 AI，才做市场数据验证。没有新定时任务、固定费用或门禁。

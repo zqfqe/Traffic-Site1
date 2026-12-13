@@ -120,3 +120,34 @@ jobs:
           path: /tmp/catalog-triage.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: One-off pinned cross-repository source and owner-site end-to-end pilot
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[cross-repo-pilot]')
+        continue-on-error: true
+        run: |
+          test "$(git hash-object tests/fixtures/cross-repo-pilot/scripts/public_http.py)" = "3fe5b9b16a1d99ada7448968f4f7775c91e977f5"
+          python scripts/collect_pages.py --url https://constructioncalculatoronline.com/ --allow-host constructioncalculatoronline.com --execute --transport-root tests/fixtures/cross-repo-pilot --cache-dir /tmp/cross-repo-cache --output /tmp/cross-first.json
+          python scripts/collect_pages.py --url https://constructioncalculatoronline.com/ --allow-host constructioncalculatoronline.com --execute --transport-root tests/fixtures/cross-repo-pilot --cache-dir /tmp/cross-repo-cache --output /tmp/cross-second.json
+          python scripts/reuse_page_evidence.py --evidence /tmp/cross-second.json --output /tmp/cross-reuse.json
+          python scripts/competitor_profile.py --evidence /tmp/cross-second.json --output /tmp/cross-profile.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def read(name):
+              return json.loads(Path('/tmp/cross-'+name+'.json').read_text())['results'][0]
+          a,b,s,p=map(read,['first','second','reuse','profile'])
+          assert a['fetch_status']=='observed' and a['http_status']==200 and not a['cache_hit']
+          assert b['cache_hit'] and a['observed_at']==b['observed_at'] and a['html_sha256']==b['html_sha256']
+          assert s['observation']=='observed_static' and s['html_sha256']==a['html_sha256']
+          assert p['observation']=='static_inventory' and p['ai_preflight']=='NOT_ASSESSED'
+          print('CROSS_REPO_PILOT',json.dumps(dict(source=a['source_url'],http_status=a['http_status'],observed_at=a['observed_at'],hash=a['html_sha256'],links=len(a['links']),cache_hit=b['cache_hit'],title=s['seo_reference']['title'],route_counts=p['route_counts'],control_signals=p['control_signals'],backlink_positive_test='synthetic regression only'),ensure_ascii=False))
+          PY
+      - name: Retain private one-off cross-repository reports
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[cross-repo-pilot]')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-repository-pilot
+          path: /tmp/cross-*.json
+          if-no-files-found: error
+          retention-days: 14

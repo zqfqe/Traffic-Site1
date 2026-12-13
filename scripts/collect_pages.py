@@ -17,7 +17,7 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 
-from page_evidence import SCHEMA, parse_page, web_url
+from page_evidence import SCHEMA, PARSER_REVISION, parse_page, web_url
 
 MAX_PAGES = 10
 MAX_REPORT = 4 * 1024 * 1024
@@ -46,7 +46,7 @@ def load_transport(root):
     return module
 
 def cache_path(root, url, parser):
-    key = hashlib.sha256((SCHEMA + "\n" + parser + "\n" + url).encode()).hexdigest()
+    key = hashlib.sha256((SCHEMA + "\n" + str(PARSER_REVISION) + "\n" + parser + "\n" + url).encode()).hexdigest()
     return root / (key + ".json")
 
 def now():
@@ -63,7 +63,7 @@ def read_cache(path, url, parser, hours, current):
         obj = json.loads(raw)
         observed = dt.datetime.fromisoformat(obj["observed_at"])
         age = (current - observed).total_seconds()
-        if (obj["schema"] != SCHEMA or obj["source_url"] != url or obj["parser"] != parser
+        if (obj["schema"] != SCHEMA or obj.get("parser_revision") != PARSER_REVISION or obj["source_url"] != url or obj["parser"] != parser
                 or obj["fetch_status"] != "observed" or obj["http_status"] != 200
                 or obj["observed_date"] != observed.date().isoformat()
                 or not 0 <= age <= hours * 3600
