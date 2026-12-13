@@ -86,3 +86,8 @@ A specific historical difference: Convert Units original **600 row-level estimat
 ## Record identifier compatibility (2026-12-12)
 
 Project IDs retain lowercase letter-led slugs. Evidence, source and decision identifiers are opaque unique record keys; they may start with a digit and contain dot-separated domain segments, preserving historical references. `HEAD_CANDIDATE` in candidates denotes an unverified mature-site lead, not `HEAD` demand evidence or a successful entrant. Evidence roles and A-grade/GO requirements remain unchanged. `USER_SCREENSHOT` covers Semrush screenshots; a non-follower ungraded record uses `NA`.
+
+
+## 原始报告复用与暂存防覆盖
+
+吸收 OpenSEO 的研究上下文复用思路，但保留 sources.csv 唯一来源台账。import_semrush.py 默认从现有 sources.csv 按 SHA-256 查找完全相同的原始文件，输出所有匹配的 source_id、原国别、日期及核验级别；不同国别/日期仍列为匹配字节线索而非同范围证据。缺台账为 NOT_AVAILABLE。先核查报告类型、精确 URL、范围及日期再复用，不能把文件身份当作新市场验证或 GO。暂存文件名增加完整 SHA-256，防止同域同国同日同报告类型的不同导出互相覆盖。仍只暂存，不自动写入可信台账，不增加数据库、定时任务或额外门禁。

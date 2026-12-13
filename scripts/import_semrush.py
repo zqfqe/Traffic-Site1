@@ -108,6 +108,30 @@ def parse_export(source: Path, report: str, domain: str) -> tuple[list[dict],dic
     return result,summary
 
 
+def source_matches(path: Path, digest: str, country: str, observed_date: str) -> dict:
+    """Exact byte identity is a reuse clue, not proof of country or report scope."""
+    if not path.is_file():
+        return {'registry_status':'NOT_AVAILABLE','matches':[]}
+    with path.open(encoding='utf-8-sig',newline='') as f:
+        rows=csv.DictReader(f)
+        required={'source_id','sha256','country','source_date','verification_level'}
+        if not required.issubset(rows.fieldnames or []):
+            raise ValueError('Source registry missing required columns')
+        found=[]
+        for row in rows:
+            if (row.get('sha256') or '').strip().lower()!=digest.lower():continue
+            found.append({'source_id':row['source_id'],'country':row['country'],
+                          'source_date':row['source_date'],'verification_level':row['verification_level'],
+                          'same_country_date':row['country']==country and row['source_date']==observed_date})
+    return {'registry_status':'CHECKED','matches':found,
+            'instruction':'Review original report type, exact URL and scope before reuse; do not assume GO or current metrics.'}
+
+
+def stage_stub(info: dict, country: str, observed_date: str) -> str:
+    # Distinct bytes in the same market/date/report must not overwrite prior staged evidence.
+    return re.sub(r'[^a-zA-Z0-9._-]+','-',f'{info["domain"]}-{country}-{observed_date}-{info["report"]}-{info["source_sha256"]}')
+
+
 def main(argv=None)->int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
@@ -116,16 +140,18 @@ def main(argv=None)->int:
     parser.add_argument('--country',required=True)
     parser.add_argument('--date',required=True,dest='observed_date')
     parser.add_argument('--output',type=Path,help='Directory for review-ready normalized CSV and provenance JSON; default staging/semrush')
+    parser.add_argument('--sources',type=Path,default=Path(__file__).resolve().parents[1]/'data'/'sources.csv',help='Existing source registry; read only')
     args=parser.parse_args(argv)
     if not re.fullmatch(r'[A-Z]{2}',args.country): parser.error('--country must be a two-letter uppercase country code')
     try:
         if dt.date.fromisoformat(args.observed_date).isoformat()!=args.observed_date: raise ValueError('invalid date')
         rows,info=parse_export(args.source,args.report,args.domain)
+        info['source_reuse']=source_matches(args.sources,info['source_sha256'],args.country,args.observed_date)
     except (ValueError,UnicodeError,OSError,csv.Error) as exc:
         print(f'ERROR: {exc}',file=sys.stderr);return 2
     output=args.output or Path('staging/semrush')
     output.mkdir(parents=True,exist_ok=True)
-    stub=re.sub(r'[^a-zA-Z0-9._-]+','-',f'{info["domain"]}-{args.country}-{args.observed_date}-{args.report}')
+    stub=stage_stub(info,args.country,args.observed_date)
     csv_path=output/(stub+'.csv')
     with csv_path.open('w',encoding='utf-8',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=OUTPUT_FIELDS);writer.writeheader();writer.writerows(rows)
