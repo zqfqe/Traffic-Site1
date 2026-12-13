@@ -137,3 +137,7 @@ python scripts/discovery.py preflight "3d file viewer" "morse code" "cross stitc
 示例：`python scripts/catalog_triage.py --catalog /trusted/tiny-helpers --source-revision 2d733859ab5026501cb482a8a4da3f38721ffc05 --output /private/catalog-triage.json`。实际运行使用已核实的本地目录 commit；可选 `--portfolio /private/sites.json` 补充现有资产检查。目录源采用 MIT，复制实质内容时保留原许可与版权声明。
 
 2026-12-13 实测纠偏：明确速查表/文档标题优先识别为参考资料，泛分类标签不单独证明文件操作或可视编辑；已观察的 Adobe/Ahrefs 大平台进入 `PLATFORM_REFERENCE_REVIEW`，仅作为对照，不自动否决实际任务或证明独立站成熟。仍需人工核实具体功能及历史同义词，所有 AI 前置判断均独立完成。分类不构成商业门禁。
+
+## 跨体系网页证据复用（可选）
+
+`python scripts/reuse_page_evidence.py --evidence /private/collection.json --target https://example.com/tool --output /private/reuse.json` 将已成功采集的 `public-page-evidence-v1` 结构化报告转换为 SEO 竞品参考及外链精确正向观察。保留真实来源、日期、响应状态、哈希、解析器、缓存标记；只认成功 HTTP 200 同 URL 观察，未匹配为 unknown；保留 rel，不自动改变外链台账或验证状态。SEO 参考含标题、描述、标题结构、canonical、hreflang 及内部链接，不等价于本站技术审计、索引或排名证据。不联网、不新增依赖或发布门禁。正式审计/外链复核仍归原有体系，勿把旧缓存当当天新观察。
