@@ -15,6 +15,14 @@ class CatalogTriageTest(unittest.TestCase):
         self.assertEqual(c.classify("Flowchart maker", "", [])[0], "visual_editor")
         self.assertEqual(c.classify("Regex tester", "", [])[0], "professional_diagnostic")
         self.assertEqual(c.classify("UUID generator", "", [])[0], "simple_transform")
+    def test_reference_and_platform_noise(self):
+        self.assertEqual(c.classify("CSS Grid Cheat Sheet", "Layout CSS editor examples", ["CSS"])[0], "reference_content")
+        self.assertEqual(c.classify("SEO Cheat Sheet", "Check website", ["File converter"])[0], "reference_content")
+        self.assertEqual(c.classify("Unclear brand", "", ["SVG"])[0], "unclassified")
+        result=c.triage([row("PDF compressor","adobe.com","")],{},[],[])[0]
+        self.assertEqual(result["state"],"PLATFORM_REFERENCE_REVIEW")
+        self.assertIsNone(result["decision"])
+
     def test_history_and_no_auto_decision(self):
         rows=[row("Gamepad tester","old.example",""),row("PDF compressor","new.example",""),
               row("UUID generator","simple.example",""),row("Reference guide","info.example",""),

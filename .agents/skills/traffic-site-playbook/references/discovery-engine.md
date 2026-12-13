@@ -135,3 +135,5 @@ python scripts/discovery.py preflight "3d file viewer" "morse code" "cross stitc
 `scripts/catalog_triage.py` 对合法取得的 Tiny Helpers 本地目录按域名归并、复用原 `topic_preflight` 做可能的任务重叠核查，依据公开名称/描述/标签分为硬件实时、文件流程、可视编辑、专业诊断、简单变换、参考内容及未分类。输出只用于安排研究优先级，任何分类都不代表抗 AI PASS/FAIL；所有 `ai_preflight=NOT_ASSESSED`。单词品牌、同义词及未传入的 Portfolio 资产可能漏查；多工具域名保留各任务，不将命中当自动否决。优先队列仍先看真实功能、依 v2.9 评估抗 AI，才查成熟站流量、KD/CPC、SERP 和后来者。保留来源 commit、路径和哈希，派生清单放私有 staging，不修改正式数据，不新增定时任务或门禁。
 
 示例：`python scripts/catalog_triage.py --catalog /trusted/tiny-helpers --source-revision 2d733859ab5026501cb482a8a4da3f38721ffc05 --output /private/catalog-triage.json`。实际运行使用已核实的本地目录 commit；可选 `--portfolio /private/sites.json` 补充现有资产检查。目录源采用 MIT，复制实质内容时保留原许可与版权声明。
+
+2026-12-13 实测纠偏：明确速查表/文档标题优先识别为参考资料，泛分类标签不单独证明文件操作或可视编辑；已观察的 Adobe/Ahrefs 大平台进入 `PLATFORM_REFERENCE_REVIEW`，仅作为对照，不自动否决实际任务或证明独立站成熟。仍需人工核实具体功能及历史同义词，所有 AI 前置判断均独立完成。分类不构成商业门禁。

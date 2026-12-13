@@ -36,12 +36,18 @@ RULES = [
 PRIORITY = {name: i for i, (name, _, _) in enumerate(RULES)}
 PRIORITY["unclassified"] = len(RULES)
 REVIEW_GROUPS = {"hardware_realtime", "local_file_workflow", "visual_editor", "professional_diagnostic"}
+# Observed broad platforms in this catalog, useful as references but not independent niche-site evidence.
+PLATFORM_REFERENCE = {"adobe.com", "ahrefs.com"}
 
 def norm(s):
     return " ".join(re.findall(r"[a-z0-9]+", str(s or "").casefold()))
 
 def classify(name, description, tags):
-    text = norm(" ".join([name, description, *tags]))
+    # Explicit reference titles outrank broad words like "layout" or "check".
+    if re.search(r"\b(?:cheat\s?sheet|reference guide|documentation|tutorial|icon library|icon collection)\b", norm(name)):
+        return "reference_content", "Explicit reference title; verify a standalone interactive task before market research."
+    # Generic tags are not evidence of a file workflow or interactive editor.
+    text = norm(" ".join([name, description]))
     for category, pattern, reason in RULES:
         if re.search(pattern, text):
             return category, reason
@@ -100,6 +106,8 @@ def triage(rows, known, candidates, decisions, portfolio=()):
         primary = (eligible or tools)[0]
         if domain in known:
             state = "HISTORY_DOMAIN_REUSE"
+        elif domain in PLATFORM_REFERENCE:
+            state = "PLATFORM_REFERENCE_REVIEW"
         elif not eligible:
             state = "POSSIBLE_TASK_OVERLAP"
         elif primary["category"] in REVIEW_GROUPS:
