@@ -40,3 +40,68 @@ jobs:
         run: python scripts/traffic_site.py freshness --max-age-days 90
       - name: Smoke-test Semrush CSV staging without network calls
         run: python scripts/import_semrush.py tests/fixtures/semrush_positions.csv --report positions --domain example-tool.com --country US --date 2026-11-20 --output /tmp/semrush-test
+
+      - name: One-off optional Scrapling parser acceptance
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[scrapling-pilot]')
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/scrapling-pilot
+          /tmp/scrapling-pilot/bin/pip install --disable-pip-version-check 'scrapling==0.5.3'
+          /tmp/scrapling-pilot/bin/python -c 'import importlib.metadata as m; assert m.version("scrapling") == "0.5.3"; print(m.version("scrapling"))'
+          /tmp/scrapling-pilot/bin/python -m unittest discover -s tests -p test_page_evidence.py -v
+      - name: One-off open-source catalog source checkout
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[scrapling-pilot]')
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: stefanjudis/tiny-helpers
+          ref: 2d733859ab5026501cb482a8a4da3f38721ffc05
+          path: .pilot-catalog
+          persist-credentials: false
+      - name: One-off real catalog discovery and history reuse
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[scrapling-pilot]')
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          import sys
+          import tempfile
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          import discovery as d
+          from page_evidence import web_url
+          root = Path(".pilot-catalog")
+          assert "MIT License" in (root / "LICENSE").read_text()
+          files = sorted((root / "helpers").glob("*.json"))
+          assert files and len(files) <= 5000
+          urls = set()
+          invalid = 0
+          for f in files:
+              row = json.loads(f.read_text())
+              url = web_url(row.get("url"))
+              if url:
+                  urls.add(url)
+              else:
+                  invalid += 1
+          assert urls
+          with tempfile.TemporaryDirectory() as tmp:
+              p = Path(tmp)
+              src, store = p/"catalog-urls.txt", p/"observations.json"
+              src.write_text("\n".join(sorted(urls))+"\n")
+              date = dt.datetime.now(dt.timezone.utc).date().isoformat()
+              first = d.ingest(store, src, "domains", "tiny-helpers.dev", "US", date)
+              second = d.ingest(store, src, "domains", "tiny-helpers.dev", "US", date)
+              known = d.history(d.ROOT/"data")
+              queue = d.queue(d.load(store), known, "US", date)
+              assert second["added"] == 0
+              assert all(r["organic_est"] is None for r in queue)
+              counts = {}
+              for r in queue:
+                  counts[r["state"]] = counts.get(r["state"], 0)+1
+              result = dict(catalog_entries=len(files), valid_distinct_urls=len(urls), invalid_entries=invalid,
+                            imported_domains=first["added"], duplicate_reimport=second["added"],
+                            history_counts=counts, verified_go=0,
+                            scope="MIT-licensed repository source only; no third-party website crawling or traffic data")
+              print("CATALOG_PILOT",json.dumps(result, ensure_ascii=False))
+          PY
