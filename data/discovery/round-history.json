@@ -88,6 +88,21 @@
       "progressed_projects": [],
       "manual_report_requests": 1,
       "source": "research/2026-12-13-catalog-commercial-pilot-round5.md"
+    },
+    {
+      "round_id": "2026-12-14-toframes-video-feedback",
+      "country": "US",
+      "finished_at": "2026-12-14T07:29:00+08:00",
+      "elapsed_seconds": null,
+      "reused_projects": [
+        "us-video-frame-extractor"
+      ],
+      "closed_checks": [
+        "us-toframes-video-root-pages-pilot5"
+      ],
+      "progressed_projects": [],
+      "manual_report_requests": 0,
+      "source": "research/2026-12-14-toframes-video-user-closeout.md"
     }
   ]
 }

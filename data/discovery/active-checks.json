@@ -18,7 +18,7 @@
     },
     {
       "check_id": "us-toframes-video-root-pages-pilot5",
-      "status": "requested",
+      "status": "completed",
       "project_id": "us-video-frame-extractor",
       "decision_id": "video-frame-additional-comparators-20261206",
       "country": "US",
@@ -27,10 +27,10 @@
       "scope": "One US Organic Research Pages report, top 20 URLs (organic estimate and keyword count). No repeated historical head or VideoToFrames reports; no second export if exact tool traffic is negligible or unknown.",
       "created_on": "2026-12-13",
       "review_until": "2026-12-20",
-      "next_action": "Inspect exact tool URL demand; if material, check historical trend, matching Positions and independence separately. Do not infer later-entrant success from maker launch or domain traffic.",
+      "next_action": "Closed after user reported no traffic; exact US metrics and report snapshot not supplied. Do not repeat Overview/Pages/Positions for this domain absent material new evidence. No qualified entrant or verified failed cohort.",
       "source": "research/2026-12-13-catalog-commercial-pilot-round5.md",
-      "status_on": "2026-12-13",
-      "status_source": "research/2026-12-13-catalog-commercial-pilot-round5.md"
+      "status_on": "2026-12-14",
+      "status_source": "research/2026-12-14-toframes-video-user-closeout.md"
     }
   ]
 }
