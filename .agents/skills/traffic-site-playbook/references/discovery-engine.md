@@ -129,3 +129,9 @@ python scripts/discovery.py preflight "3d file viewer" "morse code" "cross stitc
 - 出版印刷封面/书脊模板：bookow.com/resources.php/about.php 可查到真实工具，bookprinttools.com 有本地模板输出；Semrush bookow.com 公开域名页本轮无法访问，目标国工具流量/KD 未知，平台官方免费工具及印刷规格变化是约束。仅 PENDING，不进入后来者验证。
 - 星盘方向：cafeastrology.com/free-natal-chart-report.html 确有免费功能，astro-charts.com 是成熟对照。公开 Semrush 预览有核心非品牌排名信号，但 CPC 偏低、KD 与具体工具页流量缺失；地点时区、历表授权与维护以及 AI 替代风险未排除。birthchart.net 主推付费个性化报告/图书，不是纯广告成功后来者。暂缓，不索取无决定性价值的用户报告。
 以上仅为本轮筛选记录，不新增 GO、不改变历史正式项目决策。来源链接用于核验，不在此新增第三方原始数据集。
+
+## 开源工具目录任务级初筛（可选）
+
+`scripts/catalog_triage.py` 对合法取得的 Tiny Helpers 本地目录按域名归并、复用原 `topic_preflight` 做可能的任务重叠核查，依据公开名称/描述/标签分为硬件实时、文件流程、可视编辑、专业诊断、简单变换、参考内容及未分类。输出只用于安排研究优先级，任何分类都不代表抗 AI PASS/FAIL；所有 `ai_preflight=NOT_ASSESSED`。单词品牌、同义词及未传入的 Portfolio 资产可能漏查；多工具域名保留各任务，不将命中当自动否决。优先队列仍先看真实功能、依 v2.9 评估抗 AI，才查成熟站流量、KD/CPC、SERP 和后来者。保留来源 commit、路径和哈希，派生清单放私有 staging，不修改正式数据，不新增定时任务或门禁。
+
+示例：`python scripts/catalog_triage.py --catalog /trusted/tiny-helpers --source-revision 2d733859ab5026501cb482a8a4da3f38721ffc05 --output /private/catalog-triage.json`。实际运行使用已核实的本地目录 commit；可选 `--portfolio /private/sites.json` 补充现有资产检查。目录源采用 MIT，复制实质内容时保留原许可与版权声明。

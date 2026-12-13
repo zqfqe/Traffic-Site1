@@ -50,7 +50,7 @@ jobs:
           /tmp/scrapling-pilot/bin/python -c 'import importlib.metadata as m; assert m.version("scrapling") == "0.5.3"; print(m.version("scrapling"))'
           /tmp/scrapling-pilot/bin/python -m unittest discover -s tests -p test_page_evidence.py -v
       - name: One-off open-source catalog source checkout
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[scrapling-pilot]')
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[scrapling-pilot]') || contains(github.event.head_commit.message, '[catalog-triage]'))
         continue-on-error: true
         uses: actions/checkout@v4
         with:
@@ -105,3 +105,18 @@ jobs:
                             scope="MIT-licensed repository source only; no third-party website crawling or traffic data")
               print("CATALOG_PILOT",json.dumps(result, ensure_ascii=False))
           PY
+
+      - name: One-off catalog task triage and history screening
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[catalog-triage]')
+        continue-on-error: true
+        run: |
+          python scripts/catalog_triage.py --catalog .pilot-catalog --source-revision 2d733859ab5026501cb482a8a4da3f38721ffc05 --output /tmp/catalog-triage.json
+      - name: Retain private advisory catalog report
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[catalog-triage]')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-task-triage
+          path: /tmp/catalog-triage.json
+          if-no-files-found: error
+          retention-days: 14
