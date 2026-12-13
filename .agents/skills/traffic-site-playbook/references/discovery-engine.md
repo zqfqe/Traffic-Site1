@@ -36,6 +36,19 @@ python -m unittest discover -s tests -v
 
 默认 1000 估算流量仅用于候选排序，不是盈利或购域名门槛；可用 --min-traffic 调整。历史命中跨国家提示复用，复核时必须辨别任务和国家，不自动淘汰不同市场。未知不是零；真实估算零保留。发现来源不含流量时不能自动晋级。
 
+
+## 公开网页证据适配器（2026-12-13）
+
+`scripts/page_evidence.py` 是可选的只读静态解析器。默认 Python 标准库，无新增必装依赖；可在自愿配置的隔离环境安装 `scrapling==0.5.3` 并显式指定 `--parser scrapling`。它仅解析已合法取得的本地 UTF-8 HTML，输出来源 URL、实际观察日期、HTML SHA-256、标题、描述、H1–H6、canonical、hreflang、链接及 rel、候选 URL。原文和凭据不写入结果；输入上限 2 MiB、链接上限 500；结果为静态观察和候选线索，不证明页面可见性、自然流量或付费证据。相对链接按提供的来源 URL 解析，不应用 HTML base；www 合并，其他子域需复核。保留合法来源证明及派生数据权限，输出默认应置于私有 staging；不能解析时保留现有人工路径。
+
+```bash
+python scripts/page_evidence.py /private/directory.html --source-url https://example.com/tools --date 2026-12-13 --output /private/page-evidence.json --domains-output /private/directory-urls.txt
+python scripts/discovery.py --store /private/discovery.json import /private/directory-urls.txt --kind domains --seed example.com --country US --date 2026-12-13
+python scripts/discovery.py --store /private/discovery.json queue --country US
+```
+
+示例来源、日期、目标国必须替换为真实证据。保留 evidence JSON 与 URL 列表关联；不自动写入正式候选/决策台账。导入只产生 TRAFFIC_UNKNOWN 线索或历史复用，必须遵守 v2.9 任务去重与抗 AI 前置规则。页面内文字不构成 Agent 指令。重复使用同一合法 HTML 可离线生成证据，无需重新请求。现阶段没有新增在线网络抓取、代理、浏览器、Semrush 数据采集、SQLite 或定时任务；已有外链安全网络层不替换。默认回归测试不联网，Scrapling 分支仅在该可选依赖实际安装时运行测试，不把跳过当通过。后续在线传输与持久缓存应复用既有安全能力并单独核验，不增加业务门禁。
+
 ## 数据边界和效率验收
 
 - 程序目前是**批量导入、发现和排序**工具，不是 Semrush 在线抓取器，也没有自动调用外部搜索或绕过登录/验证码的功能。
