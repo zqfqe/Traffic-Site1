@@ -70,6 +70,24 @@
       "progressed_projects": [],
       "manual_report_requests": 0,
       "source": "research/2026-12-13-catalog-commercial-pilot-round4.md"
+    },
+    {
+      "round_id": "2026-12-13-catalog-commercial-pilot-round5",
+      "country": "US",
+      "finished_at": "2026-12-13T17:44:11+08:00",
+      "elapsed_seconds": null,
+      "reused_projects": [
+        "us-video-frame-extractor",
+        "us-subtitle-file-tools-20261124",
+        "us-photo-collage-editor",
+        "us-business-document-generators",
+        "us-name-tracing-handwriting-worksheets-20261124",
+        "us-karnaugh-boolean-logic"
+      ],
+      "closed_checks": [],
+      "progressed_projects": [],
+      "manual_report_requests": 1,
+      "source": "research/2026-12-13-catalog-commercial-pilot-round5.md"
     }
   ]
 }

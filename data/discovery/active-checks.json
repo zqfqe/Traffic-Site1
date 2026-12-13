@@ -15,6 +15,22 @@
       "source": "research/2026-12-10-gamepad-second-head-public-recheck.md",
       "status_on": "2026-12-11",
       "status_source": "research/2026-12-11-gpadtester-recovered-positions300.md"
+    },
+    {
+      "check_id": "us-toframes-video-root-pages-pilot5",
+      "status": "requested",
+      "project_id": "us-video-frame-extractor",
+      "decision_id": "video-frame-additional-comparators-20261206",
+      "country": "US",
+      "url": "https://toframes.video/",
+      "report": "Pages",
+      "scope": "One US Organic Research Pages report, top 20 URLs (organic estimate and keyword count). No repeated historical head or VideoToFrames reports; no second export if exact tool traffic is negligible or unknown.",
+      "created_on": "2026-12-13",
+      "review_until": "2026-12-20",
+      "next_action": "Inspect exact tool URL demand; if material, check historical trend, matching Positions and independence separately. Do not infer later-entrant success from maker launch or domain traffic.",
+      "source": "research/2026-12-13-catalog-commercial-pilot-round5.md",
+      "status_on": "2026-12-13",
+      "status_source": "research/2026-12-13-catalog-commercial-pilot-round5.md"
     }
   ]
 }
