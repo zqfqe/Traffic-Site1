@@ -18,6 +18,23 @@
       "progressed_projects": [],
       "manual_report_requests": 0,
       "source": "research/2026-12-13-catalog-commercial-pilot-round1.md"
+    },
+    {
+      "round_id": "2026-12-13-catalog-commercial-pilot-round2",
+      "country": "US",
+      "finished_at": "2026-12-13T17:04:13+08:00",
+      "elapsed_seconds": null,
+      "reused_projects": [
+        "us-crochet-chart-editor",
+        "us-sewing-pattern-generator",
+        "us-papercraft-mesh-unfolding",
+        "us-gallery-wall-hanging-layout",
+        "us-vegetable-garden-layout-planner"
+      ],
+      "closed_checks": [],
+      "progressed_projects": [],
+      "manual_report_requests": 0,
+      "source": "research/2026-12-13-catalog-commercial-pilot-round2.md"
     }
   ]
 }
