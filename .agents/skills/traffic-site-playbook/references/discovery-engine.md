@@ -145,3 +145,12 @@ python scripts/discovery.py preflight "3d file viewer" "morse code" "cross stitc
 ## 竞品工具路由与交互信号提取（可选）
 
 `python scripts/competitor_profile.py --evidence /private/collection.json --output /private/profile.json` 对已取得的成功 HTTP 静态观察提取可能的工具路由、目录、文档、账户/说明及未知导航。依据 URL/锚文本进行启发式分类，并记录 HTML 表单、file/range 等输入、canvas、button 等标记数，不读取输入值。旧缓存无新增信号时为未知；解析修订号用于新缓存隔离。不能证明真实功能、文件本地处理、可见性或 AI 抗替代性，不自动访问下一层路由或写入正式记录。按已有 v2.9 先核实真实任务再评估 AI，才做市场数据验证。没有新定时任务、固定费用或门禁。
+
+## 2026-12-13 公开网页研究验收归档
+
+- [Scrapling 0.5.3 独立安装测试](https://github.com/chenmu2024/Traffic-Site-Playbook/actions/runs/49089196915)：5 项专项测试通过；真实开源目录 712 项、710 个不同 URL、666 个域名，重复导入新增 0。
+- [分类修正实跑](https://github.com/chenmu2024/Traffic-Site-Playbook/actions/runs/49089603890)：268 优先、256 未明确、111 低优先、23 历史域名、6 可能任务重复、2 大平台参考；未接入 Portfolio 完整批量核对，AI PASS 与 GO 均为 0。
+- [共享网络层验收](https://github.com/chenmu2024/Website-Backlink-Engine/actions/runs/49089200610)：自有生产站 HTTP 200，20,989 字节；原外链回归 32 项通过。
+- [固定源码跨仓库端到端验收](https://github.com/chenmu2024/Traffic-Site-Playbook/actions/runs/49090010832)：2026-12-13T08:59:00Z，constructioncalculatoronline.com HTTP 200，72 链接、33 潜在工具路由、9 未知导航、4 账户/说明；第二次采集缓存命中并保留原观察时间及 SHA-256 4dc0d6ada9406b698dc71878db109c80d1b45ebaf488e186180ece53ae27bd59。85 项回归运行（84 通过、1 可选依赖跳过），专项通过。传输源码原始 blob 3fe5b9b16a1d99ada7448968f4f7775c91e977f5，临时测试快照所在提交 81087fbf0b82e913c4ad113a2f7caad469f5b27a；验收后从 main 删除快照和一次性 CI 步骤，唯一维护源仍为 Backlink Engine。报告 artifact 保留期 14 天，不作为长期存储。
+
+不将专项通过写成真实第三方外链、自动跨私有仓库访问、长期采集服务、全部工具功能验收或商业效率已提升。日常默认保持离线 CI；无需新增凭据。实际研究以现有 research-round.md 的五轮可比效率统计评估，不另设 KPI 或门禁。

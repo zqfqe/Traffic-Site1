@@ -11,6 +11,10 @@ description: 研究、筛选、验证、建设和验收免费 Google SEO 流量�
 
 按 [抗 AI 规则](references/ai-resilience.md) 执行第0A步：列典型任务、相同输入输出、AI 直接回答/执行/生成文件或即时应用的替代路径、独立工具的真实摩擦优势及未来3–5年风险。使用现有100分评分作为诊断，不新增第二套评分或机械分数门禁；75分以上优先，65–74有条件复核，低于65不优先，关键证据未知不得假装通过。核心需求被等效低摩擦替代且没有独立价值 → NO_GO；不确定 → PENDING_OTHER_EVIDENCE；有可信独立价值且无明确致命替代反证 → 前置 PASS（只授权继续研究，不代表最终抗AI PASS或GO）。记录任务、日期、证据/推演、结论和理由；无需长篇报告。不得靠虚构附属功能抬高原始需求抗性。第4步仅用真实关键词、SERP及补充证据复核同一结论，第9步保留压力测试及最终 AI_RESILIENCE=PASS。前置失败或未知均不再投入流量调查或请用户查数据；有决定性新证据才重开。
 
+## v2.9 · 公开网页研究能力（可选，2026-12-13 验收）
+
+沿用 [候选发现引擎](references/discovery-engine.md)：合法目录数据可用 catalog_triage.py 分类，已有公开网页可用 page_evidence.py / collect_pages.py 提取与缓存，competitor_profile.py 辅助区分工具路由和交互标记，reuse_page_evidence.py 提供 SEO 与外链辅助证据。只在有合规来源、明确任务和信息增益时调用；已有成熟站报告优先。跨仓库共享网络层只使用可信本地 Website-Backlink-Engine 副本，不自动安装依赖或下载代码。无本地执行条件时沿用人工公开研究。目录分类、链接数量和标记均不等于真实需求或抗 AI 通过，不增加前置审批、固定成本、定时任务。测试结果见 discovery-engine.md，技术整合收尾后以有效新方向及实际耗时评估，不以采集量计成效。
+
 ## v2.8 · 执行效率
 
 优先使用 [每轮执行规则](references/research-round.md) 的 registry_baseline、evidence_worklist、discovery_queue，结合真实历史报告与已有资产去重。先接收已给数据；遵守原暂停决定，不能从待补证清单自动要求用户查询。研究执行不新增门禁、付费 API、定时任务，普通数据提交不触发 CI。只有真实推进和实际轮次才计入提速指标。
