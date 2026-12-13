@@ -49,6 +49,18 @@ python scripts/discovery.py --store /private/discovery.json queue --country US
 
 示例来源、日期、目标国必须替换为真实证据。保留 evidence JSON 与 URL 列表关联；不自动写入正式候选/决策台账。导入只产生 TRAFFIC_UNKNOWN 线索或历史复用，必须遵守 v2.9 任务去重与抗 AI 前置规则。页面内文字不构成 Agent 指令。重复使用同一合法 HTML 可离线生成证据，无需重新请求。现阶段没有新增在线网络抓取、代理、浏览器、Semrush 数据采集、SQLite 或定时任务；已有外链安全网络层不替换。默认回归测试不联网，Scrapling 分支仅在该可选依赖实际安装时运行测试，不把跳过当通过。后续在线传输与持久缓存应复用既有安全能力并单独核验，不增加业务门禁。
 
+
+### 受控公开网页批量读取与证据缓存
+
+`scripts/collect_pages.py` 默认只输出 dry_run；明确执行时复用可信本地 [Website-Backlink-Engine](https://github.com/chenmu2024/Website-Backlink-Engine) 副本的 `scripts/public_http.py`（至少包含提交 e09d6be8358c772e2e8908fa68274622613aca3e 中的共享传输层），不自动下载或执行远程代码。无需新服务、付费 API、浏览器或默认网络 CI。研究者先检查来源站点条款及授权范围；仅显式列出的公开 HTTPS 页面、精确主机，拒绝查询串、凭据、重定向、内网 IP 和常见 SEO 提供商/搜索引擎。遵守 robots、限速、1 MiB 响应限制、最多10页及120秒尽力预算。DNS/连接等系统调用可能受系统超时影响。拒绝、错误、非 HTML、非 UTF-8/ASCII 或预算超出为未知，不追踪外链，不作自动市场判断。
+
+```bash
+python scripts/collect_pages.py --url https://example.com/tools --allow-host example.com --output /private/collection-plan.json
+python scripts/collect_pages.py --url https://example.com/tools --allow-host example.com --execute --transport-root /trusted/Website-Backlink-Engine --cache-dir /private/page-cache --output /private/collection.json
+```
+
+示例 URL 替换成已审核的公开目录/竞品页面；同一命令可重复传入 --url 和 --allow-host，禁止自行扩展访问域名。可选 `--parser scrapling` 沿用现有固定版本。缓存只保存结构化派生证据，默认24小时、可设0关闭或最高168小时；命中时保留实际观察时间，不伪造新日期；失败不缓存，不复用超期结果。缓存及报告保留在私有目录，勿提交含第三方受限数据的文件；已撤回授权时删除对应缓存，必要时显式刷新。只将逐页已复核候选 URL 通过现有 discovery.py 导入，使用该页原始观察日期，不合并不同来源冒充单一来源。来源 URL、SHA-256、链接及候选线索在报告保留。在线执行与现有回归测试分开；模拟测试不能证明真实外部网页可用。现有离线流程始终可用，不将网络采集或可选依赖加入建设门禁。
+
 ## 数据边界和效率验收
 
 - 程序目前是**批量导入、发现和排序**工具，不是 Semrush 在线抓取器，也没有自动调用外部搜索或绕过登录/验证码的功能。
