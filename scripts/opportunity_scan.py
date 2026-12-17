@@ -33,7 +33,9 @@ def keyword_key(s):
 def money(x):
     return str(x) if x is not None else None
 
-def scan(pages, positions, max_kd=29, min_cpc=Decimal("3"), approved=None):
+from policy import DISCOVERY
+
+def scan(pages, positions, max_kd=DISCOVERY["kd_priority"], min_cpc=Decimal(str(DISCOVERY["commercial_cpc_usd"])), approved=None):
     grouped = defaultdict(dict)
     page_rows = {}
     skipped = 0
@@ -98,8 +100,8 @@ def main(argv=None):
     p.add_argument("--date",required=True)
     p.add_argument("--pages",type=Path)
     p.add_argument("--positions",type=Path)
-    p.add_argument("--max-kd",type=int,default=29)
-    p.add_argument("--min-cpc",type=Decimal,default=Decimal("3"))
+    p.add_argument("--max-kd",type=int,default=DISCOVERY["kd_priority"])
+    p.add_argument("--min-cpc",type=Decimal,default=Decimal(str(DISCOVERY["commercial_cpc_usd"])))
     p.add_argument("--cpc-currency",choices=["USD"],help="Required for high-CPC classification; verify source currency before declaring USD")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args(argv)

@@ -277,13 +277,15 @@ def freshness_report(evidence: list[dict[str,str]], as_of: dt.date, max_age_days
 
 def validate_repository(root: Path = ROOT) -> list[str]:
     errors=[]
+    from policy import validate_policy
+    errors.extend(validate_policy())
     skill=root/'.agents/skills/traffic-site-playbook/SKILL.md'
     if not skill.is_file(): return [f'Missing canonical Codex skill {skill}']
     body=skill.read_text(encoding='utf-8')
     if not body.startswith('---\n') or '\n---\n' not in body[4:]: errors.append('Invalid SKILL.md YAML frontmatter boundaries')
     if not re.search(r'^name:\s*traffic-site-playbook\s*$',body,re.M): errors.append('SKILL.md requires name: traffic-site-playbook')
     if not re.search(r'^description:\s*\S+',body,re.M): errors.append('SKILL.md requires nonblank description')
-    for rel in ['references/feasibility-gates.md','references/semrush-evidence.md','references/build-and-release.md','references/research-register.md','templates/candidate-report.md','templates/release-checklist.json']:
+    for rel in ['references/feasibility-gates.md','references/semrush-evidence.md','references/build-and-release.md','references/research-register.md','policy.json','references/verification-spec.md','references/operating-feedback.md','templates/candidate-report.md','templates/release-checklist.json']:
         if not (skill.parent/rel).is_file(): errors.append(f'Missing skill supporting file: {rel}')
     checklist=skill.parent/'templates/release-checklist.json'
     if checklist.is_file():
@@ -309,6 +311,12 @@ def check_all(root: Path=ROOT) -> tuple[dict[str,int],list[str]]:
         return {},[str(e)]
     problems=validate_rows(tables['candidates'],tables['evidence'],tables['decisions'],tables['sources'])
     problems.extend(validate_repository(root))
+    from verification import read_records, validate_records
+    try:
+        records = read_records(data / 'verification.json')
+        problems.extend(validate_records(records,tables['candidates'],tables['evidence'],tables['decisions'],tables['sources']))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        problems.append(f"structured verification: {exc}")
     counts={name:len(rows) for name,rows in tables.items()}
     return counts,problems
 

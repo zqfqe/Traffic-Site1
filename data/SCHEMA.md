@@ -51,27 +51,9 @@ Metrics must be interpreted with care: `rank_row_estimated_traffic_sample_total`
 
 A specific historical difference: Convert Units original **600 row-level estimates sum to 13,013 before deduplication** in the research plan; this audit's maximum-per-key deduplication totals **12,949**. The values have different accounting methods, not conflicting site traffic figures. Piano Chord's 1,600 original rows contain 1,142 different keyword texts, while 1,186 is the number of deduplicated keyword+URL rows (different concept).
 
-## v1.6 同方向后来者 A 级资格：必须核实两工具 URL 的高关键词重合（2026-11-21）
+## 现行匹配、抗 AI 与决策证据
 
-> 证据字段校验通过≠完成同方向匹配；历史 `success_grade=B` 也不意味着是合格的同行成功。参阅 `.agents/skills/traffic-site-playbook/references/matched-follower-keyword-overlap.md`。
-
-在把某条 `evidence.csv` 记录升级为 `success_grade=A` 或在 `decisions.csv` 中引用为 GO 的 `follower_evidence_id` 之前，**人工/报告必须额外保留以下对照**（可以放在 `research/*.md` 与 `data/audits/*.json` 并在 evidence `notes` 指向报告，不要求立即破坏性修改现有 CSV 列）：
-
-- 头部域名及**具体同功能工具 URL**；较新域名及**具体同功能工具 URL**；相同国家/语言，日期和原始 Semrush 证据来源。
-- 严格共同核心非品牌词（精确归一化字串）；较新工具 URL Top20 去重后有效非品牌关键词中有多少**同样在头部工具 URL 排名**。**精确重合数量比值 ≥70%**；且同样交集词在较新 URL 去重排名样本的**估算流量贡献比例 ≥70%**（两条同时成立），才可认定为同方向匹配。该比例是本项目的主动筛选规则，不是 Google 官方标准。
-- 去重按同国、`normalized_keyword+normalized_tool_URL` 保留相同 SERP feature 多记录中的最大估算流量；不要混入整域其他页面、品牌词、博客、图片包的普通排名误判。近义词和翻译词只能另外标注语义意图相似，不得冒充严格精确重合。
-- 有效词不足5个或一侧工具 URL 排名导出缺失，记 `UNVERIFIED`，不是 `NO_GO` 或“已经匹配”。同类别但不同任务标 `CATEGORY_ONLY`；一部分相似但不足双70%标 `PARTIAL_OVERLAP`，不得作为同方向成功/失败的队列成员。
-- 达到上述关键词配对后，仍要证实**较晚独立上线、同工具 URL 的非品牌自然流量增长、同方向弱增长对照、SERP/KD、入场成本和广告政策**；否则不得升级 A 或 GO。
-
-注意：当前程序化 schema 及 GitHub CSV validator **尚未自动计算该跨站关键词重合率**；需人工提供/复核上述 audit 报告，不可因旧脚本 `validate` 通过就宣称硬门禁已达成。
-
-## v1.8 抗 AI 替代性门禁（2026-12-01 起）
-
-不新增 CSV 列、不改历史记录。新 GO 的 `rationale` 必须包含唯一的 `AI_RESILIENCE=PASS` 标记，并写明三个任务的 AI 对照、核心访问理由及 research/ 证据报告定位。FAIL 用 NO_GO，PENDING 用 PENDING_OTHER_EVIDENCE；两者不建议购域名。CLI 只检查 GO 标记格式，不证明实际 AI 替代性；评估见 `.agents/skills/traffic-site-playbook/references/ai-resilience.md`。历史 GO 保留原日期，后续重新决策须执行新门禁。
-
-## v2.2 抗 AI 报告扩展（2026-12-07）
-
-新研究报告在原 research/ 定位内增加三类风险、SERP/任务对照证据、独立专项评分及覆盖率、AI 压力情景与生存余量；不新增 CSV 列、不改历史分值、证据或决策。现有唯一 AI_RESILIENCE=PASS 标记与 CLI 校验不变，不能代替人工证据核验。详见 `.agents/skills/traffic-site-playbook/references/ai-resilience.md`。
+执行规则与数值配置见 [SKILL](../.agents/skills/traffic-site-playbook/SKILL.md) 和 [policy](../.agents/skills/traffic-site-playbook/policy.json)。结构化验证输入见 [verification-spec](../.agents/skills/traffic-site-playbook/references/verification-spec.md)。历史报告可复用；新 A/GO 不得仅凭有文字标记、字段完整或旧审计通过而入库，程序重新计算比例及盈利等门禁。外部证据真实性仍由研究者逐项核查。
 
 ## v2.1 历史台账规范化（2026-12-07）
 
@@ -91,3 +73,8 @@ Project IDs retain lowercase letter-led slugs. Evidence, source and decision ide
 ## 原始报告复用与暂存防覆盖
 
 吸收 OpenSEO 的研究上下文复用思路，但保留 sources.csv 唯一来源台账。import_semrush.py 默认从现有 sources.csv 按 SHA-256 查找完全相同的原始文件，输出所有匹配的 source_id、原国别、日期及核验级别；不同国别/日期仍列为匹配字节线索而非同范围证据。缺台账为 NOT_AVAILABLE。先核查报告类型、精确 URL、范围及日期再复用，不能把文件身份当作新市场验证或 GO。暂存文件名增加完整 SHA-256，防止同域同国同日同报告类型的不同导出互相覆盖。仍只暂存，不自动写入可信台账，不增加数据库、定时任务或额外门禁。
+
+## v3.0 增量核验
+四表字段保持不变。新 A / GO 的结构化记录见 [verification-spec](../.agents/skills/traffic-site-playbook/references/verification-spec.md)；
+候选观察队列 data/discovery/observations.json 只接受真实授权来源导入（初始空数组，不是零流量结论）。
+历史记录不回填或改写；经营反馈使用私有本地 CSV，不自动写入研究台账。

@@ -7,11 +7,17 @@ on:
     branches: [main]
     paths:
       - 'scripts/**'
+      - '.agents/skills/traffic-site-playbook/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
       - 'tests/**'
       - '.github/workflows/validate.yml'
   pull_request:
     paths:
       - 'scripts/**'
+      - '.agents/skills/traffic-site-playbook/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
       - 'tests/**'
       - '.github/workflows/validate.yml'
 concurrency:

@@ -1,0 +1,37 @@
+{
+  "version": "3.0",
+  "effective_on": "2026-12-17",
+  "workflow": ["dedupe", "ai_precheck", "mature_discovery", "demand", "serp", "feasibility", "shortlist", "serp_follower", "keyword_match", "growth_cohort", "commercial_final", "decision"],
+  "market": {
+    "research_allocation_pct": {"english": 60, "german": 15, "dutch": 8, "french": 7, "nordic": 5, "other": 5},
+    "english_countries": ["US", "GB", "CA", "AU"],
+    "nonenglish_priority": ["DE", "NL", "FR", "SE", "NO", "DK", "FI"],
+    "excluded_default": ["IN"],
+    "nonenglish_min_cpc_usd": 1,
+    "nonenglish_preferred_cpc_usd": 2,
+    "nonenglish_max_kd": 29,
+    "preferred_kd": 19
+  },
+  "discovery": {
+    "default_profile": "mature-first",
+    "profiles": {
+      "mature-first": {"US": 50000, "other": 10000},
+      "commercial": {"US": 5000, "other": 5000}
+    },
+    "follower_traffic_hint": {"A": 10000, "B": 1000},
+    "preferred_follower_as": 25,
+    "max_evidence_age_days": 90,
+    "kd_priority": 29,
+    "commercial_cpc_usd": 3,
+    "serp_top": 10,
+    "overview_pages_limit": 20,
+    "positions_initial_limit": 50,
+    "max_user_report_domains": 2,
+    "active_check_limit": 1,
+    "round_budget_minutes": 30
+  },
+  "overlap": {"top_keywords": 20, "min_effective_keywords": 5, "min_count_ratio": 0.7, "min_traffic_ratio": 0.7},
+  "growth": {"review_months": [3, 6, 12]},
+  "economics": {"target_net_usd": [300, 800], "exception_min_usd": 100, "ai_pressure": {"base": [0, 0], "moderate": [0.25, 0.1], "severe": [0.5, 0.3]}},
+  "research_metrics": {"comparison_rounds": 5, "require_timing_new_rounds": true}
+}

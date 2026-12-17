@@ -8,8 +8,7 @@ SKILL = ROOT / ".agents/skills/traffic-site-playbook"
 
 class AIResilienceV22Tests(unittest.TestCase):
     def test_workflow_references_pressure_test(self):
-        for path in (ROOT / "README.md", SKILL / "SKILL.md",
-                     SKILL / "references/feasibility-gates.md",
+        for path in (SKILL / "SKILL.md",
                      SKILL / "templates/candidate-report.md",
                      SKILL / "references/ad-monetization.md"):
             with self.subTest(path=path):
@@ -21,7 +20,7 @@ class AIResilienceV22Tests(unittest.TestCase):
     def test_independent_risks_and_evidence(self):
         body = (SKILL / "references/ai-resilience.md").read_text(encoding="utf-8")
         for marker in ("任务替代", "搜索入口流失", "Agent 绕过人类页面访问",
-                       "UNKNOWN", "覆盖率", "双70%", "A 级", "AI_RESILIENCE=PASS",
+                       "UNKNOWN", "覆盖率", "verification.json",
                        "PENDING_OTHER_EVIDENCE", "NO_GO", "B × (1 − s) × (1 − a) + D"):
             self.assertIn(marker, body)
         import re

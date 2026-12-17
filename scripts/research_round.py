@@ -9,6 +9,8 @@ from pathlib import Path
 
 from discovery import DEFAULT, ROOT, country, host, load, save, seeds, queue
 from traffic_site import read_table
+from policy import POLICY, DISCOVERY, threshold
+from verification import verify_request, read_records
 
 
 def current_decisions(decisions, as_of):
@@ -21,8 +23,10 @@ def current_decisions(decisions, as_of):
     return latest
 
 
-def check_queue(checks, latest, market_projects, evidence, market, as_of):
+def check_queue(checks, latest, market_projects, evidence, market, as_of, verifications=(), sources=()):
     ready, waiting, received, skipped = [], [], [], []
+    proofs = {r["decision_id"]: r for r in verifications}
+    source_map = {r["source_id"]:r for r in sources}
     keys = set()
     for check in checks:
         if check["country"] != market:
@@ -77,8 +81,16 @@ def check_queue(checks, latest, market_projects, evidence, market, as_of):
             elif as_of > check["review_until"]:
                 reason = "outside_review_window"
             else:
-                ready.append(check)
-                continue
+                # Legacy ready checks remain reviewable but cannot become new user requests.
+                proof = proofs.get(check["decision_id"])
+                try:
+                    if not proof:
+                        raise ValueError("missing structured request proof")
+                    verify_request(proof, source_map, as_of, check)
+                    ready.append(check)
+                    continue
+                except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+                    reason = "request_evidence_incomplete: " + str(exc)
         skipped.append({**detail, "reason": reason})
     return ready, waiting, received, skipped
 
@@ -108,7 +120,7 @@ def round_summary(records, market, as_of):
         if row["country"] == market and finished.date().isoformat() <= as_of:
             selected.append(row)
 
-    recent = sorted(selected, key=lambda row: row["finished_at"], reverse=True)[:5]
+    recent = sorted(selected, key=lambda row: row["finished_at"], reverse=True)[:POLICY["research_metrics"]["comparison_rounds"]]
     reused = {project for row in recent for project in row["reused_projects"]}
     closed = {check for row in recent for check in row["closed_checks"]}
     progressed = {project for row in recent for project in row["progressed_projects"]}
@@ -116,8 +128,27 @@ def round_summary(records, market, as_of):
     time_total = sum(row["elapsed_seconds"] for row in measured)
     timed_progress = {project for row in measured for project in row["progressed_projects"]}
     request_counts = [row["manual_report_requests"] for row in recent if row["manual_report_requests"] is not None]
+    metrics = {}
+    for field in ("verified_mature_domains", "verified_keyword_clusters", "qualified_followers", "effective_request_checks", "go_projects", "screened_follower_domains"):
+        known = [r for r in recent if field in r]
+        for r in known:
+            if not isinstance(r[field], list) or any(not isinstance(x,str) or not x for x in r[field]):
+                raise ValueError(f"invalid round metric: {field}")
+        values = {x for r in known for x in r[field]}
+        timed = [r for r in known if r["elapsed_seconds"] is not None]
+        seconds = sum(r["elapsed_seconds"] for r in timed)
+        timed_values = {x for r in timed for x in r[field]}
+        metrics[field] = {"distinct": len(values) if known else None, "recorded_rounds":len(known),
+                          "per_hour": round(len(timed_values)*3600/seconds,2) if seconds else None}
+    paired = [r for r in recent if r.get("manual_report_requests") is not None and "effective_request_checks" in r]
+    paired_requests = sum(r["manual_report_requests"] for r in paired)
+    effective = {x for r in paired for x in r["effective_request_checks"]}
+    screened = {x for r in recent if "screened_follower_domains" in r and "qualified_followers" in r for x in r["screened_follower_domains"]}
+    qualified = {x for r in recent if "screened_follower_domains" in r and "qualified_followers" in r for x in r["qualified_followers"]} & screened
     return {
-        "recorded_rounds": len(recent), "comparison_target": 5,
+        "user_request_effective_ratio": round(len(effective)/paired_requests,4) if paired_requests and len(effective)<=paired_requests else None,
+        "follower_screen_qualified_ratio": round(len(qualified)/len(screened),4) if screened else None,
+        "outcomes": metrics, "recorded_rounds": len(recent), "comparison_target": POLICY["research_metrics"]["comparison_rounds"],
         "round_ids": [row["round_id"] for row in recent],
         "reused_projects": len(reused), "closed_checks": len(closed), "progressed_projects": len(progressed),
         "timed_rounds": len(measured),
@@ -145,7 +176,9 @@ def evidence_worklist(latest, candidates, evidence, market, as_of, limit):
         refs = sorted(by_project.get(pid, []), key=lambda r: r["observed_date"], reverse=True)
         # Existing decision is authoritative, including explicit defer/no-repeat instructions.
         action = d.get("next_action", "")
+        hold = any(v in action.casefold() for v in ("defer","pause","do not repeat","do not request","no repeat","hold","暂缓","暂停","不重复","不重查"))
         eligible.append({
+            "priority": "FROZEN_REVIEW_ONLY" if hold else "DECISIVE_GAP_REVIEW",
             "project_id": pid, "decision_id": d["decision_id"], "decision_date": d["decision_date"],
             "status": d["status"], "existing_next_action": action,
             "existing_rationale": d.get("rationale", ""),
@@ -154,10 +187,12 @@ def evidence_worklist(latest, candidates, evidence, market, as_of, limit):
                 for r in refs[:3]],
             "instruction": "Read existing decision and evidence; respect defer/no-repeat; no automatic request or reopening."
         })
-    eligible.sort(key=lambda r: (r["decision_date"], r["project_id"]), reverse=True)
+    eligible.sort(key=lambda r: (r["priority"] != "FROZEN_REVIEW_ONLY", r["decision_date"], r["project_id"]), reverse=True)
     return {"total_demand_and_serp_checked_pending": len(eligible),
             "review_only": eligible[:limit],
             "remaining": max(0, len(eligible)-limit),
+            "frozen_review_only":sum(x["priority"]=="FROZEN_REVIEW_ONLY" for x in eligible),
+            "other_pending_without_both_checks":sum(latest.get(pid,{}).get("status","").startswith("PENDING") for pid in projects)-len(eligible),
             "warning": "Review list, not a ready queue. Existing decisions and active checks take precedence."}
 
 
@@ -178,7 +213,7 @@ def registry_baseline(latest, candidates, evidence, checks, records, as_of):
 
 
 def round_plan(decisions, candidates, evidence, observations, checks, market, as_of,
-               lookback=3, evidence_age=90, limit=5, records=()):
+               lookback=3, evidence_age=DISCOVERY["max_evidence_age_days"], limit=5, records=(), profile=None, verifications=(), sources=()):
     country(market)
     today = date.fromisoformat(as_of)
     recent_start = (today - timedelta(days=lookback - 1)).isoformat()
@@ -187,7 +222,7 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
     market_projects = {row["project_id"] for row in candidates if row["target_country"] == market}
     recent = [row for row in latest.values()
               if recent_start <= row["decision_date"] and row["project_id"] in market_projects]
-    ready, waiting, received, skipped = check_queue(checks, latest, market_projects, evidence, market, as_of)
+    ready, waiting, received, skipped = check_queue(checks, latest, market_projects, evidence, market, as_of, verifications, sources)
 
     pages = {}
     for row in evidence:
@@ -202,13 +237,8 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
         if existing is None or row["observed_date"] >= existing["observed_date"]:
             pages[url] = row
     page_rows = sorted(pages.values(), key=lambda r: -Decimal(r["tool_page_traffic_est"]))
-    seed_domains = set()
     page_seeds = []
     for row in page_rows:
-        domain = host(row["tool_page_url"])
-        if domain in seed_domains:
-            continue
-        seed_domains.add(domain)
         page_seeds.append({key: row[key] for key in ("tool_page_url", "tool_page_traffic_est",
                            "project_id", "observed_date", "source_report", "source_reference")})
 
@@ -216,8 +246,13 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
     for row in candidates:
         if row.get("domain"):
             known.setdefault(host(row["domain"]), []).append(row)
-    discovery_rows = queue(observations, known, market, as_of, max_age=evidence_age) if observations else []
+    discovery_rows = queue(observations, known, market, as_of, max_age=evidence_age, profile=profile) if observations else []
+    domain_seeds = seeds(evidence, observations, market, as_of, evidence_age, profile)
+    preferred = [r for r in domain_seeds if r["priority"] == "TRAFFIC_THRESHOLD_MET"]
     return {
+        "profile": profile or DISCOVERY["default_profile"], "profile_threshold":threshold(market,profile),
+        "discovery_input_status": "OBSERVATIONS_AVAILABLE" if observations else "DATA_GAP_NO_IMPORTED_OBSERVATIONS",
+        "priority_mature_domain_lead_count":len(preferred),
         "country": market, "as_of": as_of,
         "recent_projects": {
             "from": recent_start, "distinct": len(recent),
@@ -229,14 +264,15 @@ def round_plan(decisions, candidates, evidence, observations, checks, market, as
         "evidence_worklist": evidence_worklist(latest, candidates, evidence, market, as_of, limit),
         "discovery_queue": discovery_rows[:limit],
         "discovery_queue_total": len(discovery_rows),
-        "next_checks": ready[:1],
-        "other_pending_checks": len(ready[1:]),
+        "next_checks": ready[:DISCOVERY["active_check_limit"]],
+        "other_pending_checks": max(0,len(ready)-DISCOVERY["active_check_limit"]),
         "awaiting_reports": waiting,
         "reports_to_review": received,
         "research_performance": round_summary(records, market, as_of),
         "skipped_checks": skipped,
         "page_seeds": page_seeds[:limit],
-        "domain_seeds": seeds(evidence, observations, market, as_of, evidence_age)[:limit],
+        "domain_seeds": preferred[:limit],
+        "below_profile_domain_seeds": [r for r in domain_seeds if r["priority"] != "TRAFFIC_THRESHOLD_MET"][:limit],
         "scope": "Existing projects and discovery inputs only. Verify intent and source scope; "
                  "page seeds do not prove non-brand demand. No purchase decision or automatic report request.",
     }
@@ -247,7 +283,8 @@ def main(argv=None):
     parser.add_argument("--country", default="US")
     parser.add_argument("--as-of", default=datetime.now(timezone(timedelta(hours=8))).date().isoformat())
     parser.add_argument("--lookback", type=int, default=3)
-    parser.add_argument("--max-age", type=int, default=90)
+    parser.add_argument("--max-age", type=int, default=DISCOVERY["max_evidence_age_days"])
+    parser.add_argument("--profile", choices=DISCOVERY["profiles"], default=DISCOVERY["default_profile"])
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--store", type=Path)
@@ -263,6 +300,8 @@ def main(argv=None):
     if args.record_round:
         record = json.loads(args.record_round.read_text(encoding="utf-8"))
         country(record["country"])
+        if POLICY["research_metrics"]["require_timing_new_rounds"] and (type(record.get("elapsed_seconds")) is not int or record["elapsed_seconds"] <= 0):
+            parser.error("new rounds require positive measured elapsed_seconds; do not invent timing")
         prior = next((row for row in records if row["round_id"] == record["round_id"]), None)
         if prior is not None and prior != record:
             parser.error("round ID already exists with different data")
@@ -274,7 +313,9 @@ def main(argv=None):
     result = round_plan(
         read_table("decisions", args.data_dir), read_table("candidates", args.data_dir),
         read_table("evidence", args.data_dir), load(args.store or folder / DEFAULT.name), checks,
-        args.country, args.as_of, args.lookback, args.max_age, args.limit, records,
+        args.country, args.as_of, args.lookback, args.max_age, args.limit, records, args.profile,
+        read_records(args.data_dir/"verification.json") if (args.data_dir/"verification.json").exists() else (),
+        read_table("sources",args.data_dir),
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
