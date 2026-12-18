@@ -31,6 +31,22 @@
       "source": "research/2026-12-13-catalog-commercial-pilot-round5.md",
       "status_on": "2026-12-14",
       "status_source": "research/2026-12-14-toframes-video-user-closeout.md"
+    },
+    {
+      "check_id": "us-diagrams-net-pages-top20",
+      "status": "requested",
+      "project_id": "us-manual-flowchart-editor",
+      "decision_id": "2026-12-18-manual-flowchart-mature-review",
+      "country": "US",
+      "url": "https://diagrams.net/",
+      "report": "Pages",
+      "scope": "Root domain including subdomains, organic only, top 20 URLs with URL, estimated organic traffic, keyword count, share; locate app.diagrams.net landing URL.",
+      "created_on": "2026-12-18",
+      "review_until": "2026-12-25",
+      "next_action": "Check true free-tool landing contribution, then only if meaningful exact URL Positions; no later entrant request.",
+      "source": "research/2026-12-18-mature-seed-flowchart-review.md",
+      "status_on": "2026-12-18",
+      "status_source": "research/2026-12-18-mature-seed-flowchart-review.md"
     }
   ]
 }
