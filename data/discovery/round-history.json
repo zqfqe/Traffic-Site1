@@ -103,6 +103,30 @@
       "progressed_projects": [],
       "manual_report_requests": 0,
       "source": "research/2026-12-14-toframes-video-user-closeout.md"
+    },
+    {
+      "round_id": "2026-12-18-mature-seed-flowchart",
+      "country": "US",
+      "finished_at": "2026-12-18T11:51:15+08:00",
+      "elapsed_seconds": null,
+      "reused_projects": [
+        "us-crossword-maker",
+        "us-name-tracing-handwriting-worksheets-20261124",
+        "time-card-hours-us",
+        "tap-bpm",
+        "audio-browser-tests",
+        "us-browser-music-composer"
+      ],
+      "closed_checks": [],
+      "progressed_projects": [
+        "us-manual-flowchart-editor"
+      ],
+      "manual_report_requests": 1,
+      "source": "research/2026-12-18-mature-seed-flowchart-review.md",
+      "verified_mature_domains": [],
+      "verified_keyword_clusters": [],
+      "qualified_followers": [],
+      "go_projects": []
     }
   ]
 }
